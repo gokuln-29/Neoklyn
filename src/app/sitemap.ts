@@ -4,6 +4,9 @@ import { projects } from "@/app/work/projects";
 import { solutions } from "@/data/solutions";
 import { REMOVED_INSIGHTS } from "@/data/removedInsights";
 
+// Refresh like /insights does, so posts published in the CMS appear without a rebuild.
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://neoklyn.com";
 
