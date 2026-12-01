@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
                     <div>
                         <h2 style={headingStyle}>1. Introduction</h2>
                         <p>
-                            Welcome to <strong style={{ color: 'var(--white)' }}>neoklyn.com</strong> (the &quot;Website&quot;), operated by <strong style={{ color: 'var(--white)' }}>NeoKlyn</strong>, a digital agency registered in Bengaluru, India. We provide web development, mobile app development, AI agent solutions, digital marketing, UI/UX design, and ecommerce services to clients worldwide.
+                            Welcome to <strong style={{ color: 'var(--white)' }}>neoklyn.com</strong> (the &quot;Website&quot;), operated by <strong style={{ color: 'var(--white)' }}>NeoKlyn</strong>, a digital agency based in Krishnagiri, Tamil Nadu, India. We provide web development, mobile app development, AI agent solutions, digital marketing, UI/UX design, and ecommerce services to clients worldwide.
                         </p>
                         <p style={{ marginTop: '0.75rem' }}>
                             This Privacy Policy explains what personal data we collect through this Website, how we use it, and your rights under applicable privacy laws — including the <strong style={{ color: 'var(--white)' }}>EU/UK General Data Protection Regulation (GDPR)</strong> and the <strong style={{ color: 'var(--white)' }}>India Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>.
@@ -224,7 +224,7 @@ export default function PrivacyPolicyPage() {
                         <p>If you have any questions about this Privacy Policy or wish to exercise your data rights, please contact us:</p>
                         <div style={{ ...cardStyle, marginTop: '1rem' }}>
                             <p><strong style={{ color: 'var(--white)' }}>NeoKlyn</strong></p>
-                            <p>Bengaluru, Karnataka, India</p>
+                            <p>Krishnagiri, Tamil Nadu, India</p>
                             <p>Email: <a href="mailto:hello@neoklyn.com" style={linkStyle}>hello@neoklyn.com</a></p>
                         </div>
                     </div>

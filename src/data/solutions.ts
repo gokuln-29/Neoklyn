@@ -188,7 +188,7 @@ export const solutions: Solution[] = [
       {
         question: "Do you work with companies outside India?",
         answer:
-          "Yes. We're based in Bengaluru and have built for a trading company in the Middle East. Working remotely over calls and WhatsApp is how most of our projects run.",
+          "Yes. We're based in Krishnagiri, India and have built for a trading company in the Middle East. Working remotely over calls and WhatsApp is how most of our projects run.",
       },
       {
         question: "Can we start small and add features later?",
@@ -613,12 +613,12 @@ export const solutions: Solution[] = [
     serviceSlug: "web",
     metaTitle: "Website Development in Bengaluru, From ₹50,000 | NeoKlyn",
     metaDescription:
-      "Bengaluru web development studio: fixed-price business websites from ₹50,000, built in 2-5 weeks by a senior engineer. How to choose a developer.",
+      "Website development for Bengaluru businesses: fixed price from ₹50,000, built in 2-5 weeks by a senior engineer. How to choose a developer.",
     eyebrow: "Website development in Bengaluru",
     titleOutline: "BENGALURU WEBSITE",
     titleSolid: "DEVELOPMENT",
     intro:
-      "Bengaluru has thousands of agencies and freelancers, so the problem is not finding a web developer, it is telling them apart. NeoKlyn is a small studio based in the city: one senior engineer builds and reviews your project, you get a fixed written quote and you own everything we build.",
+      "Bengaluru has thousands of agencies and freelancers, so the problem is not finding a web developer, it is telling them apart. NeoKlyn is a small studio in Krishnagiri, about 90 km away, serving Bengaluru businesses: one senior engineer builds and reviews your project, you get a fixed written quote and you own everything we build.",
     needs: [
       {
         title: "Know who is building it",

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | NeoKlyn",
   },
   description:
-    "AI-accelerated web apps, mobile apps, ecommerce & AI agents, reviewed line-by-line by a senior engineer. 40-60% below agency pricing. Bengaluru, worldwide.",
+    "AI-accelerated web apps, mobile apps, ecommerce & AI agents, reviewed line-by-line by a senior engineer. 40-60% below agency pricing. Krishnagiri, worldwide.",
   alternates: {
     canonical: "https://neoklyn.com",
   },

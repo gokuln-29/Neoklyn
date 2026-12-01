@@ -55,7 +55,7 @@ export default function TermsOfServicePage() {
                     <div>
                         <h2 style={headingStyle}>1. Introduction</h2>
                         <p>
-                            These Terms of Service (&quot;Terms&quot;) govern your access to and use of <strong style={{ color: 'var(--white)' }}>neoklyn.com</strong> (the &quot;Website&quot;), operated by <strong style={{ color: 'var(--white)' }}>NeoKlyn</strong>, a digital agency registered in Bengaluru, India.
+                            These Terms of Service (&quot;Terms&quot;) govern your access to and use of <strong style={{ color: 'var(--white)' }}>neoklyn.com</strong> (the &quot;Website&quot;), operated by <strong style={{ color: 'var(--white)' }}>NeoKlyn</strong>, a digital agency based in Krishnagiri, Tamil Nadu, India.
                         </p>
                         <p style={{ marginTop: '0.75rem' }}>
                             By accessing or using this Website, you agree to be bound by these Terms. If you do not agree, please do not use the Website.
@@ -170,10 +170,10 @@ export default function TermsOfServicePage() {
                                 <strong style={{ color: 'var(--white)' }}>Informal Resolution</strong> — The parties shall first attempt to resolve the dispute through good-faith negotiation by contacting us at <a href="mailto:hello@neoklyn.com" style={linkStyle}>hello@neoklyn.com</a>.
                             </li>
                             <li style={{ marginTop: '0.5rem' }}>
-                                <strong style={{ color: 'var(--white)' }}>Arbitration</strong> — If the dispute is not resolved within 30 days of the initial notice, it shall be referred to and finally resolved by arbitration in accordance with the <strong style={{ color: 'var(--white)' }}>Arbitration and Conciliation Act, 1996</strong> (India). The seat of arbitration shall be <strong style={{ color: 'var(--white)' }}>Bengaluru, Karnataka, India</strong>.
+                                <strong style={{ color: 'var(--white)' }}>Arbitration</strong> — If the dispute is not resolved within 30 days of the initial notice, it shall be referred to and finally resolved by arbitration in accordance with the <strong style={{ color: 'var(--white)' }}>Arbitration and Conciliation Act, 1996</strong> (India). The seat of arbitration shall be <strong style={{ color: 'var(--white)' }}>Krishnagiri, Tamil Nadu, India</strong>.
                             </li>
                             <li style={{ marginTop: '0.5rem' }}>
-                                <strong style={{ color: 'var(--white)' }}>Jurisdiction</strong> — Subject to the arbitration clause above, the courts of Bengaluru, Karnataka, India shall have exclusive jurisdiction over any legal proceedings.
+                                <strong style={{ color: 'var(--white)' }}>Jurisdiction</strong> — Subject to the arbitration clause above, the courts of Krishnagiri, Tamil Nadu, India shall have exclusive jurisdiction over any legal proceedings.
                             </li>
                         </ol>
                     </div>
@@ -200,7 +200,7 @@ export default function TermsOfServicePage() {
                         <p>If you have any questions about these Terms of Service, please contact us:</p>
                         <div style={{ ...cardStyle, marginTop: '1rem' }}>
                             <p><strong style={{ color: 'var(--white)' }}>NeoKlyn</strong></p>
-                            <p>Bengaluru, Karnataka, India</p>
+                            <p>Krishnagiri, Tamil Nadu, India</p>
                             <p>Email: <a href="mailto:hello@neoklyn.com" style={linkStyle}>hello@neoklyn.com</a></p>
                         </div>
                     </div>

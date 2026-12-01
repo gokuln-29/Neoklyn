@@ -370,7 +370,7 @@ const servicesMetadata: Record<string, { title: string; description: string; nam
         description: "High-converting Shopify Plus, WooCommerce & headless commerce stores, engineered for conversion. Launch your store with NeoKlyn.",
     },
     marketing: {
-        title: "Digital Marketing Agency Bengaluru — NeoKlyn",
+        title: "Digital Marketing Agency in India — NeoKlyn",
         description: "Data-driven SEO, Google Ads & Meta campaigns focused on measurable organic and paid acquisition. Talk to NeoKlyn's marketing team.",
     },
     "3d": {

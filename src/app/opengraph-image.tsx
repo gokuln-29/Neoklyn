@@ -58,7 +58,7 @@ export default function OpenGraphImage() {
             AI-Accelerated Development Studio
           </div>
           <div style={{ display: "flex", maxWidth: 760, fontSize: 28, color: "rgba(255,255,255,0.74)", lineHeight: 1.35 }}>
-            Agency quality, 40-60% below agency pricing — Bengaluru, India
+            Agency quality, 40-60% below agency pricing — Krishnagiri, India
           </div>
         </div>
 

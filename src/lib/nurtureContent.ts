@@ -229,6 +229,6 @@ export function buildNurtureEmail(
 ): { subject: string; html: string } {
   const email = track === "website" ? websiteEmail(step, ctx) : track === "estimate" ? estimateEmail(step, ctx) : aiEmail(step, ctx);
   const button = email.cta ? `<p style="margin-top:20px;">${linkBtn(email.cta.href, escapeHtml(email.cta.label))}</p>` : "";
-  const footer = `<p style="margin-top:24px;font-size:12px;color:#71717a;">You're getting this because you used a tool on neoklyn.com. NeoKlyn, Bengaluru, Karnataka, India. <a href="${unsubscribeUrl}" style="color:#a1a1aa;">Unsubscribe</a>.</p>`;
+  const footer = `<p style="margin-top:24px;font-size:12px;color:#71717a;">You're getting this because you used a tool on neoklyn.com. NeoKlyn, Krishnagiri, Tamil Nadu, India. <a href="${unsubscribeUrl}" style="color:#a1a1aa;">Unsubscribe</a>.</p>`;
   return { subject: email.subject, html: shell(email.subject, email.body + button + footer) };
 }

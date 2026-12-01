@@ -6,12 +6,12 @@ import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo";
 export const metadata: Metadata = {
     title: "Global Markets — Worldwide Digital Services",
     description:
-        "AI, web, mobile and ecommerce projects delivered from Bengaluru to clients in the US, UAE, UK, Singapore and India. Fixed prices, senior-engineer reviewed.",
+        "AI, web, mobile and ecommerce projects delivered from Krishnagiri, India to clients in the US, UAE, UK, Singapore and India. Fixed prices, senior-engineer reviewed.",
     alternates: { canonical: "https://neoklyn.com/markets" },
     openGraph: {
         title: "Global Markets — Worldwide Digital Services | NeoKlyn",
         description:
-            "NeoKlyn delivers AI, web, mobile and ecommerce projects globally from Bengaluru. Serving the US, UAE, UK, Singapore, India and beyond.",
+            "NeoKlyn delivers AI, web, mobile and ecommerce projects globally from Krishnagiri, India. Serving the US, UAE, UK, Singapore, India and beyond.",
         url: "https://neoklyn.com/markets",
         siteName: "NeoKlyn",
         images: DEFAULT_OG_IMAGES,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
         images: DEFAULT_TWITTER_IMAGES,
         title: "Global Markets — Worldwide Digital Services | NeoKlyn",
         description:
-            "NeoKlyn delivers AI, web, mobile and ecommerce projects globally from Bengaluru.",
+            "NeoKlyn delivers AI, web, mobile and ecommerce projects globally from Krishnagiri, India.",
     },
 };
 
@@ -37,7 +37,7 @@ export default function MarketsPage() {
                         <span className="title-cyan">SERVICE</span>
                     </h1>
                     <p className="hero-desc" style={{ margin: '0 auto' }}>
-                        Engineering from Bengaluru, India — delivering for clients worldwide. Async-first communication and real overlap hours, not just a time zone map.
+                        Engineering from Krishnagiri, India — delivering for clients worldwide. Async-first communication and real overlap hours, not just a time zone map.
                     </p>
                 </div>
 
@@ -85,7 +85,7 @@ export default function MarketsPage() {
                         </div>
                         <div className="m-name">Trusted Execution</div>
                         <p className="m-desc">Our team delivers secure, scalable products for clients worldwide with a strong process and long-term support.</p>
-                        <span className="m-tag">Head Office: Bengaluru, India</span>
+                        <span className="m-tag">Head Office: Krishnagiri, India</span>
                     </div>
                 </div>
 

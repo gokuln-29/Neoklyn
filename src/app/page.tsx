@@ -15,12 +15,12 @@ import { getAllInsightSummaries } from "@/lib/insights";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI-Accelerated Web & App Development Studio in Bangalore | NeoKlyn",
+    absolute: "AI-Accelerated Web & App Development Studio in India | NeoKlyn",
   },
   description:
     "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
   openGraph: {
-    title: "AI-Accelerated Web & App Development Studio in Bangalore | NeoKlyn",
+    title: "AI-Accelerated Web & App Development Studio in India | NeoKlyn",
     description:
       "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
     url: "https://neoklyn.com",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI-Accelerated Web & App Development Studio in Bangalore | NeoKlyn",
+    title: "AI-Accelerated Web & App Development Studio in India | NeoKlyn",
     description:
       "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
   },
@@ -71,7 +71,7 @@ export default async function Home() {
         <div className="orb orb-3"></div>
 
         <div className="hero-left">
-          <div className="hero-eyebrow">AI-ACCELERATED DEVELOPMENT STUDIO — BENGALURU, INDIA</div>
+          <div className="hero-eyebrow">AI-ACCELERATED DEVELOPMENT STUDIO — KRISHNAGIRI, INDIA</div>
           <h1 className="hero-title" aria-label="Agency quality. Half the price. Twice the speed.">
             <span className="line" aria-hidden="true"><span>AGENCY QUALITY.</span></span>
             <span className="line" aria-hidden="true"><span className="title-outline">HALF THE PRICE.</span></span>
@@ -437,7 +437,7 @@ export default async function Home() {
         <div className="reveal">
           <div className="s-label">Global Service</div>
           <h2 className="s-title">WORLDWIDE DELIVERY</h2>
-          <p className="s-sub">We provide global digital services, with our head office in Bengaluru, India.</p>
+          <p className="s-sub">We provide global digital services, from our base in Krishnagiri, India.</p>
         </div>
 
         <style>{`
@@ -488,7 +488,7 @@ export default async function Home() {
             </div>
             <div className="m-name">Trusted Execution</div>
             <p className="m-desc">Our team delivers secure, scalable products for clients worldwide with a strong process and long-term support.</p>
-            <span className="m-tag">Head Office: Bengaluru, India</span>
+            <span className="m-tag">Head Office: Krishnagiri, India</span>
           </div>
         </div>
       </section>

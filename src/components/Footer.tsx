@@ -28,7 +28,7 @@ export default function Footer() {
                 <Link href="/solutions" style={{ color: 'var(--cyan)', textDecoration: 'none' }}>All solutions →</Link>
             </nav>
             <div className="f-copy">
-                Web Development &amp; AI Agency in Bangalore, India
+                Web Development &amp; AI Agency in Krishnagiri, Tamil Nadu
                 <br />© 2026 NeoKlyn.com — All rights reserved.
             </div>
 

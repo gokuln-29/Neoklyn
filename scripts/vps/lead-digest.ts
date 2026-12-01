@@ -16,7 +16,7 @@ const esc = (s: string | null | undefined) =>
 
 async function suggestReply(lead: LeadRow): Promise<string> {
   if (!process.env.ANTHROPIC_API_KEY) return "";
-  const prompt = `Write a short WhatsApp reply (max 70 words, simple English) from NeoKlyn (a Bengaluru web, mobile app and AI agent studio) to this new enquiry.
+  const prompt = `Write a short WhatsApp reply (max 70 words, simple English) from NeoKlyn (a Krishnagiri-based web, mobile app and AI agent studio) to this new enquiry.
 Thank them, show you understood what they need, ask ONE useful question, and offer a free estimate at https://neoklyn.com/estimate. Do not invent prices, timelines or claims.
 Name: ${lead.name ?? "unknown"}
 Type: ${lead.type}

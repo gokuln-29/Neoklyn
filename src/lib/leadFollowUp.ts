@@ -65,7 +65,7 @@ export function shell(title: string, body: string): string {
   return `<div style="font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0c0c12;color:#f4f4f5;border-radius:14px;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
     <div style="padding:22px 28px;border-bottom:1px solid rgba(6,182,212,0.35);"><h1 style="margin:0;font-size:20px;">${title}</h1></div>
     <div style="padding:24px 28px;font-size:15px;line-height:1.7;color:#d4d4d8;">${body}</div>
-    <div style="padding:14px 28px;font-size:12px;color:#71717a;background:rgba(6,182,212,0.05);">NeoKlyn · Bengaluru · neoklyn.com</div>
+    <div style="padding:14px 28px;font-size:12px;color:#71717a;background:rgba(6,182,212,0.05);">NeoKlyn · Krishnagiri · neoklyn.com</div>
   </div>`;
 }
 

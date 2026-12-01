@@ -370,7 +370,7 @@ export async function POST(req: NextRequest) {
             </a>
           </div>
           <div style="padding:14px 28px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#71717a;">
-            NeoKlyn • Bengaluru • hello@neoklyn.com
+            NeoKlyn • Krishnagiri • hello@neoklyn.com
           </div>
         </div>
       `,

@@ -12,11 +12,11 @@ export const metadata: Metadata = {
     absolute: "About NeoKlyn — AI, Web & Product Engineering Team",
   },
   description:
-    "Meet NeoKlyn's Bengaluru-based team building AI agents, web platforms, mobile apps, and growth systems for ambitious global brands.",
+    "Meet NeoKlyn's Krishnagiri-based team building AI agents, web platforms, mobile apps, and growth systems for ambitious global brands.",
   openGraph: {
     title: "About NeoKlyn — AI, Web & Product Engineering Team",
     description:
-      "Meet NeoKlyn's Bengaluru-based team building AI agents, web platforms, mobile apps, and growth systems for ambitious global brands.",
+      "Meet NeoKlyn's Krishnagiri-based team building AI agents, web platforms, mobile apps, and growth systems for ambitious global brands.",
     url: "https://neoklyn.com/about",
     siteName: "NeoKlyn",
         images: DEFAULT_OG_IMAGES,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         images: DEFAULT_TWITTER_IMAGES,
     title: "About NeoKlyn — AI, Web & Product Engineering Team",
     description:
-      "Meet NeoKlyn's Bengaluru-based team building AI agents, web platforms, mobile apps, and growth systems for ambitious global brands.",
+      "Meet NeoKlyn's Krishnagiri-based team building AI agents, web platforms, mobile apps, and growth systems for ambitious global brands.",
   },
 };
 
@@ -111,7 +111,7 @@ const teamMembers: TeamMember[] = [
 
 
 const globalPresence = [
-  { city: "Bengaluru", flag: "🇮🇳", label: "Headquarters" },
+  { city: "Krishnagiri", flag: "🇮🇳", label: "Headquarters" },
   { city: "World Wide", flag: "🌎", label: "Global Operations" },
   { city: "Anywhere", flag: "✨", label: "Perfect Execution" },
 ];
@@ -120,12 +120,12 @@ const aboutFaqs = faqSchema([
   {
     question: "Who founded NeoKlyn?",
     answer:
-      "NeoKlyn was founded by Gokulnath N, a full-stack developer with 10+ years of experience, who personally builds every project. Monisha handles digital marketing for NeoKlyn and its clients. Both are based in Bengaluru, India.",
+      "NeoKlyn was founded by Gokulnath N, a full-stack developer with 10+ years of experience, who personally builds every project. Monisha handles digital marketing for NeoKlyn and its clients. NeoKlyn is based in Krishnagiri, Tamil Nadu, India.",
   },
   {
     question: "Where is NeoKlyn located?",
     answer:
-      "NeoKlyn is headquartered in Bengaluru, Karnataka, India, serving clients across the US, UAE, UK, Singapore, and India.",
+      "NeoKlyn is based in Krishnagiri, Tamil Nadu, India, serving clients worldwide, including the UAE, US, UK, Singapore, and India.",
   },
   {
     question: "What makes NeoKlyn different from other agencies?",
@@ -152,7 +152,7 @@ export default function AboutPage() {
 
         <div className="about-story reveal">
           <p>
-            NeoKlyn was founded in January 2026 in Bengaluru by Gokulnath N, a web developer with over 10 years of hands-on engineering experience building websites, applications, and digital products.
+            NeoKlyn was founded in January 2026 in Bengaluru by Gokulnath N, a web developer with over 10 years of hands-on engineering experience building websites, applications, and digital products. NeoKlyn is now based in Krishnagiri, Tamil Nadu.
           </p>
           <p style={{ marginTop: "1rem" }}>
             The idea behind NeoKlyn is simple: AI coding tools have genuinely changed what one experienced engineer can deliver. Work that used to need a team of five and three months can now be built by one senior engineer in three weeks — if that engineer knows exactly what they&apos;re doing. The 10 years of experience is what makes the AI acceleration safe: knowing which generated code to keep, which to rewrite, how to architect for scale, and where the security risks hide.

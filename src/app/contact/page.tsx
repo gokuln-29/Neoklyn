@@ -12,21 +12,14 @@ const localBusinessSchema = {
     name: "NeoKlyn",
     url: "https://neoklyn.com/contact",
     image: "https://neoklyn.com/opengraph-image",
-    description: "NeoKlyn is a premium AI and software development agency in Bengaluru, offering web development, mobile apps, ecommerce, AI agents, and digital marketing services to global brands.",
+    description: "NeoKlyn is a premium AI and software development agency in Krishnagiri, Tamil Nadu, offering web development, mobile apps, ecommerce, AI agents, and digital marketing services to global brands.",
     telephone: "+916380202766",
     email: "hello@neoklyn.com",
     address: {
         "@type": "PostalAddress",
-        streetAddress: "Bengaluru, Karnataka",
-        addressLocality: "Bengaluru",
-        addressRegion: "Karnataka",
-        postalCode: "560001",
+        addressLocality: "Krishnagiri",
+        addressRegion: "Tamil Nadu",
         addressCountry: "IN"
-    },
-    geo: {
-        "@type": "GeoCoordinates",
-        latitude: 12.9716,
-        longitude: 77.5946
     },
     openingHoursSpecification: [
         {
@@ -168,9 +161,9 @@ const CONTACT_CHANNELS = [
 
 const OFFICE_LOCATIONS = [
     {
-        city: 'Bengaluru',
+        city: 'Krishnagiri',
         label: 'Head Office',
-        address: 'Karnataka, India',
+        address: 'Tamil Nadu, India',
         phone: '+91 6380202766',
         icon: (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

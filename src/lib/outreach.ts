@@ -334,10 +334,10 @@ export function buildDraft(p: Pick<OutreachProspect, "businessName" | "contactNa
   if (p.channel === "EMAIL") {
     return {
       subject: `A quick note about ${p.businessName}'s website`,
-      text: `${hi}\n\n${opening}\n\nI'm Gokulnath from NeoKlyn in Bengaluru. We build ${what}. ${offer}\n\n${OPT_OUT_LINE}\n\nGokulnath\nNeoKlyn · neoklyn.com`,
+      text: `${hi}\n\n${opening}\n\nI'm Gokulnath from NeoKlyn in Krishnagiri, Tamil Nadu. We build ${what}. ${offer}\n\n${OPT_OUT_LINE}\n\nGokulnath\nNeoKlyn · neoklyn.com`,
     };
   }
-  return { text: `${hi} ${opening} I'm Gokulnath from NeoKlyn in Bengaluru. We build ${what}. ${offer} ${OPT_OUT_LINE}` };
+  return { text: `${hi} ${opening} I'm Gokulnath from NeoKlyn in Krishnagiri, Tamil Nadu. We build ${what}. ${offer} ${OPT_OUT_LINE}` };
 }
 
 /** Follow-up number 1-3 (days 3, 7 and 14 after the first message). */

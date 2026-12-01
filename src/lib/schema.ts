@@ -16,16 +16,15 @@ export function organizationSchema() {
     "@context": "https://schema.org",
     ...organizationBase,
     description:
-      "AI-accelerated web and app development studio in Bengaluru, India. Websites, mobile apps, ecommerce and AI agents built with AI tools and reviewed line-by-line by a senior engineer with 10+ years of experience. Serving clients worldwide.",
+      "AI-accelerated web and app development studio in Krishnagiri, Tamil Nadu, India. Websites, mobile apps, ecommerce and AI agents built with AI tools and reviewed line-by-line by a senior engineer with 10+ years of experience. Serving clients worldwide.",
     telephone: "+916380202766",
     email: "hello@neoklyn.com",
     foundingDate: "2026-01",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Bengaluru, Karnataka",
-      addressLocality: "Bengaluru",
-      addressRegion: "Karnataka",
+      addressLocality: "Krishnagiri",
+      addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
     founder: {
@@ -63,22 +62,15 @@ export function localBusinessSchema() {
     url: "https://neoklyn.com/contact",
     image: "https://neoklyn.com/opengraph-image",
     description:
-      "AI-accelerated web and app development studio in Bengaluru, India. Websites, mobile apps, ecommerce and AI agents built with AI tools and reviewed line-by-line by a senior engineer with 10+ years of experience. Serving clients worldwide.",
+      "AI-accelerated web and app development studio in Krishnagiri, Tamil Nadu, India. Websites, mobile apps, ecommerce and AI agents built with AI tools and reviewed line-by-line by a senior engineer with 10+ years of experience. Serving clients worldwide.",
     telephone: "+916380202766",
     email: "hello@neoklyn.com",
     priceRange: "₹₹",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Bengaluru, Karnataka",
-      addressLocality: "Bengaluru",
-      addressRegion: "Karnataka",
-      postalCode: "560001",
+      addressLocality: "Krishnagiri",
+      addressRegion: "Tamil Nadu",
       addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 12.9716,
-      longitude: 77.5946,
     },
     openingHours: ["Mo-Fr 09:00-18:00", "Sa 10:00-14:00"],
     sameAs: [

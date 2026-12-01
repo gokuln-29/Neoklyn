@@ -1,6 +1,6 @@
 # NeoKlyn
 
-> NeoKlyn is an AI agency and web development studio based in Bengaluru, India. We build web apps, AI agents, mobile apps, ecommerce platforms, and 3D digital experiences engineered for conversion, serving clients globally.
+> NeoKlyn is an AI agency and web development studio based in Krishnagiri, Tamil Nadu, India. We build web apps, AI agents, mobile apps, ecommerce platforms, and 3D digital experiences engineered for conversion, serving clients globally.
 
 ## Services
 - [AI Agents & Automation](https://neoklyn.com/services/ai-agents): custom LLM-powered agents, chatbots, and workflow automation
@@ -34,7 +34,7 @@
 - [Free AI automation readiness audit](https://neoklyn.com/audit)
 
 ## Location
-Bengaluru, Karnataka, India. Serving clients in the US, UAE, UK, Singapore, and India.
+Krishnagiri, Tamil Nadu, India. Serving clients worldwide, including the UAE, US, UK, Singapore, and India.
 
 ## Key Pages
 - [Services](https://neoklyn.com/services)

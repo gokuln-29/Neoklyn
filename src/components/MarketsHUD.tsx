@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 // rather than computed exactly — good enough for "roughly when to expect a
 // reply," which is the only thing this component claims to do).
 const REGIONS = [
-  { label: "Bengaluru (Home Base)", tz: "Asia/Kolkata", note: "IST, UTC+5:30", color: "#00d4ff" },
+  { label: "Krishnagiri (Home Base)", tz: "Asia/Kolkata", note: "IST, UTC+5:30", color: "#00d4ff" },
   { label: "Dubai / UAE", tz: "Asia/Dubai", note: "GST, UTC+4:00", color: "#a78bfa" },
   { label: "London, UK", tz: "Europe/London", note: "GMT/BST", color: "#34d399" },
   { label: "New York, US", tz: "America/New_York", note: "EST/EDT", color: "#fbbf24" },
@@ -21,7 +21,7 @@ function formatTime(tz: string) {
   });
 }
 
-// Bengaluru working hours (9am-7pm IST), converted to each region's local
+// Indian working hours (9am-7pm IST), converted to each region's local
 // clock, so a visitor can tell at a glance when they'd likely get a live
 // reply vs. an async one.
 function workingWindowLocal(tz: string) {
@@ -101,7 +101,7 @@ export default function MarketsHUD() {
         <div id="scanline"></div>
         <div id="top-bar">
           <div className="top-title">NEO<span>KLYN</span> · WORKING HOURS</div>
-          <div className="top-note">Bengaluru-based · one founder · real-time zones below</div>
+          <div className="top-note">Krishnagiri-based · one founder · real-time zones below</div>
         </div>
 
         <div id="tz-grid">

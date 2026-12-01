@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     question: "Do you work with international clients?",
-    answer: "Yes — NeoKlyn is based in Bengaluru, India and works with clients worldwide. Clear async communication, video calls in your time zone, and everything documented in writing.",
+    answer: "Yes — NeoKlyn is based in Krishnagiri, India and works with clients worldwide. Clear async communication, video calls in your time zone, and everything documented in writing.",
   },
   {
     question: "What happens after launch?",

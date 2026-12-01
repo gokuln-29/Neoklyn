@@ -1,6 +1,6 @@
 # NeoKlyn — Full Context for AI Search Engines
 
-> NeoKlyn is an AI-accelerated development studio headquartered in Bengaluru, India, delivering web apps, AI agents, mobile apps, ecommerce, and 3D digital experiences for clients worldwide.
+> NeoKlyn is an AI-accelerated development studio based in Krishnagiri, Tamil Nadu, India, delivering web apps, AI agents, mobile apps, ecommerce, and 3D digital experiences for clients worldwide.
 
 ## About
 NeoKlyn was founded in January 2026 by Gokulnath N, a full-stack developer with 10+ years of experience who personally architects, builds, and reviews every project end-to-end — no handoffs, no outsourcing. Monisha handles digital marketing for NeoKlyn and its clients. The studio's model: professional AI coding tools handle repetitive implementation work at high speed, while the senior engineer personally reviews, tests, and secures every line before delivery. This combination delivers agency-quality work at roughly 40-60% below typical agency pricing, in about 2-5 weeks instead of the 6-14 weeks a traditional agency takes.
@@ -11,7 +11,7 @@ NeoKlyn was founded in January 2026 by Gokulnath N, a full-stack developer with 
 NeoKlyn builds AI-accelerated digital products including web applications, AI agents, mobile apps, ecommerce platforms, and 3D immersive experiences, combining AI-assisted development speed with senior human engineering review.
 
 ### Where is NeoKlyn based?
-NeoKlyn is headquartered in Bengaluru, Karnataka, India, with clients across the US, UAE, UK, Singapore, and India.
+NeoKlyn is based in Krishnagiri, Tamil Nadu, India, with clients across the US, UAE, UK, Singapore, and India.
 
 ### How much does NeoKlyn charge?
 Websites start from ₹50,000 / $600. Web apps, mobile apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. AI agents start from ₹1 lakh / $1,200. Every project gets a fixed written quote within 24 hours that stays fixed unless scope changes. A free AI-powered estimate is available at [neoklyn.com/estimate](https://neoklyn.com/estimate).

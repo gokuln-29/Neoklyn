@@ -11,7 +11,8 @@ export default function TerminalCode() {
 
                 <span className="t-key">class</span> <span className="t-fn">NeoKlyn</span><span className="t-punc">(</span><span className="t-fn">Studio</span><span className="t-punc">):</span><br />
                 &nbsp;&nbsp;<span className="t-key">def</span> <span className="t-fn">__init__</span><span className="t-punc">(</span><span className="t-key">self</span><span className="t-punc">):</span><br />
-                &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-key">self</span><span className="t-punc">.</span><span className="t-fn">founded</span> <span className="t-punc">=</span> <span className="t-str">&quot;Bengaluru, 2026&quot;</span><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-key">self</span><span className="t-punc">.</span><span className="t-fn">founded</span> <span className="t-punc">=</span> <span className="t-str">&quot;2026&quot;</span><br />
+                &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-key">self</span><span className="t-punc">.</span><span className="t-fn">based_in</span> <span className="t-punc">=</span> <span className="t-str">&quot;Krishnagiri, TN&quot;</span><br />
                 &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-key">self</span><span className="t-punc">.</span><span className="t-fn">engineer_experience</span> <span className="t-punc">=</span> <span className="t-str">&quot;10+ years&quot;</span><br />
                 &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-key">self</span><span className="t-punc">.</span><span className="t-fn">build_method</span> <span className="t-punc">=</span> <span className="t-str">&quot;AI-accelerated&quot;</span><br />
                 &nbsp;&nbsp;&nbsp;&nbsp;<span className="t-key">self</span><span className="t-punc">.</span><span className="t-fn">review_method</span> <span className="t-punc">=</span> <span className="t-str">&quot;senior engineer, every line&quot;</span><br />
