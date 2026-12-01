@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { whatsappUrl } from "@/lib/contact";
+import { CLINIC_WHATSAPP_MESSAGE } from "@/data/clinicLanding";
 
 // Pages that already are the conversion step, so a bar would only get in the way.
 const HIDDEN_ON = ["/contact", "/estimate", "/audit", "/website-audit"];
@@ -24,11 +25,14 @@ export default function StickyMobileCTA() {
 
   if (hidden) return null;
 
+  // The clinic landing page keeps its own message and sends people to the website check.
+  const clinic = pathname === "/clinics";
+
   return (
     <>
       <div className="nk-sticky-cta" data-track-location="sticky_mobile_bar" role="region" aria-label="Quick contact">
         <a
-          href={whatsappUrl("Hi NeoKlyn, I'd like to discuss a project")}
+          href={whatsappUrl(clinic ? CLINIC_WHATSAPP_MESSAGE : "Hi NeoKlyn, I'd like to discuss a project")}
           target="_blank"
           rel="noopener noreferrer"
           className="nk-sticky-btn nk-sticky-wa"
@@ -38,8 +42,8 @@ export default function StickyMobileCTA() {
           </svg>
           WhatsApp
         </a>
-        <Link href="/estimate" className="nk-sticky-btn nk-sticky-est">
-          Free Estimate ↗
+        <Link href={clinic ? "/website-audit" : "/estimate"} className="nk-sticky-btn nk-sticky-est">
+          {clinic ? "Free Site Check ↗" : "Free Estimate ↗"}
         </Link>
       </div>
 
