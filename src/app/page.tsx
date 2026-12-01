@@ -15,12 +15,12 @@ import { getAllInsightSummaries } from "@/lib/insights";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AI-Accelerated Web & App Development Studio in India | NeoKlyn",
+    absolute: "AI Web & App Development Studio in India | NeoKlyn",
   },
   description:
     "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
   openGraph: {
-    title: "AI-Accelerated Web & App Development Studio in India | NeoKlyn",
+    title: "AI Web & App Development Studio in India | NeoKlyn",
     description:
       "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
     url: "https://neoklyn.com",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI-Accelerated Web & App Development Studio in India | NeoKlyn",
+    title: "AI Web & App Development Studio in India | NeoKlyn",
     description:
       "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
   },

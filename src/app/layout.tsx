@@ -83,29 +83,32 @@ export default function RootLayout({
             (GTM-K4425M6M) used to be loaded here but it has no tags, so it only added ~330 KB per visit
             and a "tag stopped sending data" warning. Re-add the GTM snippet only if tags are put in it. */}
 
-        {/* Google Tag (gtag.js) */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-C9FYRR791J"
-          strategy="afterInteractive"
-        />
+        {/* Google Tag (gtag.js) and Microsoft Clarity. Loaded on neoklyn.com only, so local and
+            preview testing never shows up in the reports. */}
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-
-            gtag('config', 'G-C9FYRR791J');
+            if (location.hostname === 'neoklyn.com' || location.hostname === 'www.neoklyn.com') {
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function(){window.dataLayer.push(arguments);};
+              window.gtag('js', new Date());
+              window.gtag('config', 'G-C9FYRR791J');
+              var g = document.createElement('script');
+              g.async = true;
+              g.src = 'https://www.googletagmanager.com/gtag/js?id=G-C9FYRR791J';
+              document.head.appendChild(g);
+            }
           `}
         </Script>
 
-        {/* Microsoft Clarity */}
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "xht2x5b9vr");
+            if (location.hostname === 'neoklyn.com' || location.hostname === 'www.neoklyn.com') {
+              (function(c,l,a,r,i,t,y){
+                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "xht2x5b9vr");
+            }
           `}
         </Script>
 

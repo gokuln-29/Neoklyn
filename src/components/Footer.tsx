@@ -18,6 +18,16 @@ export default function Footer() {
                 <Link href="/website-audit">Free Website Audit</Link>
                 <Link href="/contact">Contact</Link>
             </div>
+            <nav className="f-services" aria-label="Services" style={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem', justifyContent: 'center', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.65rem', letterSpacing: '0.04em' }}>
+                <Link href="/services/web" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Website development</Link>
+                <Link href="/services/mobile" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Mobile app development</Link>
+                <Link href="/services/ecommerce" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Ecommerce development</Link>
+                <Link href="/services/ai-agents" style={{ color: 'var(--muted)', textDecoration: 'none' }}>AI agents</Link>
+                <Link href="/services/gen-ai" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Generative AI</Link>
+                <Link href="/services/marketing" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Digital marketing</Link>
+                <Link href="/services/branding" style={{ color: 'var(--muted)', textDecoration: 'none' }}>UI/UX &amp; branding</Link>
+                <Link href="/services/3d" style={{ color: 'var(--muted)', textDecoration: 'none' }}>3D websites</Link>
+            </nav>
             <nav className="f-solutions" aria-label="Solutions by business type" style={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.25rem', justifyContent: 'center', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.65rem', letterSpacing: '0.04em' }}>
                 <Link href="/solutions/website-for-clinics" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Websites for clinics</Link>
                 <Link href="/solutions/website-for-traders-and-distributors" style={{ color: 'var(--muted)', textDecoration: 'none' }}>For traders</Link>

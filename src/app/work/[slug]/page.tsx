@@ -174,6 +174,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </p>
           )}
 
+          <nav className="reveal" aria-label="More projects" style={{ margin: "3rem 0" }}>
+            <h3 style={{ marginBottom: "0.9rem" }}>More projects</h3>
+            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: "0.6rem 1.6rem" }}>
+              {[1, 2, 3].map((step) => {
+                const other = projects[(projects.findIndex((p) => p.slug === project.slug) + step) % projects.length];
+                return (
+                  <li key={other.slug}>
+                    <Link href={`/work/${other.slug}`} style={{ color: "var(--cyan)", textDecoration: "none" }}>
+                      {other.client} case study →
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
           <div className="reveal case-cta" data-track-location="case_study_cta">
             <h3>Build your next success story.</h3>
             <Link href="/estimate" className="btn-main">

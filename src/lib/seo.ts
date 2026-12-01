@@ -18,9 +18,9 @@ const SUFFIX = " | NeoKlyn";
 
 /**
  * Page title with the brand suffix, kept short enough for search results.
- * The suffix is dropped when it would push the title past 65 characters.
+ * The suffix is dropped when it would push the title past 60 characters.
  */
-export function buildTitle(base: string, maxLength = 65): string {
+export function buildTitle(base: string, maxLength = 60): string {
   const title = base.trim();
   return title.length + SUFFIX.length <= maxLength ? `${title}${SUFFIX}` : title;
 }

@@ -82,7 +82,7 @@ export const projects: Project[] = [
       ],
     },
     seoTitle: "Dwarka General Trading Case Study — NeoKlyn",
-    seoDescription: "How NeoKlyn digitized B2B trade operations for a Middle Eastern leader.",
+    seoDescription: "How NeoKlyn rebuilt Dwarka General Trading's website into a faster B2B platform that procurement teams can browse more easily on mobile.",
   },
   {
     slug: "aathithyan",
@@ -247,7 +247,7 @@ export const projects: Project[] = [
       ],
     },
     seoTitle: "Sharon Physio Case Study — NeoKlyn",
-    seoDescription: "How NeoKlyn redesigned a physiotherapy clinic website to increase booking inquiries by 30%.",
+    seoDescription: "How NeoKlyn rebuilt Sharon Physio's clinic website in Madurai, mobile-first with a simpler booking path, and booking inquiries rose 30%.",
   },
   {
     slug: "athira-flowers",

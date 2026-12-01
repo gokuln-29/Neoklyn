@@ -16,5 +16,6 @@ export const REMOVED_INSIGHTS: ReadonlyArray<readonly [slug: string, destination
   ["ai-agents-business-operations-india", "/solutions/ai-agent-for-small-business"],
   ["ai-web-design-trends", "/services/web"],
   ["headless-shopify-vs-woocommerce-d2c", "/services/ecommerce"],
+  ["shopify-plus-vs-woocommerce-enterprise", "/services/ecommerce"],
   ["uae-custom-web-platform-2025", "/markets"],
 ];

@@ -6,7 +6,7 @@ import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo";
 export const metadata: Metadata = {
     title: "Global Markets — Worldwide Digital Services",
     description:
-        "AI, web, mobile and ecommerce projects delivered from Krishnagiri, India to clients in the US, UAE, UK, Singapore and India. Fixed prices, senior-engineer reviewed.",
+        "AI, web, mobile and ecommerce projects from Krishnagiri, India for clients in the US, UAE, UK, Singapore and India. Fixed prices, senior review.",
     alternates: { canonical: "https://neoklyn.com/markets" },
     openGraph: {
         title: "Global Markets — Worldwide Digital Services | NeoKlyn",

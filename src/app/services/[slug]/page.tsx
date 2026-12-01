@@ -379,7 +379,7 @@ const servicesMetadata: Record<string, { title: string; description: string; nam
     },
     branding: {
         title: "UI/UX Design & Branding Agency India — NeoKlyn",
-        description: "Premium brand identity, Figma design systems & conversion-focused UX. Book a design consultation.",
+        description: "Brand identity, Figma design systems and user experience design built to win more enquiries. Fixed written quote. Book a design consultation.",
     },
     "ai-agents": {
         name: "AI agent development",
