@@ -500,6 +500,11 @@ export const solutions: Solution[] = [
           "At NeoKlyn, mobile apps typically range ₹1-4 lakh (about $1,200-5,000) depending on scope, fixed price. The biggest factors are accounts and payments, the admin back end, integrations and how many user types the app has.",
       },
       {
+        question: "What does app development cost in Chennai or elsewhere in Tamil Nadu?",
+        answer:
+          "Our range is the same wherever you are in India: typically ₹1-4 lakh, quoted on what the app does and not on your city. We are based in Krishnagiri, Tamil Nadu, and run projects over calls and WhatsApp, so an iOS and Android app for a Chennai, Coimbatore or Hosur business is scoped the same way.",
+      },
+      {
         question: "How long does it take to build an app?",
         answer:
           "A focused first version typically takes 2-5 weeks. Larger apps with many integrations take longer, and we put the timeline in the written quote.",
@@ -609,6 +614,94 @@ export const solutions: Solution[] = [
     whatsappMessage: "Hi NeoKlyn, I'd like to know how an AI assistant could handle our WhatsApp enquiries.",
   },
   {
+    slug: "website-development-krishnagiri-hosur",
+    serviceSlug: "web",
+    metaTitle: "Website Design in Krishnagiri & Hosur From ₹50,000 | NeoKlyn",
+    metaDescription:
+      "Website design for Krishnagiri and Hosur businesses: fixed price from ₹50,000, built in 2-5 weeks by a studio based in Krishnagiri. Tamil and English.",
+    eyebrow: "Website design in Krishnagiri and Hosur",
+    titleOutline: "KRISHNAGIRI & HOSUR",
+    titleSolid: "WEBSITES",
+    intro:
+      "NeoKlyn is based in Krishnagiri. We build websites for the businesses around us, from Hosur's engineering and auto component units to mango pulp processors, granite suppliers, rose growers, clinics, schools and shops. You deal with the person who builds your site, with a written price before any work starts.",
+    needs: [
+      {
+        title: "Buyers who check you before they call",
+        body: "If you supply larger companies or export, a purchase team will look for your products, capacity, certifications and a way to send an enquiry. A listing page on a directory rarely shows all of that.",
+      },
+      {
+        title: "Customers on their phones",
+        body: "Local customers look you up on mobile. Tap-to-call, WhatsApp and your location should be visible without scrolling or zooming.",
+      },
+      {
+        title: "Tamil and English",
+        body: "Your customers, staff and buyers may not all read the same language. We can build the pages that need it in both, and you approve the wording.",
+      },
+      {
+        title: "Someone nearby to talk to",
+        body: "Being in the same district means calls in your working hours, and a meeting can be arranged when a project needs one.",
+      },
+    ],
+    builds: [
+      "Product and capability pages for manufacturers, processors and suppliers",
+      "Enquiry and quotation request forms that reach you by email or WhatsApp",
+      "Websites for clinics, schools, shops and service businesses",
+      "Details that match your Google Business Profile: name, phone, area and hours",
+      "Online stores and business apps when a website is not enough",
+    ],
+    pricing: {
+      from: "From ₹50,000",
+      detail:
+        "Websites from ₹50,000 with a fixed written quote within 24 hours. Web apps and portals typically ₹1-4 lakh depending on features. You own the code, content and accounts.",
+      timeline: "Typically 2-5 weeks",
+    },
+    caseSlugs: ["lpsm-pvt-ltd", "sharon-physio"],
+    extra: {
+      heading: "What to have ready",
+      paragraphs: ["A website goes live faster when these are collected early. Send what you have; we help with the rest."],
+      bullets: [
+        "Your product or service list, with photos you own",
+        "Certifications and registrations you want buyers to see",
+        "The phone and WhatsApp number that should receive enquiries",
+        "Your address or service area, and working hours",
+        "Any existing website or social page",
+      ],
+    },
+    faqs: [
+      {
+        question: "Where are you based?",
+        answer:
+          "In Krishnagiri, Tamil Nadu. We serve Krishnagiri, Hosur, Bengaluru and clients elsewhere in India and abroad.",
+      },
+      {
+        question: "How much does a website cost in Krishnagiri or Hosur?",
+        answer:
+          "Our websites start from ₹50,000, fixed price, with the written quote within 24 hours. The price depends on what the site has to do, not on your town.",
+      },
+      {
+        question: "Can the website be in Tamil?",
+        answer:
+          "Yes. A Tamil and English site adds content and design work, so we include it in the quote once you tell us which pages need it.",
+      },
+      {
+        question: "Will my business show on Google Maps?",
+        answer:
+          "Maps listings come from your Google Business Profile, not your website. We make sure the two match and can walk you through completing the profile. Nobody can honestly guarantee a position.",
+      },
+      {
+        question: "Can you update my old website?",
+        answer: "Yes. Run the free website audit to see what to fix first, then we can scope a redesign or smaller changes.",
+      },
+    ],
+    related: [
+      { href: "/solutions/website-for-manufacturers", label: "Websites for manufacturers" },
+      { href: "/solutions/website-for-clinics", label: "Websites for clinics" },
+      { href: "/website-audit", label: "Free website audit" },
+      { href: "/solutions/website-development-bengaluru", label: "Website development in Bengaluru" },
+    ],
+    whatsappMessage: "Hi NeoKlyn, I have a business in the Krishnagiri / Hosur area and I'd like a quote for a website.",
+  },
+  {
     slug: "website-development-bengaluru",
     serviceSlug: "web",
     metaTitle: "Website Development in Bengaluru, From ₹50,000 | NeoKlyn",
@@ -692,6 +785,7 @@ export const solutions: Solution[] = [
       { href: "/website-audit", label: "Free website audit" },
       { href: "/work", label: "Our work" },
       { href: "/solutions/website-development-madurai", label: "Website development in Madurai" },
+      { href: "/solutions/website-development-krishnagiri-hosur", label: "Website design in Krishnagiri and Hosur" },
     ],
     whatsappMessage: "Hi NeoKlyn, I'm in Bengaluru and I'd like a quote for a website.",
   },
@@ -765,6 +859,7 @@ export const solutions: Solution[] = [
       { href: "/solutions/website-for-clinics", label: "Websites for clinics" },
       { href: "/website-audit", label: "Free website audit" },
       { href: "/solutions/website-development-bengaluru", label: "Website development in Bengaluru" },
+      { href: "/solutions/website-development-krishnagiri-hosur", label: "Website design in Krishnagiri and Hosur" },
     ],
     whatsappMessage: "Hi NeoKlyn, I'm in Madurai and I'd like a quote for a website.",
   },

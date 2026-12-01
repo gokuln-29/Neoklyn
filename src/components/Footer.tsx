@@ -34,6 +34,7 @@ export default function Footer() {
                 <Link href="/solutions/website-for-manufacturers" style={{ color: 'var(--muted)', textDecoration: 'none' }}>For manufacturers</Link>
                 <Link href="/solutions/mobile-app-development-cost-india" style={{ color: 'var(--muted)', textDecoration: 'none' }}>App cost in India</Link>
                 <Link href="/solutions/ai-agent-for-small-business" style={{ color: 'var(--muted)', textDecoration: 'none' }}>AI agents for small business</Link>
+                <Link href="/solutions/website-development-krishnagiri-hosur" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Krishnagiri &amp; Hosur</Link>
                 <Link href="/solutions/website-development-bengaluru" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Bengaluru</Link>
                 <Link href="/solutions" style={{ color: 'var(--cyan)', textDecoration: 'none' }}>All solutions →</Link>
             </nav>
