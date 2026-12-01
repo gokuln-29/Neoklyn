@@ -79,6 +79,7 @@ SEO, performance marketing, and growth engineering for measurable organic and pa
 - Athira Flowers (Dubai, UAE, flower delivery): online store with a CRM, delivering across Dubai, Abu Dhabi and Sharjah; live at athiraflowers.ae
 - NeoKlyn Shop (NeoKlyn's own product): a multilingual ecommerce storefront in English, Tamil and Kannada, running as a live demo store at shop.neoklyn.com (demo orders and payments are not real)
 - Shop CRM (NeoKlyn's own product): a billing, customer-credit and collections app for small shops with GST billing, khata and WhatsApp reminders in English, Tamil and Kannada; sign-in at pos.neoklyn.com
+- NeoKlyn WhatsApp CRM (NeoKlyn's own product): lead capture and customer replies over WhatsApp, with a team inbox, Meta message templates and a 14-day free trial with no credit card; at crm.neoklynlabs.io
 
 ## Links
 - [Website](https://neoklyn.com)

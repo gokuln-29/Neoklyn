@@ -363,6 +363,44 @@ export const projects: Project[] = [
     },
     seoTitle: "Shop CRM: Billing and Credit App — NeoKlyn",
   },
+  {
+    slug: "whatsapp-crm",
+    client: "NeoKlyn WhatsApp CRM",
+    title: "WhatsApp CRM: Lead Capture and Customer Replies in One Inbox",
+    tagline: "Our own product for businesses that sell and support customers over WhatsApp.",
+    category: "Business App · NeoKlyn Product",
+    filters: ["Web"],
+    location: "India",
+    color: "var(--blue)",
+    image: "/assets/work/whatsapp-crm.webp",
+    liveUrl: "https://crm.neoklynlabs.io",
+    keyMetric: "Team inbox and WhatsApp templates, with a 14-day free trial",
+    seoDescription:
+      "NeoKlyn WhatsApp CRM captures leads and keeps customer replies in one team inbox, with Meta-approved message templates. Try it free for 14 days.",
+    description:
+      "NeoKlyn WhatsApp CRM is our own lead capture and automation app: customer replies land in one inbox for your team, with WhatsApp message templates and a 14-day free trial.",
+    techStack: ["Next.js", "Supabase", "WhatsApp Cloud API"],
+    caseStudy: {
+      overview: [
+        "NeoKlyn WhatsApp CRM is our own product for businesses that get enquiries and customer replies on WhatsApp. It is built for lead capture and automation.",
+        "You connect your business number through Meta's WhatsApp Cloud API. Customer replies land in the CRM inbox, where your team answers them. Message templates can be previewed, submitted to Meta for approval and checked for status.",
+        "Other apps can send messages through it with an integration key. An online store, for example, can send order updates and cart reminders. Meta charges separately for template messages.",
+      ],
+      challenge:
+        "Enquiries and replies on one person's phone are easy to miss, and the rest of the team cannot see them or follow up.",
+      solution:
+        "A web CRM connected to the WhatsApp Cloud API, with a team inbox, message templates and integration keys for other apps. New accounts start with a 14-day free trial, with no credit card required.",
+      resultsHeading: "What it does",
+      results: [
+        { metric: "Inbox", description: "Customer replies in one place for your team" },
+        { metric: "Templates", description: "Preview, submit to Meta and track approval" },
+        { metric: "14 days", description: "Free trial, no credit card required" },
+      ],
+      resultsNote:
+        "This is NeoKlyn's own product, not a client project, so there are no client results to report.",
+    },
+    seoTitle: "WhatsApp CRM for Small Businesses — NeoKlyn",
+  },
 ];
 
 export const projectsBySlug = projects.reduce<Record<string, Project>>((acc, project) => {
