@@ -83,11 +83,19 @@ export default function RootLayout({
             (GTM-K4425M6M) used to be loaded here but it has no tags, so it only added ~330 KB per visit
             and a "tag stopped sending data" warning. Re-add the GTM snippet only if tags are put in it. */}
 
-        {/* Google Tag (gtag.js) and Microsoft Clarity. Loaded on neoklyn.com only, so local and
-            preview testing never shows up in the reports. */}
+        {/* Google Tag (gtag.js) and Microsoft Clarity. Loaded on neoklyn.com only, never on /admin, and
+            not in a browser that has opened /admin (the owner's), so reports show real visitors.
+            Visit any page with ?nk_internal=off to count that browser again. */}
         <Script id="google-analytics" strategy="afterInteractive">
           {`
-            if (location.hostname === 'neoklyn.com' || location.hostname === 'www.neoklyn.com') {
+            var nkTrack = location.hostname === 'neoklyn.com' || location.hostname === 'www.neoklyn.com';
+            try {
+              if (/[?&]nk_internal=off/.test(location.search)) localStorage.removeItem('nk_internal');
+              if (location.pathname.indexOf('/admin') === 0) localStorage.setItem('nk_internal', '1');
+              if (localStorage.getItem('nk_internal') === '1') nkTrack = false;
+            } catch (e) {}
+            if (location.pathname.indexOf('/admin') === 0) nkTrack = false;
+            if (nkTrack) {
               window.dataLayer = window.dataLayer || [];
               window.gtag = function(){window.dataLayer.push(arguments);};
               window.gtag('js', new Date());
@@ -102,7 +110,10 @@ export default function RootLayout({
 
         <Script id="microsoft-clarity" strategy="afterInteractive">
           {`
-            if (location.hostname === 'neoklyn.com' || location.hostname === 'www.neoklyn.com') {
+            var nkClarity = location.hostname === 'neoklyn.com' || location.hostname === 'www.neoklyn.com';
+            try { if (localStorage.getItem('nk_internal') === '1') nkClarity = false; } catch (e) {}
+            if (location.pathname.indexOf('/admin') === 0) nkClarity = false;
+            if (nkClarity) {
               (function(c,l,a,r,i,t,y){
                   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
                   t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";

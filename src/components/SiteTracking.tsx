@@ -14,7 +14,18 @@ export default function SiteTracking() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname.startsWith("/admin")) captureAttribution();
+    if (!pathname.startsWith("/admin")) {
+      captureAttribution();
+      return;
+    }
+    // The owner is in the CMS: stop sending to GA4 from this tab and remember this browser,
+    // so their own visits to the public pages are not counted either.
+    (window as unknown as Record<string, boolean>)["ga-disable-G-C9FYRR791J"] = true;
+    try {
+      window.localStorage.setItem("nk_internal", "1");
+    } catch {
+      /* storage can be blocked */
+    }
   }, [pathname]);
 
   useEffect(() => {
