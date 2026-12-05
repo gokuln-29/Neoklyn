@@ -327,9 +327,12 @@ export function buildDraft(p: Pick<OutreachProspect, "businessName" | "contactNa
   const hi = firstName(p.contactName) ? `Hi ${firstName(p.contactName)},` : "Hi,";
   const niche = (p.niche || "").toLowerCase();
   const what = /clinic|doctor|dental|physio|hospital/.test(niche) ? "fast websites and WhatsApp assistants for clinics" : "fast business websites and WhatsApp assistants";
-  const offer = top || /website|site/i.test(observation)
-    ? "I put together a short free audit of your site and can send it over. Would that be useful?"
-    : "I can send you a short free audit of your site if that would be useful.";
+  const noSite = !top && /\b(no|without( a)?|don't have a|doesn't have a) (website|site)\b|no website linked/i.test(observation);
+  const offer = noSite
+    ? "I can show you a sample of what a simple site for you could look like, with WhatsApp booking. Would that be useful?"
+    : top || /website|site/i.test(observation)
+      ? "I put together a short free audit of your site and can send it over. Would that be useful?"
+      : "I can send you a short free audit of your site if that would be useful.";
 
   if (p.channel === "EMAIL") {
     return {
