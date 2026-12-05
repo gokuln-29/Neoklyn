@@ -259,6 +259,15 @@ export default async function BlogPostPage({
           <p className="ins-author-bio reveal">{AUTHOR.bio}</p>
 
           <ArticleClientTools slug={post.slug} title={post.title} />
+
+          {dbPost?.featuredImage && !dbPost.contentHtml.includes(dbPost.featuredImage) ? (
+            <figure className="ins-cover reveal">
+              {/* Skipped when the article body already shows the same image. Plain img: covers can be on
+                  neoklyn.com or Cloudinary, which next/image is not configured for. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={dbPost.featuredImage} alt={post.title} width={1200} height={630} decoding="async" />
+            </figure>
+          ) : null}
         </div>
 
         <div className="ins-layout">
@@ -380,6 +389,22 @@ export default async function BlogPostPage({
           text-transform: uppercase;
           letter-spacing: 0.05em;
           margin-bottom: 1rem;
+        }
+
+        .ins-cover {
+          margin: 1.8rem 0 0;
+          border: 1px solid var(--border);
+          border-radius: 14px;
+          overflow: hidden;
+          background: #07070c;
+        }
+
+        .ins-cover img {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 1200 / 630;
+          object-fit: cover;
         }
 
         .ins-title {
