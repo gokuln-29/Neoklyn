@@ -1022,8 +1022,8 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
                 /* ─── RESPONSIVE ─── */
                 @media (max-width: 900px) {
+                    .svc-hero { padding-top: 3rem; }
                     .svc-hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-                    .svc-hero-right { order: -1; }
                     .svc-hero-left { text-align: center; }
                     .svc-hero-left .hero-desc { margin: 0 auto; }
                     .svc-hero-left .hero-btns, .svc-hero-left .home-options { justify-content: center; }
