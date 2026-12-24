@@ -1,3 +1,4 @@
+import { serviceChoices, whatsappUrl } from "@/lib/contact";
 import { solutionsForService } from "@/data/solutions";
 import PageWrapper from "@/components/layout/PageWrapper";
 import Link from "next/link";
@@ -466,6 +467,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         notFound();
     }
 
+    const chatUrl = whatsappUrl(`Hi NeoKlyn, I'm interested in your ${serviceChoices.get(slug)} service. Can we discuss pricing and delivery?`);
     const meta = servicesMetadata[slug] || { title: service.titleSolid, description: service.description };
     const serviceName = ("name" in meta && meta.name) || meta.title.replace(/\s+—\s+NeoKlyn$/, "");
     const serviceStructuredData = serviceSchema(serviceName, meta.description);
@@ -507,12 +509,20 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                         <p className="hero-desc" style={{ maxWidth: '500px' }}>
                             {service.description}
                         </p>
-                        <div className="hero-btns" style={{ marginTop: '2rem' }}>
-                            <Link href="/contact" className="btn-main">Start a Project ↗</Link>
-                            <Link href="/services" className="btn-ghost">
-                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ transform: 'rotate(180deg)' }}><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                                All Services
-                            </Link>
+                        <div data-track-location={`service_${slug}_hero`}>
+                            {servicePricing[slug] && (
+                                <p style={{ marginTop: '1rem', lineHeight: 1.6 }}>
+                                    <strong style={{ color: 'var(--cyan)' }}>{servicePricing[slug].from}</strong> · {servicePricing[slug].timeline}
+                                </p>
+                            )}
+                            <div className="hero-btns" style={{ marginTop: '1.5rem' }}>
+                                <Link href={`/contact?service=${slug}`} className="btn-main">Get a free quote ↗</Link>
+                                <a href={chatUrl} className="btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+                            </div>
+                            <div className="home-options">
+                                <Link href="/work">View client projects →</Link>
+                                <Link href="/services">All services →</Link>
+                            </div>
                         </div>
                     </div>
                     <div className="svc-hero-right reveal">
@@ -545,9 +555,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                             <p className="svc-pricing-range">{servicePricing[slug].range}.</p>
                             <p className="svc-pricing-range">{servicePricing[slug].timeline}. Fixed price, you own 100% of the code.</p>
                             <div className="hero-btns" style={{ marginTop: '1.5rem' }}>
-                                <Link href="/estimate" className="btn-main">Get a Free Estimate ↗</Link>
+                                <Link href={slug === "mobile" ? "/estimate?project=mobile" : "/estimate"} className="btn-main">Get a Free Estimate ↗</Link>
                                 <a
-                                    href="https://wa.me/916380202766?text=Hi%20NeoKlyn%2C%20I%27d%20like%20a%20quote%20for%20my%20project"
+                                    href={chatUrl}
                                     className="btn-ghost"
                                     target="_blank"
                                     rel="noopener noreferrer"

@@ -1,4 +1,5 @@
 'use client';
+import { serviceChoices } from '@/lib/contact';
 
 import { useState, useEffect, useRef } from 'react';
 import { getAttribution, trackEvent } from '@/lib/track';
@@ -161,16 +162,7 @@ type CurrencyOption = {
     label: string;
 };
 
-const SERVICE_OPTIONS = [
-    'Web Dev',
-    'Mobile App',
-    'AI Agents',
-    'Gen AI',
-    'Ecommerce',
-    '3D/WebGL',
-    'Digital Marketing',
-    'UI/UX Design',
-];
+const SERVICE_OPTIONS = Array.from(serviceChoices.values());
 
 const CURRENCY_OPTIONS: Record<CurrencyCode, { label: string; flag: string; ranges: CurrencyOption[] }> = {
     USD: {
@@ -474,6 +466,10 @@ export default function ContactPage() {
 
     useEffect(() => {
         let isMounted = true;
+        const selected = serviceChoices.get(new URLSearchParams(window.location.search).get('service') ?? '');
+        if (selected) {
+            setFormData(prev => prev.services.length ? prev : { ...prev, services: [selected] });
+        }
 
         async function detectGeo() {
             try {

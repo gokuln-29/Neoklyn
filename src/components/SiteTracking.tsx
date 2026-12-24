@@ -48,8 +48,9 @@ export default function SiteTracking() {
       const location = locationOf(anchor);
 
       if (href.includes("wa.me/")) trackEvent("whatsapp_click", { location });
+      else if (location.startsWith("service_") && href.startsWith("/contact?service=")) trackEvent("quote_cta_click", { location });
       else if (location === "home_hero" && href === "/contact") trackEvent("quote_cta_click", { location });
-      else if (location === "home_hero" && href === "/work") trackEvent("portfolio_click", { location });
+      else if ((location === "home_hero" || location.startsWith("service_")) && href === "/work") trackEvent("portfolio_click", { location });
       else if (href.startsWith("tel:")) trackEvent("phone_click", { location });
       else if (href.startsWith("mailto:")) trackEvent("email_click", { location });
       else if (href.includes("cal.com/")) trackEvent("calcom_click", { location });

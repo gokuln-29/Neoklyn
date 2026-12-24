@@ -7,3 +7,9 @@ export function whatsappUrl(message?: string): string {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
+
+export const serviceChoices = new Map([
+  ["web", "Web Dev"], ["mobile", "Mobile App"], ["ai-agents", "AI Agents"],
+  ["gen-ai", "Gen AI"], ["ecommerce", "Ecommerce"], ["3d", "3D/WebGL"],
+  ["marketing", "Digital Marketing"], ["branding", "UI/UX Design"],
+]);
