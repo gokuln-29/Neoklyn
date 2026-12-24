@@ -509,13 +509,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                         <p className="hero-desc" style={{ maxWidth: '500px' }}>
                             {service.description}
                         </p>
-                        <div data-track-location={`service_${slug}_hero`}>
+                        <div className="home-offer" data-track-location={`service_${slug}_hero`} style={{ marginTop: '1rem' }}>
                             {servicePricing[slug] && (
-                                <p style={{ marginTop: '1rem', lineHeight: 1.6 }}>
-                                    <strong style={{ color: 'var(--cyan)' }}>{servicePricing[slug].from}</strong> · {servicePricing[slug].timeline}
+                                <p>
+                                    <strong>{servicePricing[slug].from}</strong> · {servicePricing[slug].timeline}
                                 </p>
                             )}
-                            <div className="hero-btns" style={{ marginTop: '1.5rem' }}>
+                            <div className="hero-btns">
                                 <Link href={`/contact?service=${slug}`} className="btn-main">Get a free quote ↗</Link>
                                 <a href={chatUrl} className="btn-ghost" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
                             </div>
@@ -1026,7 +1026,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                     .svc-hero-right { order: -1; }
                     .svc-hero-left { text-align: center; }
                     .svc-hero-left .hero-desc { margin: 0 auto; }
-                    .svc-hero-left .hero-btns { justify-content: center; }
+                    .svc-hero-left .hero-btns, .svc-hero-left .home-options { justify-content: center; }
                     .svc-hero-left .s-label { justify-content: center !important; }
                     .svc-hero-left .hero-title { text-align: center !important; }
                     .svc-capabilities-grid,
