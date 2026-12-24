@@ -9,6 +9,7 @@ export default function Footer() {
             </div>
             <div className="f-links">
                 <Link href="/services">Services</Link>
+                <Link href="/products">Products</Link>
                 <Link href="/markets">Markets</Link>
                 <Link href="/process">Process</Link>
                 <Link href="/work">Work</Link>

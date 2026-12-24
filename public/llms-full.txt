@@ -78,12 +78,18 @@ SEO, performance marketing, and growth engineering for measurable organic and pa
 - Aathithyan (India, luxury brand website): 95+ Lighthouse scores, under 1 second average first load
 - LPSM Pvt. Ltd. (India, manufacturing): zero-downtime migration to a unified operations interface
 - Athira Flowers (Dubai, UAE, flower delivery): online store with a CRM, delivering across Dubai, Abu Dhabi and Sharjah; live at athiraflowers.ae
+- Athira Flowers for Business (Dubai, UAE): English and Arabic website for weekly office flowers, event decor and corporate gifting in Dubai, Abu Dhabi and Sharjah; live at athiraflowers.com
 - NeoKlyn Shop (NeoKlyn's own product): a multilingual ecommerce storefront in English, Tamil and Kannada, running as a live demo store at shop.neoklyn.com (demo orders and payments are not real)
 - Shop CRM (NeoKlyn's own product): a billing, customer-credit and collections app for small shops with GST billing, khata and WhatsApp reminders in English, Tamil and Kannada; sign-in at pos.neoklyn.com
+  - Supermarkets and grocery: barcode billing, loose items by weight, offers, loyalty points, counter shifts
+  - Wholesalers and distributors: price tiers, quantity slabs, quotations, credit limits, pick lists and delivery trips
+  - Pharmacies: batch and expiry tracking, soonest expiry sold first
 - NeoKlyn WhatsApp CRM (NeoKlyn's own product): lead capture and customer replies over WhatsApp, with a team inbox, Meta message templates and a 14-day free trial with no credit card; at crm.neoklynlabs.io
+- NeoDrive (NeoKlyn's own product): one library for several Google Drive and S3 accounts, with private links; at neodrive.neoklyn.com
 
 ## Links
 - [Website](https://neoklyn.com)
+- [Products](https://neoklyn.com/products)
 - [Portfolio](https://neoklyn.com/work)
 - [Blog](https://neoklyn.com/insights)
 - [Solutions by business type](https://neoklyn.com/solutions)

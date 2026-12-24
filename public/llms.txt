@@ -12,6 +12,13 @@
 - [Branding & UI/UX](https://neoklyn.com/services/branding): product design and brand identity
 - [Digital Marketing](https://neoklyn.com/services/marketing): SEO, performance marketing, growth
 
+## Products
+- [All products](https://neoklyn.com/products): everything NeoKlyn has built and runs, with links to try each one
+- [Shop CRM](https://pos.neoklyn.com): GST billing software for supermarkets, wholesalers, pharmacies and other shops, in English, Tamil and Kannada
+- [WhatsApp CRM](https://crm.neoklynlabs.io): team inbox and lead capture on the WhatsApp Cloud API, with a 14-day free trial
+- [NeoKlyn Shop](https://shop.neoklyn.com/en): multilingual ecommerce storefront, live as a demo store
+- [NeoDrive](https://neodrive.neoklyn.com): one library for several Google Drive and S3 accounts
+
 ## Solutions by business type
 - [Website for Clinics & Doctors, From ₹50,000](https://neoklyn.com/solutions/website-for-clinics)
 - [B2B Website for Traders & Distributors](https://neoklyn.com/solutions/website-for-traders-and-distributors)

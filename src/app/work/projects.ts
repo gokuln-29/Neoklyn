@@ -288,6 +288,43 @@ export const projects: Project[] = [
     seoTitle: "Athira Flowers Ecommerce Case Study — NeoKlyn",
   },
   {
+    slug: "athira-flowers-corporate",
+    client: "Athira Flowers for Business",
+    title: "A Corporate and Events Website for a Dubai Florist, in English and Arabic",
+    tagline: "A separate website for office flowers, event decor and corporate gifting, built around quote requests.",
+    category: "Corporate Website · Flowers & Events",
+    filters: ["Web"],
+    location: "Dubai, UAE",
+    color: "var(--cyan)",
+    image: "/assets/work/athira-flowers-corporate.webp",
+    liveUrl: "https://athiraflowers.com",
+    keyMetric: "English and Arabic site for UAE offices and events",
+    seoDescription:
+      "How NeoKlyn built an English and Arabic website for Athira Flowers' office flowers, event decor and corporate gifting in Dubai, Abu Dhabi and Sharjah.",
+    description:
+      "We built Athira Flowers' business website for weekly office flowers, event decor and corporate gifting across Dubai, Abu Dhabi and Sharjah, in English and Arabic.",
+    techStack: ["Next.js", "English & Arabic", "Quote requests"],
+    caseStudy: {
+      overview: [
+        "Athira Flowers sells bouquets to individual customers on athiraflowers.ae. Offices and event planners buy differently: they want a written quote, one invoice and a delivery window they can plan around. athiraflowers.com is the website for them.",
+        "It presents three services: weekly office flowers, event decor and corporate gifting. The home page explains how a quote works in four steps and answers the questions companies ask most, such as purchase-order numbers and delivery times.",
+        "There are separate pages for Dubai, Abu Dhabi and Sharjah, a journal, and delivery, refund and privacy pages. The whole site is available in English and Arabic, and visitors who only want a single bouquet are sent to the online shop.",
+      ],
+      challenge:
+        "Companies and event planners need quotes, invoices and set delivery windows, which an online shop for single bouquets does not explain.",
+      solution:
+        "A Next.js website in English and Arabic with service pages, area pages, a clear quote process, a request-a-quote call to action and WhatsApp chat, linked to the existing online shop.",
+      resultsHeading: "Highlights",
+      results: [
+        { metric: "2", description: "Languages: English and Arabic" },
+        { metric: "3", description: "Services: weekly office flowers, event decor and corporate gifting" },
+        { metric: "3", description: "Area pages: Dubai, Abu Dhabi and Sharjah" },
+      ],
+      resultsNote: "Performance figures for this project have not been published.",
+    },
+    seoTitle: "Athira Flowers Corporate Website — NeoKlyn",
+  },
+  {
     slug: "neoklyn-shop",
     client: "NeoKlyn Shop",
     title: "NeoKlyn's Own Ecommerce Store, Live as a Demo",
@@ -344,8 +381,9 @@ export const projects: Project[] = [
     techStack: ["Next.js", "Multilingual", "Billing & credit"],
     caseStudy: {
       overview: [
-        "Shop CRM is a NeoKlyn product built for small shops that run on billing, customer credit and collections. Its promise is simple: billing, customers and credit for every kind of shop.",
+        "Shop CRM is a NeoKlyn product built for shops that run on billing, customer credit and collections. Its promise is simple: billing, customers and credit for every kind of shop.",
         "It covers GST billing, a khata (credit ledger) with collections, and WhatsApp reminders for following up on payments. The app works in English, Tamil and Kannada, and people sign in with an email and password or with a phone code.",
+        "When you sign up you choose your kind of shop. A supermarket gets barcode billing, loose items by weight and offers; a wholesaler gets price tiers, quotations, credit limits and delivery trips; a pharmacy gets batch and expiry tracking, with the soonest expiry sold first.",
         "It is also a working example of the kind of business app NeoKlyn builds: accounts, billing and customer records in a language the user is comfortable with. Only the sign-in and sign-up pages are public, and you can create an account to try it.",
       ],
       challenge:

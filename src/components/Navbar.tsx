@@ -5,16 +5,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '@/components/Logo';
 
-const NAV_ITEMS = [
+const NAV_ITEMS: { href: string; label: string; mobileOnly?: boolean }[] = [
     { href: '/services', label: 'Services' },
+    { href: '/products', label: 'Products' },
     { href: '/markets', label: 'Markets' },
-    { href: '/process', label: 'Process' },
+    { href: '/process', label: 'Process', mobileOnly: true },
     { href: '/work', label: 'Work' },
     { href: '/about', label: 'About' },
     { href: '/insights', label: 'Insights' },
     { href: '/estimate', label: 'Get Estimate' },
     { href: '/website-audit', label: 'Free Audit' },
 ];
+// Eight links is the most the desktop bar fits; the rest stay in the mobile menu and footer.
+const DESKTOP_ITEMS = NAV_ITEMS.filter((item) => !item.mobileOnly);
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -43,7 +46,7 @@ export default function Navbar() {
                     </Link>
                 </div>
                 <ul className="nav-links">
-                    {NAV_ITEMS.map((item) => (
+                    {DESKTOP_ITEMS.map((item) => (
                         <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
                     ))}
                 </ul>
