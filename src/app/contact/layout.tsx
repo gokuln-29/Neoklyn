@@ -8,11 +8,11 @@ export const metadata: Metadata = {
         absolute: "Contact NeoKlyn — Start Your Project",
     },
     description:
-        "Get a free consultation with our engineering team. WhatsApp, email or form — we respond within 4 hours. Let's build together.",
+        "Get a free consultation with our engineering team. WhatsApp, email or form — we respond within 24 hours. Let's build together.",
     openGraph: {
         title: "Contact NeoKlyn — Start Your Project",
         description:
-            "Get a free consultation with our engineering team. WhatsApp, email or form — we respond within 4 hours. Let's build together.",
+            "Get a free consultation with our engineering team. WhatsApp, email or form — we respond within 24 hours. Let's build together.",
         url: "https://neoklyn.com/contact",
         siteName: "NeoKlyn",
         images: DEFAULT_OG_IMAGES,
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         images: DEFAULT_TWITTER_IMAGES,
         title: "Contact NeoKlyn — Start Your Project",
         description:
-            "Get a free consultation with our engineering team. WhatsApp, email or form — we respond within 4 hours. Let's build together.",
+            "Get a free consultation with our engineering team. WhatsApp, email or form — we respond within 24 hours. Let's build together.",
     },
 };
 

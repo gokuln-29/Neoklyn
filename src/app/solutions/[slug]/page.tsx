@@ -49,6 +49,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   if (!solution) notFound();
 
   const url = `https://neoklyn.com/solutions/${solution.slug}`;
+  const mobileCost = slug === "mobile-app-development-cost-india";
   const cases = solution.caseSlugs.map((s) => projectsBySlug[s]).filter(Boolean);
   const serviceName = SERVICE_NAMES[solution.serviceSlug];
 
@@ -101,7 +102,13 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         </div>
 
         <div className="sol-inner">
-          <h2 className="sol-h2">What matters most</h2>
+          {mobileCost && (
+            <div className="sol-cta-btns">
+              <Link href="/estimate?project=mobile" className="btn-main">Estimate my app cost ↗</Link>
+              <a href={whatsappUrl(solution.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-ghost">Discuss my app on WhatsApp</a>
+            </div>
+          )}
+          <h2 className="sol-h2">{mobileCost ? "App development prices by project size" : "What matters most"}</h2>
           <div className="sol-grid">
             {solution.needs.map((need) => (
               <div key={need.title} className="sol-card">
@@ -190,7 +197,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             <h2>Get a fixed quote within 24 hours</h2>
             <p>Tell us what you need. You&apos;ll hear back from the engineer who would build it, with a price, a timeline and what&apos;s included.</p>
             <div className="sol-cta-btns">
-              <Link href="/estimate" className="btn-main">
+              <Link href={mobileCost ? "/estimate?project=mobile" : "/estimate"} className="btn-main">
                 Get a free estimate ↗
               </Link>
               <a href={whatsappUrl(solution.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-ghost">

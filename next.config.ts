@@ -22,6 +22,22 @@ const nextConfig: NextConfig = {
         destination: "https://neoklyn.com/:path*",
         permanent: true,
       },
+      // Keep old social previews pointing to an image even after an article is merged.
+      ...REMOVED_INSIGHTS.flatMap(([slug, destination]) => {
+        const image = /^\/(insights|services)\//.test(destination)
+          ? destination + "/opengraph-image/main"
+          : "/opengraph-image";
+        return ["", "/main"].map(suffix => ({
+          source: `/insights/${slug}/opengraph-image${suffix}`,
+          destination: image,
+          permanent: true,
+        }));
+      }),
+      {
+        source: "/insights/:slug/opengraph-image",
+        destination: "/insights/:slug/opengraph-image/main",
+        permanent: true,
+      },
       ...REMOVED_INSIGHTS.map(([slug, destination]) => ({
         source: `/insights/${slug}`,
         destination,

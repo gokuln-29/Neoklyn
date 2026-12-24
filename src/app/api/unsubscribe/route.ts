@@ -1,3 +1,4 @@
+import { stopNurture } from "@/lib/nurtureStop";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getRateLimitKey, rateLimit } from "@/lib/rateLimit";
@@ -32,12 +33,15 @@ export async function POST(req: NextRequest) {
   if (!email) return NextResponse.json({ error: "Invalid or expired link." }, { status: 400 });
 
   try {
-    const leads = await db.lead.findMany({ where: { email: { equals: email, mode: "insensitive" } } });
-    const stamp = new Date().toISOString();
-    for (const lead of leads) {
-      const meta = lead.metadata && typeof lead.metadata === "object" && !Array.isArray(lead.metadata) ? lead.metadata : {};
-      await db.lead.update({ where: { id: lead.id }, data: { metadata: { ...meta, unsubscribed_at: stamp } } });
-    }
+    await db.$transaction(async tx => {
+      const stamp = new Date().toISOString();
+      // Patch only this key, preserving concurrent CRM changes.
+      await tx.$executeRaw`UPDATE "leads" SET "metadata" =
+        jsonb_set(CASE WHEN jsonb_typeof("metadata") = 'object' THEN "metadata" ELSE '{}'::jsonb END,
+                  '{unsubscribed_at}', to_jsonb(${stamp}::text)), "updatedAt" = now()
+        WHERE lower("email") = ${email}`;
+      await stopNurture(tx, email);
+    });
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Unsubscribe failed:", error);

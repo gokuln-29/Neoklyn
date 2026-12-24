@@ -104,7 +104,7 @@ const CONTACT_CHANNELS = [
         label: 'Email',
         value: 'hello@neoklyn.com',
         href: 'mailto:hello@neoklyn.com',
-        badge: '< 4 hr Reply',
+        badge: 'Reply within 24 hours',
         badgeColor: '#a78bfa',
         icon: (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -212,6 +212,9 @@ const CURRENCY_OPTIONS: Record<CurrencyCode, { label: string; flag: string; rang
         flag: '🇦🇪',
         ranges: [
             { value: 'not-sure', label: "Not sure yet — let's talk" },
+            { value: 'Under AED 5K', label: 'Under AED 5K' },
+            { value: 'AED 5K-10K', label: 'AED 5K - 10K' },
+            { value: 'AED 10K-20K', label: 'AED 10K - 20K' },
             { value: 'AED 20K-50K', label: 'AED 20K - 50K' },
             { value: 'AED 50K-100K', label: 'AED 50K - 100K' },
             { value: 'AED 100K-200K', label: 'AED 100K - 200K' },
@@ -453,8 +456,11 @@ function AnimatedBackground() {
 export default function ContactPage() {
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [formData, setFormData] = useState({
-        name: '', email: '', company: '', budget: '', services: [] as string[], details: ''
+        name: '', email: '', phone: '', company: '', budget: '', services: [] as string[], details: ''
     });
+    const requestId = useRef('');
+    const [submitError, setSubmitError] = useState('');
+    const [briefFailed, setBriefFailed] = useState(false);
     const [submittedEmail, setSubmittedEmail] = useState('');
     const [focusedField, setFocusedField] = useState<string | null>(null);
     const [currency, setCurrency] = useState<CurrencyCode>('INR');
@@ -552,7 +558,7 @@ export default function ContactPage() {
 
     function resetInquiryForm() {
         setStatus('idle');
-        setFormData({ name: '', email: '', company: '', budget: '', services: [], details: '' });
+        setFormData({ name: '', email: '', phone: '', company: '', budget: '', services: [], details: '' });
         setBriefFile(null);
         setFileError('');
         setTouched({ name: false, email: false, details: false });
@@ -561,65 +567,33 @@ export default function ContactPage() {
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setTouched({ name: true, email: true, details: true });
-        if (!isFormValid || fileError) return;
+        if (!isFormValid || fileError || status === 'loading') return;
+        setSubmitError('');
 
         setStatus('loading');
 
         try {
-            const selectedBudget = CURRENCY_OPTIONS[currency].ranges.find((range) => range.value === formData.budget)?.label;
+            requestId.current ||= crypto.randomUUID();
             const payload = new FormData();
-            payload.append('_subject', `New Project Inquiry from ${formData.name}`);
-            payload.append('name', formData.name.trim());
-            payload.append('email', formData.email.trim());
-            payload.append('company', formData.company.trim() || 'Not specified');
-            payload.append('country', `${detectedCountry.flag} ${detectedCountry.name} (${detectedCountry.code})`);
-            payload.append('currency', currency);
-            payload.append('budget', selectedBudget || 'Not specified');
-            payload.append('services', formData.services.length ? formData.services.join(', ') : 'Not specified');
-            payload.append('details', formData.details.trim());
-            payload.append('_template', 'box');
-            payload.append('_captcha', 'false');
-
-            if (briefFile) {
-                payload.append('attachment', briefFile);
-                payload.append('attachment_note', 'File attached via contact intake form');
-            }
-
-            const res = await fetch('https://formsubmit.co/ajax/hello@neoklyn.com', {
-                method: 'POST',
-                headers: {
-                    'Accept': 'application/json'
-                },
-                body: payload,
-            });
-
-            if (res.ok) {
+            payload.append('inquiry', JSON.stringify({
+                ...formData, requestId: requestId.current, currency, country: detectedCountry.name,
+                attribution: getAttribution(),
+            }));
+            if (briefFile) payload.append('attachment', briefFile);
+            const res = await fetch('/api/contact', { method: 'POST', body: payload });
+            const result = await res.json();
+            if (res.ok && result.success && result.id) {
+                requestId.current = '';
+                setBriefFailed(result.briefSent === false);
                 trackEvent('contact_form_submit', { form_name: 'contact_enterprise' });
-                // Persist lead in CMS (fire-and-forget)
-                fetch('/api/leads', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        type: 'CONTACT',
-                        email: formData.email.trim(),
-                        name: formData.name.trim() || undefined,
-                        company: formData.company.trim() || undefined,
-                        message: formData.details.trim() || undefined,
-                        source: 'contact_enterprise_form',
-                        metadata: {
-                            budget: formData.budget || undefined,
-                            services: formData.services.length ? formData.services : undefined,
-                            attribution: getAttribution(),
-                        },
-                    }),
-                }).catch(() => {});
                 setSubmittedEmail(formData.email.trim());
                 setStatus('success');
-                setFormData({ name: '', email: '', company: '', budget: '', services: [], details: '' });
+                setFormData({ name: '', email: '', phone: '', company: '', budget: '', services: [], details: '' });
                 setBriefFile(null);
                 setFileError('');
                 setTouched({ name: false, email: false, details: false });
             } else {
+                setSubmitError(result.error || '');
                 setStatus('error');
             }
         } catch {
@@ -646,7 +620,7 @@ export default function ContactPage() {
                     titleOutline="LET'S"
                     titleSolid="BUILD"
                     titleColorClass="title-cyan"
-                    description="Websites from ₹50,000, apps and AI agents from ₹1 lakh. Tell us what you need, big or small. We reply within 4 hours with next steps and a rough estimate."
+                    description="Websites from ₹50,000, apps and AI agents from ₹1 lakh. Tell us what you need, big or small. We reply within 24 hours with next steps and a rough estimate."
                 />
 
                 <div className="reveal contact-root">
@@ -726,7 +700,7 @@ export default function ContactPage() {
                                 <span className="status-dot" />
                                 <span className="status-text">All systems operational</span>
                             </div>
-                            <p className="status-desc">Average response time: <strong style={{ color: 'var(--cyan)' }}>&lt; 4 hours</strong></p>
+                            <p className="status-desc">Response time: <strong style={{ color: 'var(--cyan)' }}>Within 24 hours</strong></p>
                         </div>
                     </div>
 
@@ -762,9 +736,10 @@ export default function ContactPage() {
                                     <p className="success-body">
                                         Project details logged. A partner will contact{' '}
                                         <strong style={{ color: 'var(--white)' }}>{submittedEmail || 'your email'}</strong>{' '}
-                                        within 4 hours.
+                                        within 24 hours.
                                     </p>
 
+                                    {briefFailed && <p role="alert">Your enquiry is saved. We couldn’t confirm delivery of your brief. Please email the file to <a href="mailto:hello@neoklyn.com">hello@neoklyn.com</a>.</p>}
                                     <div className="success-actions">
                                         <a
                                             href="https://wa.me/916380202766?text=Hi%20NeoKlyn%2C%20I%20just%20submitted%20the%20inquiry%20form"
@@ -793,7 +768,7 @@ export default function ContactPage() {
                                                 <label>Full Name <span className="req">*</span></label>
                                                 <input
                                                     type="text"
-                                                    name="name"
+                                                    name="name" maxLength={200}
                                                     placeholder="John Doe"
                                                     value={formData.name}
                                                     onChange={handleChange}
@@ -830,12 +805,19 @@ export default function ContactPage() {
                                             </div>
                                         </div>
 
+                                        <div className="form-group">
+                                            <label htmlFor="contact-phone">WhatsApp or phone (optional)</label>
+                                            <input id="contact-phone" type="tel" name="phone" autoComplete="tel"
+                                                maxLength={20} placeholder="Include your country code" className="c-input"
+                                                value={formData.phone} onChange={handleChange} disabled={status === 'loading'} />
+                                        </div>
+
                                         <div className="form-row">
                                             <div className={`form-group ${focusedField === 'company' ? 'focused' : ''}`}>
                                                 <label>Company</label>
                                                 <input
                                                     type="text"
-                                                    name="company"
+                                                    name="company" maxLength={200}
                                                     placeholder="Acme Corp"
                                                     value={formData.company}
                                                     onChange={handleChange}
@@ -968,7 +950,7 @@ export default function ContactPage() {
                                         <div className={`form-group ${focusedField === 'details' ? 'focused' : ''}`}>
                                             <label>Project Details <span className="req">*</span></label>
                                             <textarea
-                                                name="details"
+                                                name="details" maxLength={5000}
                                                 placeholder="Scope, timeline, core objectives, tech stack preferences..."
                                                 value={formData.details}
                                                 onChange={handleChange}
@@ -989,7 +971,7 @@ export default function ContactPage() {
                                         {status === 'error' && (
                                             <div className="error-banner">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
-                                                Something went wrong. Email us at{' '}
+                                                {submitError || 'We could not confirm your enquiry. Please retry.'} Or email us at{' '}
                                                 <a href="mailto:hello@neoklyn.com" style={{ color: 'var(--cyan)', textDecoration: 'underline' }}>hello@neoklyn.com</a>
                                             </div>
                                         )}
@@ -1012,7 +994,7 @@ export default function ContactPage() {
 
                                         <p className="form-footer-note">
                                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-                                            Your data is encrypted and never shared with third parties.
+                                            We use your details to respond to your enquiry. <a href="/privacy">Privacy policy</a>
                                         </p>
                                     </form>
                                 </>

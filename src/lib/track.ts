@@ -54,6 +54,7 @@ export type Attribution = {
   referrer?: string;
   landing_page?: string;
   captured_at?: string;
+  ga_client_id?: string;
 };
 
 const ATTRIBUTION_KEY = "nk_attribution";
@@ -107,5 +108,11 @@ export function captureAttribution() {
 /** Attribution to attach to a lead submission. Empty object when unknown. */
 export function getAttribution(): Attribution {
   if (typeof window === "undefined") return {};
-  return readStored() ?? {};
+  const attribution = readStored() ?? {};
+  const w = window as TrackWindow & { nkGaClientId?: string; "ga-disable-G-C9FYRR791J"?: boolean };
+  const id = w.nkGaClientId;
+  if (id && !w["ga-disable-G-C9FYRR791J"] && /^\d{1,12}\.\d{10}$/.test(id)) {
+    return { ...attribution, ga_client_id: id };
+  }
+  return attribution;
 }

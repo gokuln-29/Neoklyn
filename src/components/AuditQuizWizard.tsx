@@ -1,5 +1,6 @@
 "use client";
 
+import FollowUpConsent from "./FollowUpConsent";
 import Link from "next/link";
 import { useState } from "react";
 import { getAttribution, trackEvent } from "@/lib/track";
@@ -29,6 +30,7 @@ export default function AuditQuizWizard() {
   const [email, setEmail] = useState("");
   const [touched, setTouched] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [followUp, setFollowUp] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<AuditResult | null>(null);
 
@@ -58,7 +60,7 @@ export default function AuditQuizWizard() {
           email,
           utmSource: getUtmParam("utm_source"),
           utmCampaign: getUtmParam("utm_campaign"),
-          attribution: getAttribution(),
+          followUp, attribution: getAttribution(),
         }),
       });
 
@@ -127,9 +129,10 @@ export default function AuditQuizWizard() {
                     <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="jane@company.com" />
                     {touched && emailError && <span className="audit-error">{emailError}</span>}
                   </div>
+                  <FollowUpConsent checked={followUp} onChange={setFollowUp} />
                   {error && <div className="audit-api-error">{error}</div>}
                   <p className="audit-followup-note" style={{ margin: 0 }}>
-                    We&apos;ll email your results plus a few short, useful follow-ups over about two weeks. Unsubscribe any time.
+                    We&apos;ll email a copy of your results.
                   </p>
                   <button type="button" className="btn-main audit-submit-btn" onClick={() => void submit()} disabled={isLoading}>
                     {isLoading ? "Analyzing..." : "Get My Results →"}

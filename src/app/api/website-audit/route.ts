@@ -1,3 +1,4 @@
+import { nurtureConsent } from "@/lib/nurtureConsent";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
@@ -80,7 +81,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Too many audits from your network. Please try again in a few minutes." }, { status: 429 });
   }
 
-  let body: { url?: string; email?: string; name?: string; attribution?: unknown };
+  let body: { url?: string; email?: string; name?: string; followUp?: unknown; attribution?: unknown };
   try {
     body = await req.json();
   } catch {
@@ -116,6 +117,7 @@ export async function POST(req: NextRequest) {
   }
 
   const segment = segmentForScore(report.score);
+  let leadSaved = false;
   try {
     await db.lead.create({
       data: {
@@ -131,26 +133,26 @@ export async function POST(req: NextRequest) {
           score: report.score,
           categoryScores: Object.fromEntries(report.categories.map((c) => [c.id, c.score])),
           topFixes: report.topFixes.map((f) => ({ id: f.id, label: f.label, fix: f.fix })),
-          // The form tells people a few follow-up emails will come; this records that notice was shown.
-          nurture_ok: true,
+          ...nurtureConsent(body.followUp),
           attribution: cleanAttribution(body.attribution) ?? null,
         },
       },
     });
-  } catch (error) {
-    // The visitor still gets their report; the lead just isn't saved.
-    console.error("Website audit lead persistence failed:", error);
+    leadSaved = true;
+  } catch {
+    console.error("Website audit lead save failed");
   }
 
-  const emailed = isMailerConfigured() && rateLimit(`website-audit:mail:${email}`, { limit: 2, windowSeconds: 3600 }).success;
-  if (emailed) {
-    void sendMail({
+  let emailed = false;
+  const canEmail = isMailerConfigured() && rateLimit(`website-audit:mail:${email}`, { limit: 2, windowSeconds: 3600 }).success;
+  if (canEmail) {
+    emailed = await sendMail({
       from: '"NeoKlyn" <hello@neoklyn.com>',
       to: email,
       replyTo: CONTACT_EMAIL,
       subject: `Your website audit: ${report.score}/100 for ${host(report.finalUrl)}`,
       html: resultsEmail(report, name),
-    }).catch((error) => console.error("Audit results email failed:", error));
+    }).catch(() => { console.error("Audit results email failed"); return false; });
     void sendMail({
       from: `"NeoKlyn Website" <${CONTACT_EMAIL}>`,
       to: CONTACT_EMAIL,
@@ -160,5 +162,5 @@ export async function POST(req: NextRequest) {
     }).catch((error) => console.error("Audit owner alert failed:", error));
   }
 
-  return NextResponse.json({ report, emailed });
+  return NextResponse.json({ report, emailed, leadSaved });
 }

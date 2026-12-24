@@ -1,3 +1,5 @@
+import DailySales from "@/components/admin/DailySales";
+import { excludeQA } from "@/lib/dailySales";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import StatCard from "@/components/admin/StatCard";
@@ -42,14 +44,14 @@ export default async function GrowthPage({ searchParams }: { searchParams: Promi
 
   const [leads, waiting] = await Promise.all([
     db.lead.findMany({
-      where: { createdAt: { gte: metricsQueryStart(days, now) } },
+      where: { ...excludeQA, createdAt: { gte: metricsQueryStart(days, now) } },
       select: { type: true, source: true, status: true, segment: true, sequenceStage: true, createdAt: true, metadata: true },
       orderBy: { createdAt: "asc" },
       take: 5000,
     }),
     db.lead.count({
       where: {
-        status: "NEW",
+        ...excludeQA, status: "NEW",
         createdAt: { lt: new Date(now.getTime() - 24 * 60 * 60 * 1000), gte: new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000) },
       },
     }),
@@ -77,6 +79,7 @@ export default async function GrowthPage({ searchParams }: { searchParams: Promi
         </nav>
       </div>
 
+      <DailySales now={now} />
       <div className="stat-cards-grid gr-stats">
         <StatCard
           label={`Leads, last ${days} days`}
@@ -89,7 +92,7 @@ export default async function GrowthPage({ searchParams }: { searchParams: Promi
         <StatCard label="Hot leads" value={m.hot} icon="🔥" color="var(--admin-red)" />
         <StatCard label="Waiting for a reply, 24h or more" value={waiting} icon="⏳" color="var(--admin-yellow)" />
         <StatCard label="Handled (status past New)" value={m.total ? `${handledPct}%` : "–"} icon="✅" color="var(--admin-green)" />
-        <StatCard label="Booked or closed" value={m.booked} icon="🤝" color="var(--admin-violet)" />
+        <StatCard label="Won deals" value={m.won} icon="🤝" color="var(--admin-violet)" />
       </div>
 
       {waiting > 0 && (
@@ -174,12 +177,13 @@ export default async function GrowthPage({ searchParams }: { searchParams: Promi
         </section>
         <section className="gr-card">
           <h2 className="gr-h">Follow-up emails</h2>
+          <p className="gr-empty">Optional emails on days 1, 3, 7 and 14. After a reply or meeting, mark the lead Contacted or Booked to stop the series for that address.</p>
           {m.nurture.optedIn === 0 ? (
             <p className="gr-empty">No leads have opted in to the follow-up series yet.</p>
           ) : (
             <dl className="gr-dl">
-              <div><dt>Leads in the series</dt><dd>{m.nurture.optedIn}</dd></div>
-              <div><dt>Emails sent so far</dt><dd>{m.nurture.emailsSent}</dd></div>
+              <div><dt>Explicit opt-ins</dt><dd>{m.nurture.optedIn}</dd></div>
+              <div><dt>Emails accepted by mail server</dt><dd>{m.nurture.emailsSent}</dd></div>
               <div><dt>Unsubscribed</dt><dd>{m.nurture.unsubscribed}</dd></div>
             </dl>
           )}

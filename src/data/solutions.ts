@@ -438,30 +438,30 @@ export const solutions: Solution[] = [
   {
     slug: "mobile-app-development-cost-india",
     serviceSlug: "mobile",
-    metaTitle: "Mobile App Development Cost in India (₹1-4 Lakh) | NeoKlyn",
+    metaTitle: "Mobile App Development Cost in India | MVP to Enterprise",
     metaDescription:
-      "What a mobile app costs in India: typical ₹1-4 lakh range, what moves the price, timelines and what to ask for in a quote. Fixed price, you own the code.",
+      "Compare NeoKlyn’s mobile app prices in India, starting at ₹1 lakh for an MVP. See delivery times, feature costs and recurring fees, then get a free estimate.",
     eyebrow: "Mobile app cost in India",
     titleOutline: "MOBILE APP",
-    titleSolid: "COST",
+    titleSolid: "COST IN INDIA",
     intro:
-      "Mobile app quotes in India range from a few thousand rupees to crores, which is no use when you are trying to budget. Here is the range we work in, what moves a project up or down it, and what to insist on in any quote you get, ours or someone else's.",
+      "A first version of a mobile app at NeoKlyn typically costs ₹1 lakh to ₹4.15 lakh on a standard schedule. Start with one customer task, such as booking an appointment, and decide which features must be ready on launch day.",
     needs: [
       {
-        title: "What an app does sets the price",
-        body: "A booking or appointment app, an ordering app and a membership or field-staff app are different amounts of work. The number of screens matters less than logins, payments, notifications, admin tools and integrations.",
+        title: "First release · ₹1–4.15 lakh",
+        body: "Allow 3–6 weeks. For example, a booking app might let customers sign in, reserve a slot and receive a reminder. If the clinic already has a scheduling system, check how the app will connect to it.",
       },
       {
-        title: "One codebase or two",
-        body: "A cross-platform app covers iOS and Android from one codebase and is usually the right starting point for a first version. Separate native apps cost more and are justified when you need deep device features or maximum performance.",
+        title: "Growth stage · ₹4.15–12.45 lakh",
+        body: "Allow 6–10 weeks. An ordering app for several branches may need separate staff roles, a shared catalogue and inventory updates. Decide who handles cancellations and refunds.",
       },
       {
-        title: "The back end is half the work",
-        body: "Most apps need a server, database and an admin panel to manage content, users or orders. A quote that only mentions screens is missing half the project.",
+        title: "Enterprise · ₹12.45–29.05 lakh",
+        body: "Allow 10–16 weeks. A field service app may need offline records, approval levels and integration with existing business software. Include time to test how conflicting edits are resolved.",
       },
       {
-        title: "Running costs are separate",
-        body: "Store accounts, hosting, SMS or WhatsApp messaging and any paid APIs are ongoing costs. A good quote lists them so there are no surprises after launch.",
+        title: "What changes the estimate?",
+        body: "The calculator includes up to three selected features in each base range. A fourth adds 8%. For example, adding offline access to an MVP with sign-in, notifications and maps changes the standard estimate to ₹1.08–4.48 lakh.",
       },
     ],
     builds: [
@@ -475,8 +475,8 @@ export const solutions: Solution[] = [
     pricing: {
       from: "From ₹1 lakh",
       detail:
-        "Mobile apps typically range ₹1-4 lakh (about $1,200-5,000) depending on scope. Complex apps, large integrations or custom native work are quoted individually. The quote is fixed and written, and you receive it within 24 hours.",
-      timeline: "Typically 2-5 weeks for a focused first version",
+        "These are NeoKlyn planning ranges for standard delivery. A fixed quote depends on the agreed scope. Budget separately for store accounts, hosting, messaging, paid APIs and ongoing maintenance.",
+      timeline: "3–6 weeks for a standard MVP",
     },
     caseSlugs: [],
     extra: {
@@ -497,17 +497,17 @@ export const solutions: Solution[] = [
       {
         question: "How much does a mobile app cost in India?",
         answer:
-          "At NeoKlyn, mobile apps typically range ₹1-4 lakh (about $1,200-5,000) depending on scope, fixed price. The biggest factors are accounts and payments, the admin back end, integrations and how many user types the app has.",
+          "NeoKlyn estimates ₹1–4.15 lakh for a standard mobile MVP with up to three selected features. The biggest factors are accounts and payments, the admin back end, integrations and how many user types the app has.",
       },
       {
         question: "What does app development cost in Chennai or elsewhere in Tamil Nadu?",
         answer:
-          "Our range is the same wherever you are in India: typically ₹1-4 lakh, quoted on what the app does and not on your city. We are based in Krishnagiri, Tamil Nadu, and run projects over calls and WhatsApp, so an iOS and Android app for a Chennai, Coimbatore or Hosur business is scoped the same way.",
+          "Our range is the same wherever you are in India: typically ₹1–4.15 lakh for a standard MVP, quoted on what the app does and not on your city. We are based in Krishnagiri, Tamil Nadu, and run projects over calls and WhatsApp, so an iOS and Android app for a Chennai, Coimbatore or Hosur business is scoped the same way.",
       },
       {
         question: "How long does it take to build an app?",
         answer:
-          "A focused first version typically takes 2-5 weeks. Larger apps with many integrations take longer, and we put the timeline in the written quote.",
+          "A focused first version typically takes 3–6 weeks. Larger apps with many integrations take longer, and we put the timeline in the written quote.",
       },
       {
         question: "Should I build for iPhone and Android together?",
@@ -527,7 +527,7 @@ export const solutions: Solution[] = [
     related: [
       { href: "/insights/native-vs-cross-platform-app-development", label: "Native vs cross-platform: cost and timeline guide" },
       { href: "/services/mobile", label: "Mobile app development services" },
-      { href: "/estimate", label: "Get a free app estimate" },
+      { href: "/estimate?project=mobile", label: "Get a free app estimate" },
       { href: "/insights/website-development-cost-guide", label: "Website development cost guide" },
     ],
     whatsappMessage: "Hi NeoKlyn, I'm planning a mobile app and want a rough cost and timeline.",

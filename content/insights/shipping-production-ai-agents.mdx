@@ -1,20 +1,22 @@
 ---
-title: "Shipping Production AI Agents with Human-in-the-Loop Controls"
+title: "Shipping AI Agents to Production: A Guide to Multi-Agent Systems"
+seoTitle: "Production AI Agents: How to Evaluate an Agency"
 slug: "shipping-production-ai-agents"
 category: "AI Agents"
 categorySlug: "ai-agents"
 date: "Mar 24, 2026"
-readTime: "9 min read"
+readTime: "3 min read"
 author: "Gokulnath N"
 color: "var(--cyan)"
-excerpt: "A practical field guide for moving agent prototypes into reliable production systems with observability, guardrails, and human approvals."
-metaDescription: "Learn how to ship production AI agents with guardrails, observability, and human-in-the-loop approvals using a practical architecture from NeoKlyn."
+excerpt: "See how a multi-agent workflow handles a failed handoff and what to ask an agency before approving a production rollout."
+metaDescription: "Hiring an agency to build a multi-agent system? Use these five questions to check handoffs, human approvals, operating costs and recovery before launch."
 primaryKeyword: "production ai agents"
 secondaryKeywords:
   - "ai agent observability"
   - "human in the loop ai"
   - "langchain production"
 outline:
+  - "How to evaluate an AI agent development agency"
   - "Prototype vs Production"
   - "Reference Architecture"
   - "Guardrails and Safety"
@@ -23,9 +25,23 @@ outline:
   - "Rollout Strategy"
 ---
 
-Teams usually build a promising demo quickly, then hit a wall when moving to production. The gap is rarely model quality alone. It is usually about safety, reliability, ownership, and operating discipline.
+If you are hiring an agency to ship a multi-agent system, ask for a demo in which one step fails. Watch what happens to the customer request, who gets notified and whether the team can resume work without repeating an action.
 
-At NeoKlyn, we treat AI agents as operational systems, not demo scripts. That means traceability, deterministic fallbacks, clear escalation paths, and measurable business outcomes.
+## How to evaluate an AI agent development agency
+
+Imagine a sales workflow where one agent reads an enquiry, a second checks the CRM and a third drafts a quote for a salesperson to approve. The CRM saves the enquiry but times out before confirming it. A blind retry could create a second deal and put two salespeople in touch with the same buyer.
+
+A useful demo shows how the system checks the original request ID, finds the saved deal and resumes the quote. If it cannot confirm what happened, the salesperson should see a pending task with the original enquiry attached.
+
+Ask each agency to show you the same five things.
+
+1. **Why use multiple agents?** Ask which decisions need separate tools or permissions. A fixed sequence of predictable steps may only need a single workflow.
+2. **What crosses each handoff?** Look for a sample record that shows the request ID, the fields passed forward and the owner of the next step.
+3. **Who can approve a quote?** Ask the team to change the amount after approval. The revised quote should require a fresh review before anyone sends it.
+4. **How much does a completed task cost?** Include retries and staff review time. Compare the result with the cost of handling the same enquiries manually.
+5. **How do we take over?** Ask the operator to pause automation and finish one pending request by hand. Check whether the history makes the next action clear.
+
+Planning a pilot? [Discuss your workflow with NeoKlyn](/contact). Tell us which tools you use, where work gets stuck and which decisions your team needs to approve.
 
 ## Prototype vs Production
 

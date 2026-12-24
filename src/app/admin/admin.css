@@ -1452,3 +1452,16 @@
     position: static;
   }
 }
+
+.sales-alerts { display:flex; align-items:center; gap:6px; font-size:13px; }
+.sales-alerts a { color:var(--admin-text); border:1px solid var(--admin-border); padding:7px 10px; border-radius:8px; white-space:nowrap; text-decoration:none; }
+.sales-alerts a[data-active="true"] { color:var(--admin-accent); background:rgba(6,182,212,.09); }
+.sales-alerts a[data-status="OVERDUE"][data-active="true"] { color:#fb7185; background:rgba(244,63,94,.1); }
+.sales-alerts a:hover, .sales-alerts a:focus-visible { text-decoration:underline; }
+@media (max-width: 680px) {
+  .admin-topbar:has(.sales-alerts) .topbar-left { display:none; }
+  .admin-topbar:has(.sales-alerts) { padding:0 8px; justify-content:flex-end; }
+  .admin-topbar .topbar-right:has(.sales-alerts) { gap:4px; }
+  .sales-alerts { gap:3px; font-size:11px; }
+  .sales-alerts a { padding:8px 5px; }
+}

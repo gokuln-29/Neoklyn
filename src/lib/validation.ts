@@ -82,10 +82,6 @@ export const createLeadSchema = z.object({
   metadata: z.any().optional(),
 });
 
-export const updateLeadStatusSchema = z.object({
-  status: z.enum(["NEW", "CONTACTED", "QUALIFIED", "NURTURING", "BOOKED", "CLOSED"]),
-});
-
 // ─── Auth Schemas ───────────────────────────────────────
 
 export const loginSchema = z.object({

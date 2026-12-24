@@ -1,3 +1,4 @@
+import AgencyComparison from "@/components/insights/AgencyComparison";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -66,6 +67,9 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
+const agencyGuide = "how-to-choose-a-web-development-agency";
+const agencyDescription = "Compare two web development agencies with a six-question scorecard. Check first-year costs, ownership, testing and support before paying a deposit.";
+
 export async function generateMetadata({
   params,
 }: {
@@ -83,10 +87,10 @@ export async function generateMetadata({
   }
 
   const post = insight.post;
-  const title = buildTitle(post.seoTitle || post.title);
-  const description = post.metaDescription;
+  const title = buildTitle(slug === agencyGuide ? "How to Choose a Web Development Agency" : post.seoTitle || post.title);
+  const description = slug === agencyGuide ? agencyDescription : post.metaDescription;
   const canonicalUrl = `https://neoklyn.com/insights/${post.slug}`;
-  const ogImageUrl = `${canonicalUrl}/opengraph-image`;
+  const ogImageUrl = `${canonicalUrl}/opengraph-image/main`;
 
   return {
     title: {
@@ -195,8 +199,8 @@ export default async function BlogPostPage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.metaDescription,
-    image: `https://neoklyn.com/insights/${post.slug}/opengraph-image`,
+    description: slug === agencyGuide ? agencyDescription : post.metaDescription,
+    image: `https://neoklyn.com/insights/${post.slug}/opengraph-image/main`,
     keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(", "),
     author: {
       "@type": "Person",
@@ -274,6 +278,7 @@ export default async function BlogPostPage({
           <aside className="ins-toc reveal">
             <h3>On This Page</h3>
             <ul>
+              {slug === agencyGuide && <li><a href="#compare-proposals">Compare two proposals</a></li>}
               {tocItems.map((item) => (
                 <li key={item.id}>
                   <a href={`#${item.id}`}>{item.title}</a>
@@ -283,6 +288,7 @@ export default async function BlogPostPage({
           </aside>
 
           <article className="ins-article reveal">
+            {slug === agencyGuide && <AgencyComparison />}
             {tsPost ? (
               <>
                 <p className="ins-lead">{tsPost.content.intro}</p>

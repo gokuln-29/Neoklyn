@@ -1,162 +1,126 @@
+import { z } from "zod";
 import { db } from "@/lib/db";
-import { sendMail } from "@/lib/mailer";
+import { isMailerConfigured, sendMail } from "@/lib/mailer";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import { NURTURE_DAYS, buildNurtureEmail, type NurtureContext, type Track } from "@/lib/nurtureContent";
+import { NURTURE_DAYS, buildNurtureEmail, type Track } from "@/lib/nurtureContent";
 import { canSignUnsubscribe, unsubscribeApiUrl, unsubscribePageUrl } from "@/lib/unsubscribe";
+import { CONSENT_VERSION, optedIn } from "./nurtureConsent";
+import { addressKey } from "./nurtureStop";
+import type { Prisma } from "@prisma/client";
 
-type LeadRow = Awaited<ReturnType<typeof db.lead.findMany>>[number];
+const DAY = 86400000;
+const active = ["NEW","NURTURING"] as const;
 
-const DAY = 24 * 60 * 60 * 1000;
-const MAX_LATE_MS = 5 * DAY; // don't send a stale email if the job was down for days
-const MIN_GAP_MS = 20 * 60 * 60 * 1000; // at most one email a day per lead
-// Statuses that mean a person is already talking to the lead, so automation stops.
-const ACTIVE_STATUSES = ["NEW", "NURTURING"] as const;
-
-function metaOf(lead: LeadRow): Record<string, unknown> {
-  return lead.metadata && typeof lead.metadata === "object" && !Array.isArray(lead.metadata)
-    ? (lead.metadata as Record<string, unknown>)
-    : {};
-}
-
-export function trackFor(lead: LeadRow): Track | null {
-  if (lead.source === "website_audit") return "website";
-  if (lead.source === "estimate_wizard") return "estimate";
-  if (lead.source === "audit_landing_page") return "ai";
+function trackFor(lead: { type: string; source: string | null }): Track | null {
+  if (lead.type === "AUDIT_QUIZ" && lead.source === "website_audit") return "website";
+  if (lead.type === "AUDIT_QUIZ" && lead.source === "audit_landing_page") return "ai";
+  if (lead.type === "CONSULTATION" && lead.source === "estimate_wizard") return "estimate";
   return null;
 }
 
-function contextFor(lead: LeadRow, track: Track): NurtureContext {
-  const meta = metaOf(lead);
-  const ctx: NurtureContext = { firstName: (lead.name || "").trim().split(/\s+/)[0] || undefined };
-  if (track === "website") {
-    try {
-      ctx.host = new URL(String(meta.url || "")).hostname.replace(/^www\./, "");
-    } catch {
-      /* leave undefined */
-    }
-    if (typeof meta.score === "number") ctx.score = meta.score;
-    if (Array.isArray(meta.topFixes)) {
-      // New leads store {label, fix}; older ones stored check ids only.
-      ctx.topFixes = meta.topFixes
-        .filter((f): f is { label: string; fix: string } => !!f && typeof f === "object" && "label" in f && "fix" in f)
-        .map((f) => ({ label: String(f.label), fix: String(f.fix) }));
-    }
-  }
-  if (track === "estimate" && typeof meta.projectType === "string") ctx.projectType = meta.projectType;
-  return ctx;
+async function engaged(email: string) {
+  return db.lead.findFirst({
+    where: {
+      email: { equals: email, mode: "insensitive" },
+      OR: [
+        { type: "CONTACT" },
+        { status: { notIn: [...active] } },
+        { metadata: { path: ["unsubscribed_at"], string_starts_with: "" } },
+      ],
+    },
+    select: { id: true },
+  });
 }
 
-export type NurtureResult = {
-  considered: number;
-  sent: Array<{ email: string; track: Track; step: number; subject: string }>;
-  skipped: Record<string, number>;
-};
+export function sendingWindow(now: Date) {
+  const hour = new Date(now.getTime() + 330 * 60000).getUTCHours();
+  return hour >= 9 && hour < 18;
+}
 
-/**
- * Sends the next due follow-up email to each eligible lead. A lead is eligible
- * only if it opted in (metadata.nurture_ok, set when the form showed the
- * notice), has not unsubscribed, and nobody has started talking to them.
- */
-export async function runNurture(opts: { dryRun?: boolean; now?: Date } = {}): Promise<NurtureResult> {
-  const now = opts.now ?? new Date();
-  const result: NurtureResult = { considered: 0, sent: [], skipped: {} };
-  const skip = (reason: string) => {
-    result.skipped[reason] = (result.skipped[reason] || 0) + 1;
-  };
-
-  if (!canSignUnsubscribe()) {
-    throw new Error("No signing secret for unsubscribe links. Set UNSUBSCRIBE_SECRET (or AUTH_SECRET) before sending marketing email.");
+export async function runNurture({ dryRun = true, now = new Date() } = {}) {
+  const result = { considered: 0, eligible: 0, sent: 0, uncertain: 0 };
+  if (!dryRun && (!canSignUnsubscribe() || !isMailerConfigured())) {
+    throw Error("Follow-up signing or SMTP configuration missing");
   }
-
-  const candidates = await db.lead.findMany({
-    where: {
-      type: { in: ["AUDIT_QUIZ", "CONSULTATION"] },
-      status: { in: [...ACTIVE_STATUSES] },
-      sequenceStage: { lt: NURTURE_DAYS.length },
-      createdAt: { gte: new Date(now.getTime() - 40 * DAY) },
-    },
-    orderBy: { createdAt: "asc" },
-    take: 500,
-  });
-
-  // If a person is already in conversation with this address, stop all automation for it.
-  const emails = [...new Set(candidates.map((l) => l.email.toLowerCase()))];
-  const engaged = new Set(
-    (
-      await db.lead.findMany({
-        where: {
-          email: { in: emails, mode: "insensitive" },
-          OR: [{ type: "CONTACT" }, { status: { in: ["CONTACTED", "QUALIFIED", "BOOKED", "CLOSED"] } }],
-        },
-        select: { email: true },
-      })
-    ).map((l) => l.email.toLowerCase())
-  );
-
-  for (const lead of candidates) {
-    result.considered++;
-    const meta = metaOf(lead);
-    const track = trackFor(lead);
-    if (!track) {
-      skip("no track for source");
-      continue;
-    }
-    if (meta.nurture_ok !== true) {
-      skip("did not opt in");
-      continue;
-    }
-    if (meta.unsubscribed_at) {
-      skip("unsubscribed");
-      continue;
-    }
-    if (engaged.has(lead.email.toLowerCase())) {
-      skip("already in conversation");
-      continue;
-    }
-
-    const step = lead.sequenceStage + 1;
-    const due = lead.createdAt.getTime() + NURTURE_DAYS[lead.sequenceStage] * DAY;
-    if (now.getTime() < due) {
-      skip("not due yet");
-      continue;
-    }
-    if (now.getTime() - due > MAX_LATE_MS) {
-      skip("overdue, too stale to send");
-      continue;
-    }
-    const lastSent = typeof meta.nurture_last_sent_at === "string" ? Date.parse(meta.nurture_last_sent_at) : 0;
-    if (lastSent && now.getTime() - lastSent < MIN_GAP_MS) {
-      skip("sent within 20 hours");
-      continue;
-    }
-
-    const { subject, html } = buildNurtureEmail(track, step, contextFor(lead, track), unsubscribePageUrl(lead.email));
-    result.sent.push({ email: lead.email, track, step, subject });
-    if (opts.dryRun) continue;
-
-    const ok = await sendMail({
-      from: `"Gokulnath at NeoKlyn" <${CONTACT_EMAIL}>`,
-      to: lead.email,
-      replyTo: CONTACT_EMAIL,
-      subject,
-      html,
-      headers: {
-        "List-Unsubscribe": `<${unsubscribeApiUrl(lead.email)}>, <mailto:${CONTACT_EMAIL}?subject=unsubscribe>`,
-        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-      },
+  if (!dryRun && !sendingWindow(now)) return result;
+  const where: Prisma.LeadWhereInput = {
+    status: { in: [...active] },
+    type: { in: ["AUDIT_QUIZ","CONSULTATION"] },
+    metadata: { path: ["nurture_version"], equals: CONSENT_VERSION },
+    // Never catch up by sending stale messages in a burst.
+    OR: NURTURE_DAYS.map((day, sequenceStage) => ({
+      sequenceStage,
+      createdAt: { lte: new Date(+now - day * DAY), gt: new Date(+now - (day + 1) * DAY) },
+    })),
+  };
+  const seen = new Set<string>();
+  let cursor = "";
+  for (;;) {
+    const batch = await db.lead.findMany({
+      where: { ...where, id: { gt: cursor } },
+      orderBy: { id: "asc" }, take: 100,
+      select: { id: true, email: true, type: true, source: true, metadata: true, sequenceStage: true, updatedAt: true },
     });
-    if (!ok) {
-      result.sent.pop();
-      skip("mail not configured");
-      continue;
+    if (!batch.length) break;
+    for (const lead of batch) {
+      cursor = lead.id;
+      result.considered++;
+      const meta = lead.metadata as Record<string, unknown>;
+      const track = trackFor(lead);
+      const email = lead.email.trim().toLowerCase();
+      const key = addressKey(email);
+      const stage = lead.sequenceStage;
+      const step = stage + 1;
+      if (!track || !optedIn(meta) || meta.unsubscribed_at || seen.has(key) ||
+          !z.email().safeParse(email).success || email === CONTACT_EMAIL ||
+          (meta.attribution as {utm_source?: string} | null)?.utm_source === "neoklyn_qa") continue;
+      const state = await db.nurtureRecipient.findUnique({where:{addressKey:key}});
+      if (state && (state.stoppedAt || state.leadId !== lead.id || state.attempted !== stage ||
+          state.sent !== stage || (state.lastAttempt && +now - +state.lastAttempt < DAY))) continue;
+      if ((!state && stage !== 0) || await engaged(email)) continue;
+      seen.add(key);
+      result.eligible++;
+      if (dryRun) continue;
+      // Commit the unique claim before SMTP. A crash or ambiguous timeout pauses
+      // this address rather than risking a second delivery.
+      const reserved = stage === 0
+        ? await db.nurtureRecipient.createMany({skipDuplicates:true, data:[{
+            addressKey:key, leadId:lead.id, attempted:step, lastAttempt:now,
+          }]})
+        : await db.nurtureRecipient.updateMany({
+            where:{addressKey:key, leadId:lead.id, stoppedAt:null, attempted:stage, sent:stage},
+            data:{attempted:step,lastAttempt:now},
+          });
+      if (!reserved.count) continue;
+      const current = await db.lead.findFirst({
+        where:{...where, id:lead.id, email:lead.email, updatedAt:lead.updatedAt},
+        select:{id:true},
+      });
+      if (!current || await engaged(email) || !await db.nurtureRecipient.count({
+        where:{addressKey:key, stoppedAt:null, attempted:step},
+      })) continue;
+      const content = buildNurtureEmail(track,step,unsubscribePageUrl(email));
+      try {
+        const ok = await sendMail({
+          from: `"Gokulnath at NeoKlyn" <${CONTACT_EMAIL}>`,
+          to: email, replyTo: CONTACT_EMAIL, ...content,
+          headers: {
+            "List-Unsubscribe": `<${unsubscribeApiUrl(email)}>`,
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+          },
+        });
+        if (!ok) throw Error("SMTP unavailable");
+        await db.$transaction([
+          db.nurtureRecipient.update({where:{addressKey:key},data:{sent:step}}),
+          db.lead.updateMany({where:{id:lead.id,sequenceStage:stage},data:{sequenceStage:step}}),
+        ]);
+        result.sent++;
+      } catch {
+        result.uncertain++;
+        console.warn("Follow-up delivery unconfirmed. Sequence paused.", lead.id, step);
+      }
     }
-    await db.lead.update({
-      where: { id: lead.id },
-      data: {
-        sequenceStage: { increment: 1 },
-        metadata: { ...meta, nurture_last_sent_at: now.toISOString() },
-      },
-    });
+    if (batch.length < 100) break;
   }
   return result;
 }

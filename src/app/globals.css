@@ -416,6 +416,16 @@ nav.public-nav {
   margin-bottom: 3rem;
 }
 
+.home-offer > p { margin-bottom: 1rem; line-height: 1.6; }
+.home-offer strong { color: var(--cyan); }
+.home-options { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .75rem; }
+.home-options a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; color: var(--cyan); }
+.home-options a:hover { text-decoration: underline; }
+@media (max-width: 520px) {
+  .home-offer .hero-btns { display: grid; gap: .6rem; }
+  .home-offer .hero-btns > a { justify-content: center; min-height: 48px; }
+}
+
 .hero-btns {
   display: flex;
   gap: 1rem;

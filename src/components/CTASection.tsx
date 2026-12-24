@@ -1,16 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { getAttribution, trackEvent } from '@/lib/track';
 
 export default function CTASection() {
+    const requestId = useRef('');
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
-        if (!email.trim()) return;
+        if (!email.trim() || status === 'loading') return;
         setStatus('loading');
         try {
             const res = await fetch('/api/contact', {
@@ -18,11 +19,14 @@ export default function CTASection() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     type: 'quote',
+                    requestId: requestId.current ||= crypto.randomUUID(),
                     email: email,
                     attribution: getAttribution(),
                 }),
             });
-            if (res.ok) {
+            const result = await res.json();
+            if (res.ok && result.success && result.id) {
+                requestId.current = '';
                 trackEvent('cta_email_capture', { form_name: 'cta_email_capture' });
                 setStatus('success');
             } else {

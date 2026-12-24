@@ -32,6 +32,10 @@ export function cleanAttribution(raw: unknown): Record<string, string> | undefin
     const value = (raw as Record<string, unknown>)[key];
     if (typeof value === "string" && value.trim()) out[key] = value.trim().slice(0, 200);
   }
+  const id = (raw as Record<string, unknown>).ga_client_id;
+  if (process.env.GA4_API_SECRET && typeof id === "string" && /^\d{1,12}\.\d{10}$/.test(id)) {
+    out.ga_client_id = id;
+  }
   return Object.keys(out).length ? out : undefined;
 }
 
@@ -112,6 +116,8 @@ export async function notifyOwnerOfLead(input: {
   name?: string | null;
   email: string;
   company?: string | null;
+  phone?: string;
+  attachment?: { filename: string; content: Buffer };
   source?: string | null;
   segment?: Segment | null;
   budget?: string | null;
@@ -121,10 +127,11 @@ export async function notifyOwnerOfLead(input: {
   try {
     if (!isMailerConfigured()) return;
     const tag = input.segment === "hot" ? "[HOT] " : "";
-    const who = input.name || input.email;
+    const who = (input.name || input.email).replace(/[\r\n]+/g, " ").slice(0, 120);
     const rows: Array<[string, string | null | undefined]> = [
       ["Name", input.name],
       ["Email", input.email],
+      ["Phone", input.phone],
       ["Company", input.company],
       ["Budget", input.budget],
       ["Source", input.source],
@@ -136,7 +143,8 @@ export async function notifyOwnerOfLead(input: {
       .filter(([, v]) => v)
       .map(([k, v]) => `<tr><td style="color:#a1a1aa;padding:4px 14px 4px 0;vertical-align:top;">${k}</td><td>${escapeHtml(v)}</td></tr>`)
       .join("");
-    await sendMail({
+    return await sendMail({
+      attachments: input.attachment ? [input.attachment] : undefined,
       from: `"NeoKlyn Website" <${CONTACT_EMAIL}>`,
       to: CONTACT_EMAIL,
       replyTo: input.email,
@@ -145,7 +153,7 @@ export async function notifyOwnerOfLead(input: {
         `${tag}New lead`,
         `<table style="border-collapse:collapse;font-size:14px;">${table}</table>
          ${input.message ? `<p style="margin-top:16px;white-space:pre-wrap;">${escapeHtml(input.message)}</p>` : ""}
-         <p style="margin-top:18px;"><a href="mailto:${escapeHtml(input.email)}" style="color:#06B6D4;">Reply by email</a> · Reply within the hour.</p>`
+         <p style="margin-top:18px;"><a href="mailto:${escapeHtml(input.email)}" style="color:#06B6D4;">Reply by email</a> · <a href="https://neoklyn.com/admin/leads?status=INBOX" style="color:#06B6D4;">Open new enquiries</a></p>`
       ),
     });
   } catch (error) {

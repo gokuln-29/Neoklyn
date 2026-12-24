@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import "./fonts/fonts.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Effects from "@/components/Effects";
@@ -10,20 +10,6 @@ import SiteTracking from "@/components/SiteTracking";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import Script from "next/script";
 import "./globals.css";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://neoklyn.com"),
@@ -78,7 +64,7 @@ export default function RootLayout({
 }>) {
   return (
 <html lang="en" data-scroll-behavior="smooth">
-      <body className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased`}>
+      <body className="antialiased">
         {/* Analytics: the Google tag below sends everything to GA4. A Google Tag Manager container
             (GTM-K4425M6M) used to be loaded here but it has no tags, so it only added ~330 KB per visit
             and a "tag stopped sending data" warning. Re-add the GTM snippet only if tags are put in it. */}
@@ -100,6 +86,11 @@ export default function RootLayout({
               window.gtag = function(){window.dataLayer.push(arguments);};
               window.gtag('js', new Date());
               window.gtag('config', 'G-C9FYRR791J');
+              if (navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+                window.gtag('get', 'G-C9FYRR791J', 'client_id', function(id) {
+                  window.nkGaClientId = id;
+                });
+              }
               var g = document.createElement('script');
               g.async = true;
               g.src = 'https://www.googletagmanager.com/gtag/js?id=G-C9FYRR791J';

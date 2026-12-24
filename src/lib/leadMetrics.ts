@@ -1,3 +1,4 @@
+import { optedIn as hasConsent } from "./nurtureConsent";
 /**
  * Pure functions that turn lead rows into the numbers on /admin/growth.
  * No database access here, so they can be tested with plain objects.
@@ -21,7 +22,7 @@ export type LeadMetrics = {
   previousTotal: number;
   hot: number;
   handled: number;
-  booked: number;
+  won: number;
   /** Leads per day (India time), oldest first, zero-filled. */
   daily: Array<{ date: string; label: string; count: number }>;
   funnel: Count[];
@@ -107,14 +108,18 @@ function istDate(d: Date): string {
   return d.toLocaleDateString("en-CA", { timeZone: TZ }); // YYYY-MM-DD
 }
 
-const FUNNEL_ORDER = ["NEW", "CONTACTED", "QUALIFIED", "NURTURING", "BOOKED", "CLOSED"];
+const FUNNEL_ORDER = ["NEW", "CONTACTED", "QUALIFIED", "NURTURING", "BOOKED", "PROPOSAL", "NEGOTIATION", "WON", "LOST", "CLOSED"];
 const FUNNEL_LABELS: Record<string, string> = {
   NEW: "New, no reply yet",
   CONTACTED: "Contacted",
   QUALIFIED: "Qualified",
   NURTURING: "Nurturing",
   BOOKED: "Call or project booked",
-  CLOSED: "Closed",
+  PROPOSAL: "Proposal sent",
+  NEGOTIATION: "Negotiation",
+  WON: "Won",
+  LOST: "Lost",
+  CLOSED: "Closed · unclassified",
 };
 
 /** Earliest instant any dashboard query needs for the given range (current plus previous period). */
@@ -189,7 +194,7 @@ export function computeLeadMetrics(leads: MetricLead[], days: number, now: Date 
 
   const audits = current.filter((l) => l.source === "website_audit");
   const scores = audits.map((l) => meta(l).score).filter((s): s is number => typeof s === "number");
-  const optedIn = current.filter((l) => meta(l).nurture_ok === true);
+  const optedIn = current.filter((l) => hasConsent(meta(l)));
 
   const landing = current.map((l) => attribution(l)?.landing_page).filter((p): p is string => !!p);
 
@@ -199,7 +204,7 @@ export function computeLeadMetrics(leads: MetricLead[], days: number, now: Date 
     previousTotal,
     hot: current.filter((l) => l.segment === "hot").length,
     handled: current.filter((l) => l.status !== "NEW").length,
-    booked: current.filter((l) => l.status === "BOOKED" || l.status === "CLOSED").length,
+    won: current.filter((l) => l.status === "WON").length,
     daily,
     funnel,
     bySource: tally(current.map((l) => sourceLabel(l.source))),

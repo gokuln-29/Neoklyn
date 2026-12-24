@@ -3,6 +3,61 @@
 import { useSession, signOut } from "next-auth/react";
 import { useState, useRef, useEffect } from "react";
 
+type SalesCounts = { newLeads: number; today: number; overdue: number };
+
+function SalesAlerts() {
+  const [counts, setCounts] = useState<SalesCounts | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active: AbortController | undefined;
+    async function load() {
+      active?.abort();
+      if (document.hidden) return;
+      const request = new AbortController();
+      active = request;
+      try {
+        const res = await fetch("/api/admin/leads?alerts=1", {
+          signal: request.signal, cache: "no-store",
+        });
+        if (!res.ok) throw Error();
+        const next = await res.json();
+        if (request.signal.aborted) return;
+        setCounts(next);
+        setFailed(false);
+      } catch {
+        if (!request.signal.aborted) setFailed(true);
+      }
+    }
+    void load();
+    const timer = window.setInterval(load, 60000);
+    document.addEventListener("visibilitychange", load);
+    window.addEventListener("neoklyn:refresh-sales", load);
+    return () => {
+      active?.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", load);
+      window.removeEventListener("neoklyn:refresh-sales", load);
+    };
+  }, []);
+  if (failed) return <a href="/admin/leads">Sales alerts unavailable</a>;
+  if (!counts) return null;
+  return (
+    <nav className="sales-alerts" aria-label="Sales reminders" aria-live="polite">
+      {([
+        ["INBOX", "New", counts.newLeads],
+        ["TODAY", "Today", counts.today],
+        ["OVERDUE", "Overdue", counts.overdue],
+      ] as const).map(([status, label, count]) => (
+        <a key={status} href={"/admin/leads?status=" + status}
+          data-active={count > 0} data-status={status}
+          aria-label={count + " " + (status === "INBOX" ? "new enquiries" : "follow-ups " + label.toLowerCase())}>
+          {label} <strong>{count}</strong>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 export default function TopBar() {
   const { data: session } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,6 +84,8 @@ export default function TopBar() {
       </div>
 
       <div className="topbar-right">
+        {(session?.user?.role === "ADMIN" || session?.user?.role === "EDITOR") &&
+          <SalesAlerts key={session.user.id} />}
         {/* User menu */}
         <div className="topbar-user" ref={menuRef}>
           <button

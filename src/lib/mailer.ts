@@ -38,6 +38,7 @@ type SendMailInput = {
   subject: string;
   html: string;
   replyTo?: string;
+  attachments?: { filename: string; content: Buffer }[];
   /** Extra headers, e.g. List-Unsubscribe for marketing mail. */
   headers?: Record<string, string>;
 };

@@ -1,7 +1,8 @@
+import { nurtureConsent } from "@/lib/nurtureConsent";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
-import { cleanAttribution } from "@/lib/leadFollowUp";
+import { cleanAttribution, escapeHtml, notifyOwnerOfLead } from "@/lib/leadFollowUp";
 import { rateLimit, getRateLimitKey } from "@/lib/rateLimit";
 import { AUDIT_QUESTIONS, type AuditAnswers } from "@/data/auditQuestions";
 import { scoreAnswers, buildTakeaway } from "@/lib/auditScoring";
@@ -14,7 +15,7 @@ type AuditRequestBody = {
   email: string;
   utmSource?: string;
   utmCampaign?: string;
-  attribution?: unknown;
+  followUp?: unknown; attribution?: unknown;
 };
 
 function isValidEmail(email: string) {
@@ -68,11 +69,15 @@ export async function POST(req: NextRequest) {
           utm_source: body.utmSource || null,
           utm_campaign: body.utmCampaign || null,
           attribution: cleanAttribution(body.attribution) ?? null,
-          nurture_ok: true,
+          ...nurtureConsent(body.followUp),
         },
       },
     });
 
+    void notifyOwnerOfLead({
+      email, name, source: "Readiness quiz", segment,
+      message: "Readiness score: " + score,
+    });
     if (isMailerConfigured()) {
       void sendMail({
         from: '"NeoKlyn" <hello@neoklyn.com>',
@@ -82,7 +87,7 @@ export async function POST(req: NextRequest) {
           <div style="font-family:Segoe UI,Arial,sans-serif;max-width:600px;margin:0 auto;background:#0c0c12;color:#f4f4f5;border-radius:14px;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
             <div style="padding:24px 28px;border-bottom:1px solid rgba(6,182,212,0.35);background:linear-gradient(90deg,rgba(6,182,212,0.08),rgba(59,130,246,0.08));">
               <h1 style="margin:0;font-size:22px;">Your Readiness Audit Results</h1>
-              <p style="margin:8px 0 0;color:#94a3b8;font-size:13px;">Hi ${name || "there"}, here's your personalized takeaway.</p>
+              <p style="margin:8px 0 0;color:#94a3b8;font-size:13px;">Hi ${escapeHtml(name || "there")}, here's your personalized takeaway.</p>
             </div>
             <div style="padding:24px 28px;">
               <p style="margin:0 0 22px;line-height:1.7;color:#e4e4e7;">${takeaway}</p>

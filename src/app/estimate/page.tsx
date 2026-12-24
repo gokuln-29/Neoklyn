@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import PageWrapper from "@/components/layout/PageWrapper";
 import PageHeader from "@/components/ui/PageHeader";
@@ -39,7 +40,7 @@ export default function EstimatePage() {
           description="Answer a few quick questions and receive an AI-powered budget and timeline estimate tailored to your project scope."
         />
 
-        <EstimateWizard />
+        <Suspense fallback={<p>Loading estimate options…</p>}><EstimateWizard /></Suspense>
       </section>
     </PageWrapper>
   );

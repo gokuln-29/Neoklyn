@@ -40,6 +40,10 @@ enum LeadStatus {
   NURTURING
   BOOKED
   CLOSED
+  PROPOSAL
+  NEGOTIATION
+  WON
+  LOST
 }
 
 enum OutreachChannel {
@@ -246,11 +250,22 @@ model Lead {
   source    String?    // Which page/form the lead came from
   status    LeadStatus @default(NEW)
   segment   String?    // 'hot' | 'warm' | 'cold' — computed at capture time, drives the hot-lead alert
-  sequenceStage Int    @default(0) // how many of the 5 nurture emails have gone out (0-5)
+  sequenceStage Int    @default(0) // follow-up emails accepted by SMTP
   metadata  Json?      // Additional data (quiz answers, budget, utm_source/campaign, etc.)
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
 
+  dealValue Decimal? @db.Decimal(14, 2)
+  currency String? @db.VarChar(3)
+  salesOwner String?
+  nextFollowUp DateTime? @db.Date
+  expectedClose DateTime? @db.Date
+  proposalSentAt DateTime?
+  closedAt DateTime?
+  lostReason String?
+  salesNotes String?
+
+  @@index([nextFollowUp])
   @@index([type])
   @@index([status])
   @@index([createdAt])
@@ -423,4 +438,16 @@ model OutreachProspect {
   @@index([status])
   @@index([nextFollowUpAt])
   @@map("outreach_prospects")
+}
+
+// One claim per normalized address. Survives duplicate forms and lead deletion.
+model NurtureRecipient {
+  addressKey String @id
+  leadId String?
+  stoppedAt DateTime?
+  attempted Int @default(0)
+  sent Int @default(0)
+  lastAttempt DateTime?
+
+  @@map("nurture_recipients")
 }

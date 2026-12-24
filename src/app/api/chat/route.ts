@@ -226,6 +226,7 @@ export async function POST(req: NextRequest) {
     }
     if (!assistantText && lastError) throw lastError;
     const leadSignals = extractLeadSignals(sanitizedMessages);
+    let leadSaved = false;
 
     // If an email was just captured in the latest message, trigger the notification
     if (leadSignals.email) {
@@ -239,10 +240,14 @@ export async function POST(req: NextRequest) {
           .map(m => m.content)
           .join("\n\n");
           
-        // Run in background so request doesn't wait
+        try {
+          await persistChatLead(leadSignals, transcript, attribution);
+          leadSaved = true;
+          void sendLeadAutoReply({ email: leadSignals.email, name: leadSignals.name, ip });
+        } catch {
+          console.error("Chat lead save failed");
+        }
         void sendLeadNotification(leadSignals, transcript, attribution).catch(e => console.error("Lead email fail:", e));
-        void persistChatLead(leadSignals, transcript, attribution).catch(e => console.error("Lead persistence fail:", e));
-        void sendLeadAutoReply({ email: leadSignals.email, name: leadSignals.name, ip });
       }
     }
 
@@ -250,6 +255,7 @@ export async function POST(req: NextRequest) {
       content: assistantText || "Thanks for sharing. Could you tell me a little about your project goals?",
       metadata: {
         leadSignals,
+        leadSaved,
         userMessageCount,
       },
     });

@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     absolute: "AI Web & App Development Studio in India | NeoKlyn",
   },
   description:
-    "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
+    "NeoKlyn builds websites, online stores, mobile apps and AI agents in India. Websites start at ₹50,000. Get a written quote within 24 hours.",
   openGraph: {
     title: "AI Web & App Development Studio in India | NeoKlyn",
     description:
-      "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
+      "NeoKlyn builds websites, online stores, mobile apps and AI agents in India. Websites start at ₹50,000. Get a written quote within 24 hours.",
     url: "https://neoklyn.com",
     siteName: "NeoKlyn",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Web & App Development Studio in India | NeoKlyn",
     description:
-      "AI-accelerated web apps, mobile apps, ecommerce & AI agents. Every line reviewed by a senior engineer, 10+ yrs experience. 40-60% below agency pricing.",
+      "NeoKlyn builds websites, online stores, mobile apps and AI agents in India. Websites start at ₹50,000. Get a written quote within 24 hours.",
   },
 };
 
@@ -71,25 +71,25 @@ export default async function Home() {
         <div className="orb orb-3"></div>
 
         <div className="hero-left">
-          <div className="hero-eyebrow">AI-ACCELERATED DEVELOPMENT STUDIO — KRISHNAGIRI, INDIA</div>
-          <h1 className="hero-title" aria-label="Agency quality. Half the price. Twice the speed.">
-            <span className="line" aria-hidden="true"><span>AGENCY QUALITY.</span></span>
-            <span className="line" aria-hidden="true"><span className="title-outline">HALF THE PRICE.</span></span>
-            <span className="line" aria-hidden="true"><span className="title-cyan">TWICE THE SPEED.</span></span>
+          <div className="hero-eyebrow">DEVELOPMENT STUDIO · KRISHNAGIRI, INDIA</div>
+          <h1 className="hero-title" aria-label="We build websites, apps and AI agents.">
+            <span className="line" aria-hidden="true"><span>WE BUILD</span></span>
+            <span className="line" aria-hidden="true"><span className="title-outline">WEBSITES, APPS</span></span>
+            <span className="line" aria-hidden="true"><span className="title-cyan">&amp; AI AGENTS.</span></span>
           </h1>
-          <p className="hero-desc">NeoKlyn builds websites, apps, ecommerce stores and AI agents using AI-accelerated development — with every line of code architected, reviewed and tested by a senior engineer with 10+ years of experience. You get agency-grade work in weeks, not months.</p>
-          <div className="hero-btns">
-            <Link href="/contact" className="btn-main">Get a Free Quote ↗</Link>
-            <Link href="/how-we-work" className="btn-ghost">
-              See How It Works
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </Link>
+          <p className="hero-desc">Work directly with a senior engineer to launch your website, online store or app. Get a fixed written quote within 24 hours.</p>
+          <div className="home-offer" data-track-location="home_hero">
+            <p><strong>Websites from ₹50,000</strong> · Typically 2–5 weeks</p>
+            <div className="hero-btns">
+              <Link href="/contact" className="btn-main">Get a free quote ↗</Link>
+              <a href={whatsappUrl("Hi NeoKlyn, I'd like a quote for my project. Can we discuss the scope and timeline?")} target="_blank" rel="noopener noreferrer" className="btn-ghost">Chat on WhatsApp ↗</a>
+            </div>
+            <div className="home-options">
+              <Link href="/work">View client projects →</Link>
+              <Link href="/estimate">Estimate my cost →</Link>
+              <Link href="/website-audit">Free website audit →</Link>
+            </div>
           </div>
-          <p className="hero-quick-links" data-track-location="home_hero" style={{ marginTop: '1.25rem', fontFamily: "'JetBrains Mono', monospace", fontSize: '0.75rem', letterSpacing: '0.04em', color: 'var(--muted)', display: 'flex', flexWrap: 'wrap', gap: '0.4rem 1.25rem' }}>
-            <Link href="/website-audit" style={{ color: 'var(--cyan)', textDecoration: 'none' }}>Free website audit →</Link>
-            <Link href="/estimate" style={{ color: 'var(--cyan)', textDecoration: 'none' }}>Instant price estimate →</Link>
-            <a href={whatsappUrl("Hi NeoKlyn, I'd like to discuss a project")} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--cyan)', textDecoration: 'none' }}>Chat on WhatsApp →</a>
-          </p>
         </div>
         {/* hero stats */}
         <div className="hero-right">

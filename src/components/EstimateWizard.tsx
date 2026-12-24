@@ -1,10 +1,14 @@
 "use client";
 
+import FollowUpConsent from "./FollowUpConsent";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { getAttribution, trackEvent } from "@/lib/track";
 import {
   ESTIMATE_FEATURES,
+  ESTIMATE_CURRENCIES,
+  type EstimateCurrency,
   PROJECT_TYPES,
   SCALE_OPTIONS,
   TIMELINE_OPTIONS,
@@ -21,6 +25,7 @@ type FormState = {
   name: string;
   email: string;
   company: string;
+  currency: EstimateCurrency;
 };
 
 type EstimateResult = {
@@ -42,6 +47,7 @@ const INITIAL_FORM: FormState = {
   name: "",
   email: "",
   company: "",
+  currency: "INR",
 };
 
 function isValidEmail(email: string) {
@@ -49,10 +55,16 @@ function isValidEmail(email: string) {
 }
 
 export default function EstimateWizard() {
-  const [step, setStep] = useState(1);
-  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const mobile = useSearchParams().get("project") === "mobile";
+  return <EstimateSteps key={String(mobile)} mobile={mobile} />;
+}
+
+function EstimateSteps({ mobile }: { mobile: boolean }) {
+  const [step, setStep] = useState(mobile ? 2 : 1);
+  const [form, setForm] = useState<FormState>(mobile ? { ...INITIAL_FORM, projectType: "Mobile App" } : INITIAL_FORM);
   const [touchedLeadFields, setTouchedLeadFields] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [followUp, setFollowUp] = useState(false);
   const [error, setError] = useState("");
   const [estimate, setEstimate] = useState<EstimateResult | null>(null);
 
@@ -105,7 +117,8 @@ export default function EstimateWizard() {
           name: form.name,
           email: form.email,
           company: form.company,
-          attribution: getAttribution(),
+          currency: form.currency,
+          followUp, attribution: getAttribution(),
         }),
       });
 
@@ -131,6 +144,7 @@ export default function EstimateWizard() {
 
   function resetWizard() {
     setStep(1);
+    setFollowUp(false);
     setForm(INITIAL_FORM);
     setTouchedLeadFields(false);
     setEstimate(null);
@@ -165,7 +179,7 @@ export default function EstimateWizard() {
                 <div className="est-step-tag">Step {step} of 5</div>
                 <h3>
                   {step === 1 && "Choose Project Type"}
-                  {step === 2 && "Pick Core Features"}
+                  {step === 2 && (form.projectType === "Mobile App" ? "Choose mobile app features" : "Pick Core Features")}
                   {step === 3 && "Select Delivery Scale"}
                   {step === 4 && "Preferred Timeline"}
                   {step === 5 && "Get Your Free Estimate"}
@@ -252,6 +266,13 @@ export default function EstimateWizard() {
                   </div>
 
                   <div className="est-input-group">
+                    <label htmlFor="estimate-currency">Estimate currency</label>
+                    <select id="estimate-currency" value={form.currency}
+                      onChange={event => updateForm("currency", event.target.value as EstimateCurrency)}>
+                      {ESTIMATE_CURRENCIES.map(code => <option key={code} value={code}>{code}</option>)}
+                    </select>
+                  </div>
+                  <div className="est-input-group">
                     <label>Business Email *</label>
                     <input
                       type="email"
@@ -272,10 +293,11 @@ export default function EstimateWizard() {
                     />
                   </div>
 
+                  <FollowUpConsent checked={followUp} onChange={setFollowUp} />
                   {error && <div className="est-api-error">{error}</div>}
 
                   <p style={{ margin: 0, fontSize: "0.78rem", lineHeight: 1.6, color: "var(--muted)" }}>
-                    We&apos;ll show your estimate here and email it to you, plus a few short, useful follow-ups over about two weeks. Unsubscribe any time.
+                    We&apos;ll show your estimate here and email a copy to you.
                   </p>
 
                   <button
@@ -571,7 +593,7 @@ export default function EstimateWizard() {
           letter-spacing: 0.07em;
         }
 
-        .est-input-group input {
+        .est-input-group input, .est-input-group select {
           border: 1px solid rgba(255,255,255,0.1);
           border-radius: 10px;
           background: rgba(255,255,255,0.03);
@@ -581,7 +603,7 @@ export default function EstimateWizard() {
           font-size: 0.88rem;
         }
 
-        .est-input-group input:focus {
+        .est-input-group input:focus, .est-input-group select:focus {
           border-color: rgba(6,182,212,0.45);
           box-shadow: 0 0 0 2px rgba(6,182,212,0.1);
         }

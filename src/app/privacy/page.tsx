@@ -93,6 +93,7 @@ export default function PrivacyPolicyPage() {
                         </ul>
                         <p style={{ marginTop: '0.75rem' }}>
                             This data is collected via <strong style={{ color: 'var(--white)' }}>Google Analytics</strong> to help us understand how visitors interact with our Website and improve our content and services.
+                            When Analytics is active, we may store its browser identifier with your enquiry and use it to report qualification and won deals to Google Analytics. These updates include the form type and, for won deals, the agreed amount and currency. They exclude your name, email, phone number and project notes.
                         </p>
                     </div>
 
@@ -102,7 +103,7 @@ export default function PrivacyPolicyPage() {
                         <p>We use the personal data you provide to:</p>
                         <ul style={listStyle}>
                             <li>Respond to your inquiries and discuss potential projects</li>
-                            <li>Send you relevant follow-up communications related to your inquiry</li>
+                            <li>Respond to your enquiry and deliver requested reports or estimates. If you select the optional follow-up box, we may send up to four emails over two weeks with practical advice and a consultation invitation. You can unsubscribe from any message.</li>
                             <li>Improve our Website, services, and user experience</li>
                             <li>Comply with legal obligations</li>
                         </ul>

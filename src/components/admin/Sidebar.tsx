@@ -10,7 +10,7 @@ const navItems = [
   { label: "Categories", href: "/admin/categories", icon: "📂" },
   { label: "Tags", href: "/admin/tags", icon: "🏷️" },
   { label: "Media", href: "/admin/media", icon: "🖼️" },
-  { label: "Leads", href: "/admin/leads", icon: "📬" },
+  { label: "Sales pipeline", href: "/admin/leads", icon: "📬" },
   { label: "Growth", href: "/admin/growth", icon: "📈" },
   { label: "Outreach", href: "/admin/outreach", icon: "🎯" },
   { label: "Services", href: "/admin/services", icon: "⚙️" },

@@ -1,4 +1,11 @@
+export const ESTIMATE_CURRENCIES = ["INR", "AED", "USD", "GBP", "SGD"] as const;
+export type EstimateCurrency = (typeof ESTIMATE_CURRENCIES)[number];
+
 export const PROJECT_TYPES = [
+  {
+    value: "Business Website",
+    description: "Company websites with service pages, enquiries and WhatsApp.",
+  },
   {
     value: "Web App",
     description: "Custom web platforms, dashboards, and SaaS products.",
@@ -28,6 +35,10 @@ export const PROJECT_TYPES = [
 export type ProjectType = (typeof PROJECT_TYPES)[number]["value"];
 
 export const ESTIMATE_FEATURES: Record<ProjectType, string[]> = {
+  "Business Website": [
+    "Service pages", "Contact forms", "WhatsApp", "Google Maps",
+    "Blog / CMS", "Appointment booking", "Multilingual pages", "CRM integration",
+  ],
   "Web App": [
     "Auth",
     "Dashboard",

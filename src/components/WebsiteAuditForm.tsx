@@ -1,5 +1,6 @@
 "use client";
 
+import FollowUpConsent from "./FollowUpConsent";
 import Link from "next/link";
 import { useState } from "react";
 import { getAttribution, trackEvent } from "@/lib/track";
@@ -26,6 +27,7 @@ export default function WebsiteAuditForm() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [followUp, setFollowUp] = useState(false);
   const [error, setError] = useState("");
   const [report, setReport] = useState<AuditReport | null>(null);
   const [emailed, setEmailed] = useState(false);
@@ -40,13 +42,13 @@ export default function WebsiteAuditForm() {
       const res = await fetch("/api/website-audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, email, name, attribution: getAttribution() }),
+        body: JSON.stringify({ url, email, name, followUp, attribution: getAttribution() }),
       });
-      const data = (await res.json()) as { report?: AuditReport; emailed?: boolean; error?: string };
+      const data = (await res.json()) as { report?: AuditReport; emailed?: boolean; leadSaved?: boolean; error?: string };
       if (!res.ok || !data.report) throw new Error(data.error || "Something went wrong. Please try again.");
       setReport(data.report);
       setEmailed(!!data.emailed);
-      trackEvent("website_audit_complete", { form_name: "website_audit", score: data.report.score });
+      if (data.leadSaved) trackEvent("website_audit_complete", { form_name: "website_audit", score: data.report.score });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
@@ -161,6 +163,7 @@ export default function WebsiteAuditForm() {
           <span>Name (optional)</span>
           <input type="text" autoComplete="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
+        <FollowUpConsent checked={followUp} onChange={setFollowUp} />
         {error && (
           <div className="wa-error" role="alert">
             {error}
@@ -170,7 +173,7 @@ export default function WebsiteAuditForm() {
           {loading ? "Checking your site… (about 10 seconds)" : "Run my free audit →"}
         </button>
         <p className="wa-note">
-          We only read your public homepage. We use your email to send the report, plus a few short, useful follow-up emails over about two weeks. Unsubscribe any time. See our{" "}
+          We only read your public homepage. We use your email to send the report. See our{" "}
           <Link href="/privacy">privacy policy</Link>.
         </p>
       </form>

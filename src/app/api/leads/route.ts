@@ -18,6 +18,10 @@ export async function POST(req: NextRequest) {
 
     const meta =
       data.metadata && typeof data.metadata === "object" ? (data.metadata as Record<string, unknown>) : {};
+    // Never let the general-purpose endpoint enroll or suppress an address.
+    for (const key of Object.keys(meta)) {
+      if (key.startsWith("nurture_") || key === "unsubscribed_at") delete meta[key];
+    }
     const attribution = cleanAttribution(meta.attribution);
     const budget = typeof meta.budget === "string" ? meta.budget : undefined;
     // Larger budgets get the "hot" tag so they show first in admin and in the owner alert.

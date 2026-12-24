@@ -2,19 +2,6 @@
 
 import React from 'react';
 import styles from './Logo.module.css';
-import { Orbitron, Share_Tech_Mono } from 'next/font/google';
-
-const orbitron = Orbitron({
-    variable: "--font-orbitron",
-    subsets: ["latin"],
-    weight: ["700", "900"],
-});
-
-const shareTechMono = Share_Tech_Mono({
-    variable: "--font-share-tech-mono",
-    subsets: ["latin"],
-    weight: ["400"],
-});
 
 interface LogoProps {
     variant?: 'dark' | 'light';
@@ -25,7 +12,7 @@ interface LogoProps {
 export default function Logo({ variant = 'dark', scale = 1, className = '' }: LogoProps) {
     return (
         <div
-            className={`${styles.logoWrap} ${variant === 'light' ? styles.light : ''} ${orbitron.variable} ${shareTechMono.variable} ${className}`}
+            className={`${styles.logoWrap} ${variant === 'light' ? styles.light : ''} ${className}`}
             style={{ "--logo-scale": scale } as React.CSSProperties}
         >
             <div className={`${styles.corner} ${styles.cornerTl}`}></div>

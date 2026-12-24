@@ -1,9 +1,12 @@
+import { nurtureConsent } from "@/lib/nurtureConsent";
 import Anthropic from "@anthropic-ai/sdk";
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
-import { cleanAttribution, escapeHtml } from "@/lib/leadFollowUp";
+import { cleanAttribution, escapeHtml, notifyOwnerOfLead } from "@/lib/leadFollowUp";
 import { NextRequest, NextResponse } from "next/server";
 import {
   ESTIMATE_FEATURES,
+  ESTIMATE_CURRENCIES,
+  type EstimateCurrency,
   PROJECT_TYPES,
   SCALE_OPTIONS,
   TIMELINE_OPTIONS,
@@ -25,7 +28,8 @@ type EstimateRequestBody = {
   name: string;
   email: string;
   company?: string;
-  attribution?: unknown;
+  currency?: EstimateCurrency;
+  followUp?: unknown; attribution?: unknown;
 };
 
 type EstimateResponse = {
@@ -42,6 +46,11 @@ const SCALE_VALUES = new Set(SCALE_OPTIONS.map((item) => item.value));
 const TIMELINE_VALUES = new Set(TIMELINE_OPTIONS.map((item) => item.value));
 
 const USD_BASE_MATRIX: Record<ProjectType, Record<ScaleOption, [number, number]>> = {
+  "Business Website": {
+    MVP: [600, 1200],
+    "Growth Stage": [1200, 5000],
+    Enterprise: [5000, 15000],
+  },
   "Web App": {
     MVP: [1200, 5000],
     "Growth Stage": [5000, 15000],
@@ -96,15 +105,15 @@ function parseEstimateJson(text: string): Partial<EstimateResponse> | null {
   }
 }
 
-function formatUsd(value: number) {
-  if (value >= 10000) return `$${Math.round(value / 1000)}K`;
-  return `$${Math.round(value / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
+// Planning rates for indicative quotes, not live exchange rates.
+const pricingRates: Record<EstimateCurrency, number> = { USD: 1, INR: 83, AED: 3.6725, GBP: 0.8, SGD: 1.35 };
 
-function formatInr(value: number) {
-  const lakhs = value / 100000;
-  if (lakhs >= 1) return `₹${Math.round(lakhs)}L`;
-  return `₹${Math.round(value / 1000)}K`;
+function formatBudget(usd: number, currency: EstimateCurrency) {
+  const step = currency === "INR" ? 1000 : 10;
+  const amount = Math.round(usd * pricingRates[currency] / step) * step;
+  return new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", {
+    style: "currency", currency, maximumFractionDigits: 0,
+  }).format(amount);
 }
 
 function buildFallbackEstimate(input: {
@@ -112,7 +121,7 @@ function buildFallbackEstimate(input: {
   features: string[];
   scale: ScaleOption;
   timeline: TimelineOption;
-  email: string;
+  currency: EstimateCurrency;
 }): EstimateResponse {
   const baseRange = USD_BASE_MATRIX[input.projectType][input.scale];
   const includedFeatures = 3;
@@ -134,11 +143,9 @@ function buildFallbackEstimate(input: {
         ? `${timelineMin + 2}-${timelineMax + 4} weeks (phased)`
         : `${timelineMin}-${timelineMax} weeks`;
 
-  const useInr = input.email.toLowerCase().endsWith(".in");
-  const exchangeRate = 83;
-  const budgetRange = useInr
-    ? `${formatInr(lowUsd * exchangeRate)} - ${formatInr(highUsd * exchangeRate)}`
-    : `${formatUsd(lowUsd)} - ${formatUsd(highUsd)}`;
+  const minimum = input.projectType === "Business Website" ? 600 : 0;
+  const budgetRange = [Math.max(minimum, lowUsd), highUsd]
+    .map(value => formatBudget(value, input.currency)).join(" - ");
 
   return {
     estimated_timeline: timelineText,
@@ -166,8 +173,7 @@ function normalizeEstimate(candidate: Partial<EstimateResponse> | null, fallback
 
   return {
     estimated_timeline: candidate?.estimated_timeline?.trim() || fallback.estimated_timeline,
-    estimated_budget_range:
-      candidate?.estimated_budget_range?.trim() || fallback.estimated_budget_range,
+    estimated_budget_range: fallback.estimated_budget_range,
     key_assumptions: assumptions && assumptions.length ? assumptions : fallback.key_assumptions,
     what_increases_cost: costIncreases && costIncreases.length ? costIncreases : fallback.what_increases_cost,
     recommended_stack: stack && stack.length ? stack : fallback.recommended_stack,
@@ -180,46 +186,17 @@ function buildEstimatorPrompt(input: {
   features: string[];
   scale: ScaleOption;
   timeline: TimelineOption;
-  name: string;
-  email: string;
-  company?: string;
+  budget: string;
 }) {
   return `
 You are a senior solutions estimator at NeoKlyn.
-
-User input:
-- Name: ${input.name}
-- Email: ${input.email}
-- Company: ${input.company || "Not specified"}
 - Project type: ${input.projectType}
 - Scale: ${input.scale}
 - Timeline preference: ${input.timeline}
 - Features selected (${input.features.length}): ${input.features.join(", ") || "None"}
 
-Context: NeoKlyn is a small, founder-led AI-accelerated studio (not a large agency) — pricing is deliberately 40-60% below typical agency rates because AI tools handle repetitive implementation work while one senior engineer personally reviews everything. Keep this framing in "next_steps" and assumptions; do not imply a large team or enterprise-agency capacity.
-
-Pricing rules:
-1) Use base USD pricing by project type and scale:
-- Web App: MVP $1.2K-5K, Growth $5K-15K, Enterprise $15K-35K
-- Mobile App: MVP $1.2K-5K, Growth $5K-15K, Enterprise $15K-35K
-- Ecommerce: MVP $1.2K-5K, Growth $5K-15K, Enterprise $15K-35K
-- AI Agent: MVP $1.2K-6K, Growth $6K-18K, Enterprise $18K-40K
-- 3D Website: MVP $1.5K-6K, Growth $6K-16K, Enterprise $16K-36K
-- Full Brand + Web: MVP $2K-7K, Growth $7K-18K, Enterprise $18K-40K
-
-2) Complexity multiplier:
-- First 3 features are included in base complexity.
-- For each feature above 3, increase range by +8%.
-- Cap total increase at +64%.
-
-3) Timeline influence:
-- ASAP <4 weeks: +15% budget due to acceleration.
-- Flexible (no rush): -5% budget possible.
-- Standard 6-12 weeks: no timeline premium.
-
-4) Currency:
-- If email ends with .in, return INR in lakhs format.
-- Otherwise return USD in K format.
+The approved estimate is ${input.budget}. Do not suggest other prices or currencies.
+Tailor your explanations to the selected business needs.
 
 Output requirements:
 - Return valid JSON only.
@@ -227,7 +204,6 @@ Output requirements:
 - Use this exact shape:
 {
   "estimated_timeline": "3-6 weeks",
-  "estimated_budget_range": "$1,200 - $5,000",
   "key_assumptions": ["...", "...", "..."],
   "what_increases_cost": ["...", "...", "..."],
   "recommended_stack": ["...", "...", "..."],
@@ -244,6 +220,10 @@ function isValidEmail(email: string) {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as EstimateRequestBody;
+    const currency = body.currency ?? "USD";
+    if (!ESTIMATE_CURRENCIES.includes(currency)) {
+      return NextResponse.json({ error: "Choose a supported currency." }, { status: 400 });
+    }
     const projectType = body.projectType as ProjectType;
     const scale = body.scale as ScaleOption;
     const timeline = body.timeline as TimelineOption;
@@ -279,10 +259,10 @@ export async function POST(req: NextRequest) {
       features,
       scale,
       timeline,
-      email,
+      currency,
     });
 
-    // Persist lead to CMS database (don't block the estimate on failure)
+    // Confirm the CRM record before reporting a conversion.
     try {
       const { db } = await import("@/lib/db");
       // Anyone who finishes the estimator with an Enterprise-scale or ASAP
@@ -296,11 +276,16 @@ export async function POST(req: NextRequest) {
           company: company || null,
           source: "estimate_wizard",
           segment,
-          metadata: { projectType, features, scale, timeline, attribution: cleanAttribution(body.attribution), nurture_ok: true },
+          metadata: { projectType, features, scale, timeline, currency, budget: fallback.estimated_budget_range, attribution: cleanAttribution(body.attribution), ...nurtureConsent(body.followUp) },
         },
       });
-    } catch (dbError) {
-      console.error("Lead persistence error:", dbError);
+      void notifyOwnerOfLead({
+        email, name, source: "Project estimate", segment,
+        budget: fallback.estimated_budget_range,
+      });
+    } catch {
+      console.error("Estimate lead save failed");
+      return NextResponse.json({ error: "We couldn't save your request. Please try again." }, { status: 503 });
     }
 
     // The AI refines the standard estimate. If it is unavailable (missing or invalid key, retired
@@ -318,7 +303,7 @@ export async function POST(req: NextRequest) {
             messages: [
               {
                 role: "user",
-                content: buildEstimatorPrompt({ projectType, features, scale, timeline, name, email, company }),
+                content: buildEstimatorPrompt({ projectType, features, scale, timeline, budget: fallback.estimated_budget_range }),
               },
             ],
           });

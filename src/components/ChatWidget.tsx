@@ -68,15 +68,6 @@ export default function ChatWidget() {
   const viewportRef = useRef<HTMLDivElement>(null);
   const leadEventFired = useRef(false);
 
-  useEffect(() => {
-    if (leadSignals.email && !leadEventFired.current) {
-      leadEventFired.current = true;
-      // The lead itself is saved by /api/chat (with the transcript). Saving it here
-      // as well created a duplicate lead and a second email for every chat.
-      trackEvent("chat_lead_captured", { form_name: "klyn_chatbot" });
-    }
-  }, [leadSignals]);
-
   const userMessageCount = useMemo(
     () => messages.filter((message) => message.role === "user").length,
     [messages]
@@ -178,7 +169,7 @@ export default function ChatWidget() {
       const payload = (await response.json()) as {
         content?: string;
         message?: string;
-        metadata?: { leadSignals?: Partial<LeadSignals> };
+        metadata?: { leadSignals?: Partial<LeadSignals>; leadSaved?: boolean };
       };
 
       if (!response.ok) {
@@ -199,6 +190,10 @@ export default function ChatWidget() {
         return;
       }
 
+      if (payload.metadata?.leadSaved && !leadEventFired.current) {
+        leadEventFired.current = true;
+        trackEvent("chat_lead_captured", { form_name: "klyn_chatbot" });
+      }
       setLeadSignals((current) => mergeLeadSignals(current, payload.metadata?.leadSignals || null));
 
       setMessages((prev) => [
