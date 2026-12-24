@@ -97,7 +97,8 @@ export default function ProductsPage() {
           <h2 className="prod-h2" id="billing-software">Billing software for your kind of shop</h2>
           <p className="prod-lead">
             Shop CRM asks what kind of shop you run when you sign up, then turns on what that shop needs. GST billing, stock and
-            supplier purchases come with all of them.
+            supplier purchases come with all of them. Shop nearby? See{" "}
+            <Link href="/solutions/billing-software-krishnagiri-hosur">billing software in Krishnagiri and Hosur</Link>.
           </p>
           <dl className="prod-shops">
             {billingFor.map((item) => (

@@ -53,6 +53,18 @@ export default function SolutionsIndexPage() {
               <span style={{ color: "var(--cyan)", fontSize: "0.8rem", fontFamily: "'JetBrains Mono', monospace" }}>{solution.pricing.from} · {solution.pricing.timeline} →</span>
             </Link>
           ))}
+          <Link
+            href="/solutions/billing-software-krishnagiri-hosur"
+            className="tcard sol-index-card"
+            style={{ display: "flex", flexDirection: "column", gap: "0.6rem", textDecoration: "none", color: "inherit" }}
+          >
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: "0.65rem", letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--muted)" }}>
+              Billing software in Krishnagiri and Hosur
+            </span>
+            <strong style={{ fontSize: "1.05rem", fontWeight: 600 }}>Billing Software in Krishnagiri & Hosur, in Tamil</strong>
+            <span style={{ color: "var(--muted)", fontSize: "0.88rem", lineHeight: 1.6, flex: 1 }}>GST billing, stock and khata for shops, in Tamil, English and Kannada.</span>
+            <span style={{ color: "var(--cyan)", fontSize: "0.8rem", fontFamily: "'JetBrains Mono', monospace" }}>Free 14-day trial →</span>
+          </Link>
         </div>
         <style>{`.sol-index-card::before { content: none; }`}</style>
       </section>

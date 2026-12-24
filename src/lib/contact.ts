@@ -1,4 +1,7 @@
 export const WHATSAPP_NUMBER = "916380202766";
+/** Same number as WhatsApp, for tap-to-call links. */
+export const PHONE_HREF = `tel:+${WHATSAPP_NUMBER}`;
+export const PHONE_DISPLAY = "+91 63802 02766";
 export const CONTACT_EMAIL = "hello@neoklyn.com";
 export const CAL_URL = "https://cal.com/neoklyn";
 

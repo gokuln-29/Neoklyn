@@ -72,6 +72,7 @@ export function localBusinessSchema() {
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
+    areaServed: [...LOCAL_AREA.map((city) => ({ "@type": "City", name: city })), { "@type": "Country", name: "India" }, { "@type": "Country", name: "United Arab Emirates" }],
     openingHours: ["Mo-Fr 09:00-18:00", "Sa 10:00-14:00"],
     sameAs: [
       "https://www.instagram.com/neo_klyn/",
@@ -94,7 +95,10 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
-export function serviceSchema(name: string, description: string) {
+export const LOCAL_AREA = ["Krishnagiri", "Hosur"];
+
+/** Pass cities for a page about one area; other pages keep the country list. */
+export function serviceSchema(name: string, description: string, cities?: string[]) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -106,7 +110,7 @@ export function serviceSchema(name: string, description: string) {
       name: "NeoKlyn",
       url: "https://neoklyn.com",
     },
-    areaServed: [
+    areaServed: cities ? cities.map((city) => ({ "@type": "City", name: city })) : [
       { "@type": "Country", name: "India" },
       { "@type": "Country", name: "United Arab Emirates" },
       { "@type": "Country", name: "United Kingdom" },

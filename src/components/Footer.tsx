@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from '@/components/Logo';
+import { CONTACT_EMAIL, PHONE_DISPLAY, PHONE_HREF } from '@/lib/contact';
 
 export default function Footer() {
     return (
@@ -36,11 +37,13 @@ export default function Footer() {
                 <Link href="/solutions/mobile-app-development-cost-india" style={{ color: 'var(--muted)', textDecoration: 'none' }}>App cost in India</Link>
                 <Link href="/solutions/ai-agent-for-small-business" style={{ color: 'var(--muted)', textDecoration: 'none' }}>AI agents for small business</Link>
                 <Link href="/solutions/website-development-krishnagiri-hosur" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Krishnagiri &amp; Hosur</Link>
+                <Link href="/solutions/billing-software-krishnagiri-hosur" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Billing software</Link>
                 <Link href="/solutions/website-development-bengaluru" style={{ color: 'var(--muted)', textDecoration: 'none' }}>Bengaluru</Link>
                 <Link href="/solutions" style={{ color: 'var(--cyan)', textDecoration: 'none' }}>All solutions →</Link>
             </nav>
             <div className="f-copy">
                 Web Development &amp; AI Agency in Krishnagiri, Tamil Nadu
+                <br /><a href={PHONE_HREF} style={{ color: 'inherit' }}>{PHONE_DISPLAY}</a> · <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'inherit' }}>{CONTACT_EMAIL}</a>
                 <br />© 2026 NeoKlyn.com — All rights reserved.
             </div>
 

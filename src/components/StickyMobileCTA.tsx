@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { whatsappUrl } from "@/lib/contact";
+import { PHONE_HREF, whatsappUrl } from "@/lib/contact";
 import { CLINIC_WHATSAPP_MESSAGE } from "@/data/clinicLanding";
 
 // Pages that already are the conversion step, so a bar would only get in the way.
 const HIDDEN_ON = ["/contact", "/estimate", "/audit", "/website-audit"];
 
 /**
- * Phone-only bottom bar with the two lowest-friction actions: WhatsApp and a
+ * Phone-only bottom bar with the lowest-friction actions: call, WhatsApp and a
  * free estimate. Clicks are tracked by SiteTracking via `data-track-location`.
  */
 export default function StickyMobileCTA() {
@@ -31,6 +31,12 @@ export default function StickyMobileCTA() {
   return (
     <>
       <div className="nk-sticky-cta" data-track-location="sticky_mobile_bar" role="region" aria-label="Quick contact">
+        <a href={PHONE_HREF} className="nk-sticky-btn nk-sticky-call">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.5-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
+          </svg>
+          Call
+        </a>
         <a
           href={whatsappUrl(clinic ? CLINIC_WHATSAPP_MESSAGE : "Hi NeoKlyn, I'd like to discuss a project")}
           target="_blank"
@@ -43,7 +49,7 @@ export default function StickyMobileCTA() {
           WhatsApp
         </a>
         <Link href={clinic ? "/website-audit" : "/estimate"} className="nk-sticky-btn nk-sticky-est">
-          {clinic ? "Free Site Check ↗" : "Free Estimate ↗"}
+          {clinic ? "Site Check" : "Estimate"}
         </Link>
       </div>
 
@@ -79,6 +85,7 @@ export default function StickyMobileCTA() {
             text-decoration: none;
             -webkit-tap-highlight-color: transparent;
           }
+          .nk-sticky-call { flex: 0.75; border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; }
           .nk-sticky-wa { background: #25d366; color: #04210f; }
           .nk-sticky-est { background: var(--cyan); color: #04141a; }
           .nk-sticky-btn:active { transform: scale(0.98); }

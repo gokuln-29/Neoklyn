@@ -620,8 +620,8 @@ export const solutions: Solution[] = [
     metaDescription:
       "Website design for Krishnagiri and Hosur businesses: fixed price from ₹50,000, built in 2-5 weeks by a studio based in Krishnagiri. Tamil and English.",
     eyebrow: "Website design in Krishnagiri and Hosur",
-    titleOutline: "KRISHNAGIRI & HOSUR",
-    titleSolid: "WEBSITES",
+    titleOutline: "WEBSITE DESIGN IN",
+    titleSolid: "KRISHNAGIRI & HOSUR",
     intro:
       "NeoKlyn is based in Krishnagiri. We build websites for the businesses around us, from Hosur's engineering and auto component units to mango pulp processors, granite suppliers, rose growers, clinics, schools and shops. You deal with the person who builds your site, with a written price before any work starts.",
     needs: [
@@ -657,14 +657,17 @@ export const solutions: Solution[] = [
     },
     caseSlugs: ["lpsm-pvt-ltd", "sharon-physio"],
     extra: {
-      heading: "What to have ready",
-      paragraphs: ["A website goes live faster when these are collected early. Send what you have; we help with the rest."],
+      heading: "Why one quote says ₹10,000 and another says ₹50,000",
+      paragraphs: [
+        "In this area you will find websites advertised at ₹10,000 or less, and we start at ₹50,000. A low-cost package can be the right choice if you only need a few pages of basic information online. If the website has to bring in enquiries, ask every developer, including us, for these points in writing before you compare prices.",
+      ],
       bullets: [
-        "Your product or service list, with photos you own",
-        "Certifications and registrations you want buyers to see",
-        "The phone and WhatsApp number that should receive enquiries",
-        "Your address or service area, and working hours",
-        "Any existing website or social page",
+        "What you pay every year after the first: hosting, domain and support",
+        "Whose name the domain, website and Google accounts are in",
+        "Whether pages are written for your business or filled from a template",
+        "Who tests that enquiries reach you from a phone",
+        "What happens when something breaks after launch",
+        "Live websites you can open today, not only screenshots",
       ],
     },
     faqs: [
@@ -677,6 +680,11 @@ export const solutions: Solution[] = [
         question: "How much does a website cost in Krishnagiri or Hosur?",
         answer:
           "Our websites start from ₹50,000, fixed price, with the written quote within 24 hours. The price depends on what the site has to do, not on your town.",
+      },
+      {
+        question: "What should I have ready to start?",
+        answer:
+          "Your product or service list, photos you own, any certifications buyers ask for, the phone and WhatsApp number for enquiries, and your address and working hours. Send what you have; we help with the rest.",
       },
       {
         question: "Can the website be in Tamil?",
@@ -694,6 +702,7 @@ export const solutions: Solution[] = [
       },
     ],
     related: [
+      { href: "/solutions/billing-software-krishnagiri-hosur", label: "Billing software for shops in Krishnagiri and Hosur" },
       { href: "/solutions/website-for-manufacturers", label: "Websites for manufacturers" },
       { href: "/solutions/website-for-clinics", label: "Websites for clinics" },
       { href: "/website-audit", label: "Free website audit" },

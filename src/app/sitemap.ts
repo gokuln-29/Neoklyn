@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/services/gen-ai`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/products`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/solutions`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/solutions/billing-software-krishnagiri-hosur`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/work`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/process`, changeFrequency: "monthly", priority: 0.8 },
