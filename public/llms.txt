@@ -14,6 +14,10 @@
 
 ## Products
 - [All products](https://neoklyn.com/products): everything NeoKlyn has built and runs, with links to try each one
+- [Supermarket and grocery billing software](https://neoklyn.com/products/supermarket-billing-software): barcode checkout, loose items by weight, offers, shift closing
+- [Pharmacy billing software](https://neoklyn.com/products/pharmacy-billing-software): batch and expiry dates, soonest expiry sold first
+- [Wholesale and distributor billing software](https://neoklyn.com/products/wholesale-billing-software): price tiers, credit limits, delivery trips
+- [WhatsApp CRM software](https://neoklyn.com/products/whatsapp-crm): team inbox and Meta-approved templates
 - [Shop CRM](https://pos.neoklyn.com): GST billing software for supermarkets, wholesalers, pharmacies and other shops, in English, Tamil and Kannada
 - [WhatsApp CRM](https://crm.neoklynlabs.io): team inbox and lead capture on the WhatsApp Cloud API, with a 14-day free trial
 - [NeoKlyn Shop](https://shop.neoklyn.com/en): multilingual ecommerce storefront, live as a demo store

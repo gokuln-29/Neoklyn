@@ -91,6 +91,10 @@ SEO, performance marketing, and growth engineering for measurable organic and pa
 ## Links
 - [Website](https://neoklyn.com)
 - [Products](https://neoklyn.com/products)
+- [Supermarket and grocery billing software](https://neoklyn.com/products/supermarket-billing-software): barcode checkout, loose items by weight, offers, shift closing
+- [Pharmacy billing software](https://neoklyn.com/products/pharmacy-billing-software): batch and expiry dates, soonest expiry sold first
+- [Wholesale and distributor billing software](https://neoklyn.com/products/wholesale-billing-software): price tiers, credit limits, delivery trips
+- [WhatsApp CRM software](https://neoklyn.com/products/whatsapp-crm): team inbox and Meta-approved templates
 - [Portfolio](https://neoklyn.com/work)
 - [Blog](https://neoklyn.com/insights)
 - [Solutions by business type](https://neoklyn.com/solutions)

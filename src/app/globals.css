@@ -426,6 +426,33 @@ nav.public-nav {
   .home-offer .hero-btns > a { justify-content: center; min-height: 48px; }
 }
 
+.home-title { font-size: clamp(2.1rem, 4.4vw, 4rem); margin-bottom: 1.4rem; }
+.hero-left:has(.home-paths) { align-self: start; }
+.hero-left:has(.home-paths) .hero-eyebrow { margin: 1rem 0 1.2rem; }
+.home-desc { max-width: 560px; margin-bottom: 1.8rem; color: rgba(244, 243, 238, 0.75); }
+.home-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 640px; }
+.home-path { display: flex; flex-direction: column; align-items: flex-start; padding: 1.3rem; border: 1px solid var(--border); border-radius: 14px; background: rgba(12, 12, 18, 0.7); }
+.home-path h2 { margin: 0 0 .5rem; font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+.home-path p { margin: 0 0 1.1rem; font-size: .92rem; line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+.home-path strong { color: var(--cyan); }
+.home-path .btn-main { margin-top: auto; justify-content: center; width: 100%; min-height: 48px; }
+.home-path a:not(.btn-main), .home-wa { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; color: var(--cyan); }
+.home-path a:not(.btn-main):hover, .home-wa:hover { text-decoration: underline; }
+.home-wa { margin-top: .5rem; }
+.home-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; margin-top: 2.5rem; }
+.home-product { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: rgba(12, 12, 18, 0.78); }
+.home-product img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+.home-product > div { display: flex; flex-direction: column; flex: 1; padding: 1.4rem; }
+.home-product h3 { margin: 0 0 .6rem; font-size: 1.25rem; font-weight: 600; }
+.home-product p { margin: 0 0 .8rem; font-size: .95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.8); }
+.home-product ul { margin: 0 0 .6rem; padding: 0; list-style: none; }
+.home-product a { display: inline-flex; align-items: center; min-height: 40px; font-size: .92rem; color: var(--cyan); }
+.home-product a:hover { text-decoration: underline; }
+.home-product-more { margin-top: auto; font-weight: 600; }
+#software { scroll-margin-top: 6rem; }
+@media (max-width: 900px) { .home-products { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .home-paths { grid-template-columns: 1fr; } }
+
 .hero-btns {
   display: flex;
   gap: 1rem;

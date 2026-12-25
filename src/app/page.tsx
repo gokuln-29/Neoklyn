@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import TerminalCode from "@/components/TerminalCode";
 import CTASection from "@/components/CTASection";
@@ -5,6 +6,8 @@ import FAQSection from "@/components/FAQSection";
 import EngageSection from "@/components/EngageSection";
 import type { Metadata } from "next";
 import { localBusinessSchema } from "@/lib/schema";
+import { products } from "@/data/products";
+import { productPages } from "@/data/productPages";
 import { siteStats } from "@/data/siteStats";
 import { whatsappUrl } from "@/lib/contact";
 import AudienceStrip from "@/components/AudienceStrip";
@@ -13,25 +16,27 @@ import { FALLBACK_TESTIMONIALS } from "@/data/testimonials";
 import { getCmsTestimonials } from "@/lib/proof";
 import { getAllInsightSummaries } from "@/lib/insights";
 
+const homeProducts = products.filter((product) => ["shop-crm", "whatsapp-crm", "neoklyn-shop"].includes(product.id));
+
 export const metadata: Metadata = {
   title: {
-    absolute: "AI Web & App Development Studio in India | NeoKlyn",
+    absolute: "Business Software & Custom Websites, Krishnagiri | NeoKlyn",
   },
   description:
-    "NeoKlyn builds websites, online stores, mobile apps and AI agents in India. Websites start at ₹50,000. Get a written quote within 24 hours.",
+    "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹50,000. Written quote within 24 hours.",
   openGraph: {
-    title: "AI Web & App Development Studio in India | NeoKlyn",
+    title: "Business Software & Custom Websites, Krishnagiri | NeoKlyn",
     description:
-      "NeoKlyn builds websites, online stores, mobile apps and AI agents in India. Websites start at ₹50,000. Get a written quote within 24 hours.",
+      "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹50,000. Written quote within 24 hours.",
     url: "https://neoklyn.com",
     siteName: "NeoKlyn",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Web & App Development Studio in India | NeoKlyn",
+    title: "Business Software & Custom Websites, Krishnagiri | NeoKlyn",
     description:
-      "NeoKlyn builds websites, online stores, mobile apps and AI agents in India. Websites start at ₹50,000. Get a written quote within 24 hours.",
+      "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹50,000. Written quote within 24 hours.",
   },
 };
 
@@ -71,25 +76,28 @@ export default async function Home() {
         <div className="orb orb-3"></div>
 
         <div className="hero-left">
-          <div className="hero-eyebrow">DEVELOPMENT STUDIO · KRISHNAGIRI, INDIA</div>
-          <h1 className="hero-title" aria-label="We build websites, apps and AI agents.">
-            <span className="line" aria-hidden="true"><span>WE BUILD</span></span>
-            <span className="line" aria-hidden="true"><span className="title-outline">WEBSITES, APPS</span></span>
-            <span className="line" aria-hidden="true"><span className="title-cyan">&amp; AI AGENTS.</span></span>
+          <div className="hero-eyebrow">KRISHNAGIRI, TAMIL NADU · CLIENTS WORLDWIDE</div>
+          <h1 className="hero-title home-title" aria-label="Business software and custom websites, built in Krishnagiri.">
+            <span className="line" aria-hidden="true"><span>BUSINESS SOFTWARE</span></span>
+            <span className="line" aria-hidden="true"><span className="title-outline">&amp; CUSTOM WEBSITES</span></span>
+            <span className="line" aria-hidden="true"><span className="title-cyan">BUILT IN KRISHNAGIRI</span></span>
           </h1>
-          <p className="hero-desc">Work directly with a senior engineer to launch your website, online store or app. Get a fixed written quote within 24 hours.</p>
-          <div className="home-offer" data-track-location="home_hero">
-            <p><strong>Websites from ₹50,000</strong> · Typically 2–5 weeks</p>
-            <div className="hero-btns">
-              <Link href="/contact" className="btn-main">Get a free quote ↗</Link>
-              <a href={whatsappUrl("Hi NeoKlyn, I'd like a quote for my project. Can we discuss the scope and timeline?")} target="_blank" rel="noopener noreferrer" className="btn-ghost">Chat on WhatsApp ↗</a>
+          <p className="hero-desc home-desc">Run your shop with GST billing and stock control, answer WhatsApp enquiries in one inbox, or have a website, online store, app or AI agent built for you.</p>
+          <div className="home-paths" data-track-location="home_hero">
+            <div className="home-path">
+              <h2>Software for your business</h2>
+              <p>Billing for shops, and a WhatsApp CRM. <strong>Free for 14 days</strong>, no card.</p>
+              <Link href="/contact?service=demo" className="btn-main">Book a free demo ↗</Link>
+              <a href="#software">See the software</a>
             </div>
-            <div className="home-options">
-              <Link href="/work">View client projects →</Link>
-              <Link href="/estimate">Estimate my cost →</Link>
-              <Link href="/website-audit">Free website audit →</Link>
+            <div className="home-path">
+              <h2>A website or app built for you</h2>
+              <p><strong>Websites from ₹50,000</strong>, typically 2–5 weeks. Written quote in 24 hours.</p>
+              <Link href="/contact" className="btn-main">Get a free quote ↗</Link>
+              <Link href="/work">View client projects</Link>
             </div>
           </div>
+          <a href={whatsappUrl("Hi NeoKlyn, I'd like to discuss software or a website for my business.")} target="_blank" rel="noopener noreferrer" className="home-wa" data-track-location="home_hero">Not sure which? Ask on WhatsApp ↗</a>
         </div>
         {/* hero stats */}
         <div className="hero-right">
@@ -109,6 +117,34 @@ export default async function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SOFTWARE */}
+      <section className="section" id="software">
+        <div className="reveal">
+          <div className="s-label">Our software</div>
+          <h2 className="s-title">READY TO USE TODAY</h2>
+          <p className="s-sub">We built these ourselves. Try the billing software or the WhatsApp CRM free, or look around the demo store.</p>
+        </div>
+        <div className="home-products reveal">
+          {homeProducts.map((product) => (
+            <article key={product.id} className="home-product" data-track-location={`home_${product.id}`}>
+              <Image src={product.image} alt={`${product.name} screen`} width={1440} height={760} sizes="(max-width: 900px) 100vw, 380px" />
+              <div>
+                <h3>{product.name}{product.id === "neoklyn-shop" && " (demo store)"}</h3>
+                <p>{product.summary}</p>
+                {product.id === "shop-crm" && (
+                  <ul>
+                    {productPages.filter((page) => page.slug.endsWith("-billing-software")).map((page) => (
+                      <li key={page.slug}><Link href={`/products/${page.slug}`}>{page.name}</Link></li>
+                    ))}
+                  </ul>
+                )}
+                <Link href={product.detailsHref ?? "/products"} className="home-product-more">{product.id === "neoklyn-shop" ? "About the demo store" : `See ${product.name}`} →</Link>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

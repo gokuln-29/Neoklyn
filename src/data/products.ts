@@ -31,7 +31,7 @@ export const products: Product[] = [
       "Payment reminders on WhatsApp",
     ],
     cta: { label: "Set up your shop", href: "https://pos.neoklyn.com/signup" },
-    detailsHref: "/work/shop-crm",
+    detailsHref: "/solutions/billing-software-krishnagiri-hosur",
     whatsappMessage: "Hi NeoKlyn, I'd like to see Shop CRM billing software for my shop.",
   },
   {
@@ -46,8 +46,8 @@ export const products: Product[] = [
       "Integration keys, so your store can send order updates",
       "14-day free trial, no credit card",
     ],
-    cta: { label: "Open WhatsApp CRM", href: "https://crm.neoklynlabs.io" },
-    detailsHref: "/work/whatsapp-crm",
+    cta: { label: "Start free trial", href: "https://crm.neoklynlabs.io/auth/signup" },
+    detailsHref: "/products/whatsapp-crm",
     whatsappMessage: "Hi NeoKlyn, I'd like to know more about the WhatsApp CRM.",
   },
   {
@@ -83,17 +83,20 @@ export const products: Product[] = [
 ];
 
 /** What Shop CRM does for each kind of shop. Checked against the app's code, not its plan. */
-export const billingFor: { shop: string; text: string }[] = [
+export const billingFor: { shop: string; text: string; href?: string }[] = [
   {
     shop: "Supermarkets and grocery",
+    href: "/products/supermarket-billing-software",
     text: "Scan and bill, sell loose items by weight, run buy-one-get-one and combo offers, give loyalty points, and close each counter's shift with a cash count.",
   },
   {
     shop: "Wholesalers and distributors",
+    href: "/products/wholesale-billing-software",
     text: "Price tiers and quantity slabs, quotations, credit limits, selling by case or piece, then pick lists, delivery trips and cash collected on delivery.",
   },
   {
     shop: "Pharmacies",
+    href: "/products/pharmacy-billing-software",
     text: "Batch and expiry dates on stock. The batch that expires soonest is sold first, and you see what is about to expire.",
   },
   {

@@ -49,6 +49,8 @@ export default function SiteTracking() {
       const location = locationOf(anchor);
 
       if (href.includes("wa.me/")) trackEvent("whatsapp_click", { location });
+      else if (href === "/contact?service=demo") trackEvent("demo_cta_click", { location });
+      else if (/(pos\.neoklyn\.com|neoklynlabs\.io).*\/signup/.test(href)) trackEvent("trial_click", { location });
       else if (href.startsWith("/contact?service=")) trackEvent("quote_cta_click", { location });
       else if (location === "home_hero" && href === "/contact") trackEvent("quote_cta_click", { location });
       else if ((location === "home_hero" || location.startsWith("service_")) && href === "/work") trackEvent("portfolio_click", { location });

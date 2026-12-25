@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllInsightSummaries } from "@/lib/insights";
 import { projects } from "@/app/work/projects";
+import { productPages } from "@/data/productPages";
 import { solutions } from "@/data/solutions";
 import { REMOVED_INSIGHTS } from "@/data/removedInsights";
 
@@ -23,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/services/ai-agents`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/services/gen-ai`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/products`, changeFrequency: "monthly", priority: 0.9 },
+    ...productPages.map(({ slug }) => ({ url: `${baseUrl}/products/${slug}`, changeFrequency: "monthly" as const, priority: 0.9 })),
     { url: `${baseUrl}/solutions`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/solutions/billing-software-krishnagiri-hosur`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/work`, changeFrequency: "monthly", priority: 0.8 },

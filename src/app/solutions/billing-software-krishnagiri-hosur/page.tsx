@@ -145,6 +145,7 @@ export default function BillingSoftwareLocalPage() {
               <div key={item.shop} className="sol-card">
                 <h3>{item.shop}</h3>
                 <p>{item.text}</p>
+                {item.href && <Link href={item.href} className="sol-link">{item.shop}: see how it works →</Link>}
               </div>
             ))}
           </div>

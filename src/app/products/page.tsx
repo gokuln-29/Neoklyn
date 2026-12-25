@@ -103,7 +103,7 @@ export default function ProductsPage() {
           <dl className="prod-shops">
             {billingFor.map((item) => (
               <div key={item.shop}>
-                <dt>{item.shop}</dt>
+                <dt>{item.href ? <Link href={item.href}>{item.shop}</Link> : item.shop}</dt>
                 <dd>{item.text}</dd>
               </div>
             ))}
@@ -190,6 +190,7 @@ export default function ProductsPage() {
         .prod-shops { margin: 0; border-top: 1px solid var(--border); }
         .prod-shops > div { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 0.4rem 2rem; padding: 1.15rem 0; border-bottom: 1px solid var(--border); }
         .prod-shops dt { font-weight: 600; }
+        .prod-shops dt a { color: var(--cyan); text-underline-offset: 4px; }
         .prod-shops dd { margin: 0; color: rgba(255,255,255,0.8); line-height: 1.65; }
         .prod-faq details { border-top: 1px solid var(--border); }
         .prod-faq details:last-child { border-bottom: 1px solid var(--border); }
