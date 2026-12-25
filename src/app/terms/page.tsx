@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo";
 export const metadata: Metadata = {
-    title: "Terms of Service | NeoKlyn",
+    title: "Terms of Service",
     description: "Read the Terms of Service governing your use of the NeoKlyn website. Includes intellectual property rights, limitation of liability, and governing law.",
     alternates: { canonical: "https://neoklyn.com/terms" },
     openGraph: {

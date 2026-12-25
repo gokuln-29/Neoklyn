@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo";
 export const metadata: Metadata = {
-    title: "Privacy Policy | NeoKlyn",
+    title: "Privacy Policy",
     description: "Learn how NeoKlyn collects, uses, and protects your personal data. Compliant with GDPR, UK GDPR, and India DPDP Act 2023.",
     alternates: { canonical: "https://neoklyn.com/privacy" },
     openGraph: {
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
 
                     {/* Last Updated */}
                     <p style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: '0.85rem', color: 'var(--cyan)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                        Last Updated: 26 March 2026
+                        Last Updated: 25 December 2026
                     </p>
 
                     {/* Introduction */}
@@ -68,14 +68,19 @@ export default function PrivacyPolicyPage() {
                     {/* Data We Collect */}
                     <div>
                         <h2 style={headingStyle}>2. Data We Collect</h2>
-                        <p>We collect personal data only when you voluntarily submit it through our contact or inquiry forms. This includes:</p>
+                        <p>You give us personal data when you use our contact form, chat, estimate or audit tools. Depending on what you fill in, this includes:</p>
                         <ul style={listStyle}>
                             <li>Your <strong style={{ color: 'var(--white)' }}>name</strong></li>
                             <li>Your <strong style={{ color: 'var(--white)' }}>email address</strong></li>
+                            <li>Your <strong style={{ color: 'var(--white)' }}>phone or WhatsApp number</strong> (if provided), used to reply to your enquiry</li>
                             <li>Your <strong style={{ color: 'var(--white)' }}>company name</strong> (if provided)</li>
                             <li>Your <strong style={{ color: 'var(--white)' }}>budget range</strong> (if selected)</li>
                             <li>Your <strong style={{ color: 'var(--white)' }}>project details</strong> and any message content you share</li>
+                            <li>A <strong style={{ color: 'var(--white)' }}>project brief</strong> (PDF or Word file), if you attach one</li>
                         </ul>
+                        <p style={{ marginTop: '0.75rem' }}>
+                            An attached brief is sent to our own mailbox at hello@neoklyn.com. It is not stored on the Website or shared publicly. Please leave out passwords, card details and other confidential data. You can ask us to delete a brief at any time.
+                        </p>
                         <p style={{ marginTop: '0.75rem' }}>
                             We do <strong style={{ color: 'var(--white)' }}>not</strong> require user account creation, nor do we process payments on this Website.
                         </p>
@@ -92,7 +97,7 @@ export default function PrivacyPolicyPage() {
                             <li><strong style={{ color: 'var(--white)' }}>General geographic location</strong> (country/city level)</li>
                         </ul>
                         <p style={{ marginTop: '0.75rem' }}>
-                            This data is collected via <strong style={{ color: 'var(--white)' }}>Google Analytics</strong> to help us understand how visitors interact with our Website and improve our content and services.
+                            This data is collected via <strong style={{ color: 'var(--white)' }}>Google Analytics</strong> and <strong style={{ color: 'var(--white)' }}>Microsoft Clarity</strong> to help us understand how visitors interact with our Website and improve our content and services.
                             When Analytics is active, we may store its browser identifier with your enquiry and use it to report qualification and won deals to Google Analytics. These updates include the form type and, for won deals, the agreed amount and currency. They exclude your name, email, phone number and project notes.
                         </p>
                     </div>
@@ -133,8 +138,20 @@ export default function PrivacyPolicyPage() {
                                 <p style={{ marginTop: '0.25rem' }}>Used for website traffic analysis and user behaviour insights. Google may collect anonymised IP addresses and usage data. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style={linkStyle}>Google&apos;s Privacy Policy</a>.</p>
                             </div>
                             <div style={cardStyle}>
-                                <strong style={{ color: 'var(--cyan)' }}>Vercel</strong>
-                                <p style={{ marginTop: '0.25rem' }}>Our Website is hosted on Vercel&apos;s infrastructure. Vercel may process server logs containing IP addresses and request metadata. See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" style={linkStyle}>Vercel&apos;s Privacy Policy</a>.</p>
+                                <strong style={{ color: 'var(--cyan)' }}>Hostinger</strong>
+                                <p style={{ marginTop: '0.25rem' }}>Our Website, its database and its server logs run on a server we rent from Hostinger. Server logs contain IP addresses and request details. See <a href="https://www.hostinger.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" style={linkStyle}>Hostinger&apos;s Privacy Policy</a>.</p>
+                            </div>
+                            <div style={cardStyle}>
+                                <strong style={{ color: 'var(--cyan)' }}>Microsoft Clarity</strong>
+                                <p style={{ marginTop: '0.25rem' }}>Records how pages are used, such as clicks, scrolling and session replays, so we can find and fix problems. See <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" style={linkStyle}>Microsoft&apos;s Privacy Statement</a>.</p>
+                            </div>
+                            <div style={cardStyle}>
+                                <strong style={{ color: 'var(--cyan)' }}>ipapi</strong>
+                                <p style={{ marginTop: '0.25rem' }}>On the contact page, your browser sends your IP address to ipapi.co to find your country, so we can show budgets in your currency. See <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener noreferrer" style={linkStyle}>ipapi&apos;s Privacy Policy</a>.</p>
+                            </div>
+                            <div style={cardStyle}>
+                                <strong style={{ color: 'var(--cyan)' }}>Anthropic</strong>
+                                <p style={{ marginTop: '0.25rem' }}>Our estimate tool may send your project choices, such as project type, features and timeline, to Anthropic&apos;s AI to refine the estimate. Your name and email are not included. See <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" style={linkStyle}>Anthropic&apos;s Privacy Policy</a>.</p>
                             </div>
                         </div>
                         <p style={{ marginTop: '1rem' }}>

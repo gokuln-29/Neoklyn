@@ -7,6 +7,7 @@ import SchemaData from "@/components/SchemaData";
 import PublicChrome from "@/components/PublicChrome";
 import ChatWidget from "@/components/ChatWidget";
 import SiteTracking from "@/components/SiteTracking";
+import { GA_ID } from "@/lib/analyticsId";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import Script from "next/script";
 import "./globals.css";
@@ -85,15 +86,15 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               window.gtag = function(){window.dataLayer.push(arguments);};
               window.gtag('js', new Date());
-              window.gtag('config', 'G-C9FYRR791J');
+              window.gtag('config', '${GA_ID}');
               if (navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
-                window.gtag('get', 'G-C9FYRR791J', 'client_id', function(id) {
+                window.gtag('get', '${GA_ID}', 'client_id', function(id) {
                   window.nkGaClientId = id;
                 });
               }
               var g = document.createElement('script');
               g.async = true;
-              g.src = 'https://www.googletagmanager.com/gtag/js?id=G-C9FYRR791J';
+              g.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
               document.head.appendChild(g);
             }
           `}

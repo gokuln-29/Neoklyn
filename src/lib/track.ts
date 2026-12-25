@@ -1,3 +1,5 @@
+import { GA_DISABLE_KEY } from "./analyticsId";
+
 type TrackWindow = Window & {
   dataLayer?: Record<string, unknown>[];
   gtag?: (...args: unknown[]) => void;
@@ -109,9 +111,9 @@ export function captureAttribution() {
 export function getAttribution(): Attribution {
   if (typeof window === "undefined") return {};
   const attribution = readStored() ?? {};
-  const w = window as TrackWindow & { nkGaClientId?: string; "ga-disable-G-C9FYRR791J"?: boolean };
+  const w = window as TrackWindow & { nkGaClientId?: string; [GA_DISABLE_KEY]?: boolean };
   const id = w.nkGaClientId;
-  if (id && !w["ga-disable-G-C9FYRR791J"] && /^\d{1,12}\.\d{10}$/.test(id)) {
+  if (id && !w[GA_DISABLE_KEY] && /^\d{1,12}\.\d{10}$/.test(id)) {
     return { ...attribution, ga_client_id: id };
   }
   return attribution;

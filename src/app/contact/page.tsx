@@ -249,11 +249,6 @@ function countryCodeToFlag(code: string) {
 }
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
-const ALLOWED_FILE_TYPES = [
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-];
 
 function validateName(name: string) {
     if (!name.trim()) return 'Name is required.';
@@ -274,7 +269,8 @@ function validateDetails(details: string) {
 }
 
 function validateBriefFile(file: File) {
-    if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+    // By name, because some computers report no type for Word files. The server checks the contents.
+    if (!/\.(pdf|docx?)$/i.test(file.name)) {
         return 'Only PDF, DOC, or DOCX files are allowed.';
     }
     if (file.size > MAX_FILE_SIZE) {
@@ -563,6 +559,8 @@ export default function ContactPage() {
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault();
         setTouched({ name: true, email: true, details: true });
+        const firstError = (['name', 'email', 'details'] as const).find((field) => validationErrors[field]);
+        if (firstError) document.getElementById(`contact-${firstError}`)?.focus();
         if (!isFormValid || fileError || status === 'loading') return;
         setSubmitError('');
 
@@ -758,12 +756,16 @@ export default function ContactPage() {
                                         <p className="form-subtitle">Discuss your project directly with our technical leadership.</p>
                                     </div>
 
-                                    <form className="premium-form" onSubmit={handleSubmit}>
+                                    <form className="premium-form" noValidate onSubmit={handleSubmit}>
                                         <div className="form-row">
                                             <div className={`form-group ${focusedField === 'name' ? 'focused' : ''}`}>
-                                                <label>Full Name <span className="req">*</span></label>
+                                                <label htmlFor="contact-name">Full Name <span className="req">*</span></label>
                                                 <input
+                                                    id="contact-name"
                                                     type="text"
+                                                    autoComplete="name"
+                                                    aria-invalid={touched.name && !!validationErrors.name}
+                                                    aria-describedby={touched.name && validationErrors.name ? 'contact-name-error' : undefined}
                                                     name="name" maxLength={200}
                                                     placeholder="John Doe"
                                                     value={formData.name}
@@ -777,13 +779,17 @@ export default function ContactPage() {
                                                         setTouchedField('name');
                                                     }}
                                                 />
-                                                {touched.name && validationErrors.name && <span className="field-error">{validationErrors.name}</span>}
+                                                {touched.name && validationErrors.name && <span id="contact-name-error" role="alert" className="field-error">{validationErrors.name}</span>}
                                             </div>
 
                                             <div className={`form-group ${focusedField === 'email' ? 'focused' : ''}`}>
-                                                <label>Business Email <span className="req">*</span></label>
+                                                <label htmlFor="contact-email">Business Email <span className="req">*</span></label>
                                                 <input
+                                                    id="contact-email"
                                                     type="email"
+                                                    autoComplete="email"
+                                                    aria-invalid={touched.email && !!validationErrors.email}
+                                                    aria-describedby={touched.email && validationErrors.email ? 'contact-email-error' : undefined}
                                                     name="email"
                                                     placeholder="john@company.com"
                                                     value={formData.email}
@@ -797,7 +803,7 @@ export default function ContactPage() {
                                                         setTouchedField('email');
                                                     }}
                                                 />
-                                                {touched.email && validationErrors.email && <span className="field-error">{validationErrors.email}</span>}
+                                                {touched.email && validationErrors.email && <span id="contact-email-error" role="alert" className="field-error">{validationErrors.email}</span>}
                                             </div>
                                         </div>
 
@@ -810,9 +816,11 @@ export default function ContactPage() {
 
                                         <div className="form-row">
                                             <div className={`form-group ${focusedField === 'company' ? 'focused' : ''}`}>
-                                                <label>Company</label>
+                                                <label htmlFor="contact-company">Company</label>
                                                 <input
+                                                    id="contact-company"
                                                     type="text"
+                                                    autoComplete="organization"
                                                     name="company" maxLength={200}
                                                     placeholder="Acme Corp"
                                                     value={formData.company}
@@ -825,7 +833,7 @@ export default function ContactPage() {
                                             </div>
 
                                             <div className={`form-group ${focusedField === 'budget' ? 'focused' : ''}`}>
-                                                <label>
+                                                <label htmlFor="contact-budget">
                                                     Budget Range
                                                     <span className="geo-badge" title={detectedCountry.name}>
                                                         {isGeoLoading ? 'Detecting region…' : `${detectedCountry.flag} ${detectedCountry.code}`}
@@ -835,6 +843,7 @@ export default function ContactPage() {
                                                 <div className="budget-controls">
                                                     <div className="select-wrapper currency-select-wrap">
                                                         <select
+                                                            aria-label="Budget currency"
                                                             className="c-input c-select currency-select"
                                                             value={currency}
                                                             onChange={handleCurrencyChange}
@@ -851,6 +860,7 @@ export default function ContactPage() {
 
                                                     <div className="select-wrapper budget-select-wrap">
                                                         <select
+                                                            id="contact-budget"
                                                             name="budget"
                                                             value={formData.budget}
                                                             onChange={handleChange}
@@ -873,13 +883,14 @@ export default function ContactPage() {
                                         </div>
 
                                         <div className="form-group">
-                                            <label>Service Type (Multi-select)</label>
-                                            <div className="chip-group">
+                                            <label id="contact-services-label">Service Type (Multi-select)</label>
+                                            <div className="chip-group" role="group" aria-labelledby="contact-services-label">
                                                 {SERVICE_OPTIONS.map((service) => (
                                                     <button
                                                         key={service}
                                                         type="button"
                                                         className={`chip ${formData.services.includes(service) ? 'chip-active' : ''}`}
+                                                        aria-pressed={formData.services.includes(service)}
                                                         onClick={() => handleServiceToggle(service)}
                                                         disabled={status === 'loading'}
                                                     >
@@ -890,12 +901,14 @@ export default function ContactPage() {
                                         </div>
 
                                         <div className="form-group">
-                                            <label>Attach Brief (PDF/DOC, max 5MB)</label>
+                                            <label htmlFor="contact-brief">Attach Brief (PDF/DOC, max 5MB)</label>
                                             <input
                                                 ref={fileInputRef}
+                                                id="contact-brief"
                                                 type="file"
                                                 accept=".pdf,.doc,.docx"
-                                                style={{ display: 'none' }}
+                                                className="file-input"
+                                                aria-describedby={fileError ? 'contact-brief-error contact-brief-note' : 'contact-brief-note'}
                                                 onChange={(e) => handleBriefFile(e.target.files?.[0] || null)}
                                                 disabled={status === 'loading'}
                                             />
@@ -940,12 +953,16 @@ export default function ContactPage() {
                                                     </button>
                                                 </div>
                                             )}
-                                            {fileError && <span className="field-error">{fileError}</span>}
+                                            <span id="contact-brief-note" className="file-note">Please leave out passwords, card details and other confidential data.</span>
+                                            {fileError && <span id="contact-brief-error" role="alert" className="field-error">{fileError}</span>}
                                         </div>
 
                                         <div className={`form-group ${focusedField === 'details' ? 'focused' : ''}`}>
-                                            <label>Project Details <span className="req">*</span></label>
+                                            <label htmlFor="contact-details">Project Details <span className="req">*</span></label>
                                             <textarea
+                                                id="contact-details"
+                                                aria-invalid={touched.details && !!validationErrors.details}
+                                                aria-describedby={touched.details && validationErrors.details ? 'contact-details-error' : undefined}
                                                 name="details" maxLength={5000}
                                                 placeholder="Scope, timeline, core objectives, tech stack preferences..."
                                                 value={formData.details}
@@ -961,18 +978,18 @@ export default function ContactPage() {
                                                 }}
                                             />
                                             <span className="char-count">{formData.details.length} chars</span>
-                                            {touched.details && validationErrors.details && <span className="field-error">{validationErrors.details}</span>}
+                                            {touched.details && validationErrors.details && <span id="contact-details-error" role="alert" className="field-error">{validationErrors.details}</span>}
                                         </div>
 
                                         {status === 'error' && (
-                                            <div className="error-banner">
+                                            <div className="error-banner" role="alert">
                                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
                                                 {submitError || 'We could not confirm your enquiry. Please retry.'} Or email us at{' '}
                                                 <a href="mailto:hello@neoklyn.com" style={{ color: 'var(--cyan)', textDecoration: 'underline' }}>hello@neoklyn.com</a>
                                             </div>
                                         )}
 
-                                        <button type="submit" className="btn-main submit-btn" disabled={status === 'loading' || !isFormValid || !!fileError}>
+                                        <button type="submit" className="btn-main submit-btn" disabled={status === 'loading'}>
                                             {status === 'loading' ? (
                                                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
                                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 0.8s linear infinite' }}>
@@ -1309,6 +1326,9 @@ export default function ContactPage() {
                 color: var(--cyan) !important;
             }
 
+            .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+            .file-input:focus-visible + .file-dropzone { outline: 2px solid var(--cyan); outline-offset: 3px; }
+            .file-note { font-size: 0.78rem; line-height: 1.5; color: var(--muted); }
             .file-dropzone {
                 border: 1px dashed rgba(255,255,255,0.2);
                 border-radius: 11px;

@@ -1,3 +1,4 @@
+import { GA_ID } from "./analyticsId";
 import type { Stage } from "./pipeline";
 
 // Only fixed labels matching the site's generate_lead events can leave the CRM.
@@ -39,7 +40,7 @@ export function salesEvent(
 export async function sendSalesEvent(body: NonNullable<ReturnType<typeof salesEvent>>) {
   try {
     const url = new URL("https://www.google-analytics.com/mp/collect");
-    url.searchParams.set("measurement_id", "G-C9FYRR791J");
+    url.searchParams.set("measurement_id", GA_ID);
     url.searchParams.set("api_secret", process.env.GA4_API_SECRET!);
     const result = await fetch(url, {
       method: "POST",

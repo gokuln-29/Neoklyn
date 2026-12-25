@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { GA_DISABLE_KEY } from "@/lib/analyticsId";
 import { captureAttribution, trackEvent } from "@/lib/track";
 
 /**
@@ -20,7 +21,7 @@ export default function SiteTracking() {
     }
     // The owner is in the CMS: stop sending to GA4 from this tab and remember this browser,
     // so their own visits to the public pages are not counted either.
-    (window as unknown as Record<string, boolean>)["ga-disable-G-C9FYRR791J"] = true;
+    (window as unknown as Record<string, boolean>)[GA_DISABLE_KEY] = true;
     try {
       window.localStorage.setItem("nk_internal", "1");
     } catch {
