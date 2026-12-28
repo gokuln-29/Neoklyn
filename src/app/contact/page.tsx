@@ -460,6 +460,14 @@ export default function ContactPage() {
     const [isDragOver, setIsDragOver] = useState(false);
     const [touched, setTouched] = useState({ name: false, email: false, details: false });
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const successRef = useRef<HTMLDivElement>(null);
+
+    // The form is much taller than the message that replaces it, so bring the message into view.
+    useEffect(() => {
+        if (status !== 'success') return;
+        successRef.current?.focus({ preventScroll: true });
+        successRef.current?.scrollIntoView({ block: 'center' });
+    }, [status]);
 
     useEffect(() => {
         let isMounted = true;
@@ -706,7 +714,7 @@ export default function ContactPage() {
 
                         <div style={{ position: 'relative', zIndex: 1 }}>
                             {status === 'success' ? (
-                                <div className="success-state">
+                                <div className="success-state" ref={successRef} tabIndex={-1} style={{ outline: 'none' }}>
                                     <div className="success-confetti" aria-hidden="true">
                                         {Array.from({ length: 14 }).map((_, i) => (
                                             <span
