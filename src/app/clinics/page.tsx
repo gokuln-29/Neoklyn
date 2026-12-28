@@ -38,7 +38,7 @@ const STEPS = [
 ];
 
 const FAQS = [
-  { q: "What does ₹50,000 cover?", a: "That is where clinic websites start: your pages, WhatsApp and tap-to-call buttons and an appointment request form. Online payments or a patient portal make it a web app, typically ₹1-4 lakh." },
+  { q: "What does ₹50,000 cover?", a: "A custom clinic website: your pages, WhatsApp and tap-to-call buttons and an appointment request form. Online payments or a patient portal make it a web app, typically ₹1-4 lakh." },
   { q: "Is the WhatsApp inbox included?", a: "No, it is optional and quoted separately. The website's WhatsApp button works with your normal WhatsApp. Meta charges separately for template messages sent through the WhatsApp Business Platform." },
   { q: "I already have a website. Can you check it?", a: "Yes. The free website check lists what to fix first, whether or not you work with us." },
   { q: "Will you put me at the top of Google?", a: "Nobody can honestly promise that. We make the site match your Google Business Profile and add the details search engines read." },

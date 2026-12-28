@@ -45,7 +45,7 @@ export default function AudienceStrip() {
         <div className="s-label">Who We Build For</div>
         <h2 className="s-title">BUSINESSES LIKE YOURS</h2>
         <p className="s-sub">
-          Websites from ₹50,000, delivered in 2-5 weeks at a fixed price. Here&apos;s the kind of business we&apos;ve already built for.
+          Custom websites from ₹50,000, delivered in 2-5 weeks at a fixed price. Here&apos;s the kind of business we&apos;ve already built for.
         </p>
       </div>
       <div

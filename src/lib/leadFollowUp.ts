@@ -58,7 +58,7 @@ const HIGH_BUDGETS = new Set([
 
 /**
  * "hot" = a larger budget, so reply first. Everything else is "warm": the
- * ₹50K-3L range is NeoKlyn's core offer, so it is not treated as low priority.
+ * ₹20K-3L range is NeoKlyn's core offer, so it is not treated as low priority.
  */
 export function segmentFromBudget(budget?: string | null): Segment {
   if (budget && HIGH_BUDGETS.has(budget.trim())) return "hot";

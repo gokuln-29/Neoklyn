@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     question: "How much does a project cost?",
-    answer: "Websites start from ₹50,000 / $600. Web apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. You get a fixed written quote within 24 hours — and it stays fixed unless you change the scope.",
+    answer: "Starter websites are ₹19,999 in India: 5 pages in one ready design. Custom websites start from ₹50,000 / $600. Web apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. You get a fixed written quote within 24 hours — and it stays fixed unless you change the scope.",
   },
   {
     question: "How fast can you deliver?",

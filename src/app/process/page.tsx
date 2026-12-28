@@ -34,7 +34,7 @@ const faqSchema = {
             name: "What is your pricing model?",
             acceptedAnswer: {
                 "@type": "Answer",
-                text: "Websites start from ₹50,000 / $600. Web apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. You get a fixed written quote within 24 hours, and it stays fixed unless you change the scope."
+                text: "Starter websites are ₹19,999 in India. Custom websites start from ₹50,000 / $600. Web apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. You get a fixed written quote within 24 hours, and it stays fixed unless you change the scope."
             }
         },
         {

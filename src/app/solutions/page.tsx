@@ -8,7 +8,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { DEFAULT_OG_IMAGES, DEFAULT_TWITTER_IMAGES } from "@/lib/seo";
 const TITLE = "Solutions by Business Type: Websites, Apps & AI | NeoKlyn";
 const DESCRIPTION =
-  "Websites, mobile apps and AI agents for clinics, traders, manufacturers, travel agencies and brands. Fixed prices from ₹50,000, built in 2-5 weeks.";
+  "Websites, mobile apps and AI agents for clinics, traders, manufacturers, travel agencies and brands. Custom websites at a fixed price from ₹50,000, built in 2-5 weeks.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

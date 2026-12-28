@@ -3,7 +3,6 @@
  * examples use sample data and say so; prices are not published yet, so none are stated.
  */
 export const SHOP_CRM_SIGNUP = "https://pos.neoklyn.com/signup";
-export const WHATSAPP_CRM_SIGNUP = "https://crm.neoklynlabs.io/auth/signup";
 
 export type ProductPage = {
   slug: string;
@@ -14,7 +13,8 @@ export type ProductPage = {
   titleOutline: string;
   titleSolid: string;
   intro: string;
-  trialHref: string;
+  /** Left out for products that start with a demo. */
+  trialHref?: string;
   image: string;
   imageAlt: string;
   facts: { label: string; value: string }[];
@@ -223,17 +223,16 @@ export const productPages: ProductPage[] = [
     name: "WhatsApp CRM",
     metaTitle: "WhatsApp CRM Software for Small Business in India | NeoKlyn",
     metaDescription:
-      "WhatsApp CRM software for small businesses: one team inbox for customer replies, Meta-approved message templates and order updates. Free 14-day trial, no card.",
+      "WhatsApp CRM software for small businesses: one team inbox for customer replies, Meta-approved message templates and order updates. Book a free demo.",
     label: "WhatsApp CRM for small businesses",
     titleOutline: "WHATSAPP CRM",
     titleSolid: "SOFTWARE",
     intro:
       "Customer messages to your WhatsApp business number land in one inbox that your whole team can answer, instead of on one person's phone.",
-    trialHref: WHATSAPP_CRM_SIGNUP,
     image: "/assets/work/whatsapp-crm.webp",
     imageAlt: "NeoKlyn WhatsApp CRM screen",
     facts: [
-      { label: "Trial", value: "14 days, no card" },
+      { label: "Start with", value: "A free demo" },
       { label: "Connects to", value: "Meta's WhatsApp Cloud API" },
       { label: "For", value: "Teams that sell on WhatsApp" },
       { label: "Meta's charges", value: "Separate, paid to Meta" },
@@ -257,12 +256,12 @@ export const productPages: ProductPage[] = [
       result: "WhatsApp lets you reply freely for 24 hours after the customer's last message. After that, Meta requires an approved template.",
     },
     steps: [
-      { title: "1. Start the trial", body: "Create an account. You don't need a card." },
+      { title: "1. See a demo", body: "We show you the CRM and send the price in writing. Then we create your account." },
       { title: "2. Connect your number", body: "Link a business number through Meta. We can help you through this step." },
       { title: "3. Add your team", body: "Answer enquiries together from the inbox, and set up your first template." },
     ],
     faqs: [
-      { question: "How much does it cost after the trial?", answer: "Message us with your team size and we will send the price in writing. Meta charges separately for template messages." },
+      { question: "How much does it cost?", answer: "Message us with your team size and we will send the price in writing. Meta charges separately for template messages." },
       { question: "Do I need a new phone number?", answer: "You need a number that can be registered with Meta's WhatsApp Cloud API. Using a separate business number is usually simplest. Ask us before you move a number you already use." },
       { question: "Can I send bulk messages to any list of numbers?", answer: "No. WhatsApp requires the customer's permission, and Meta limits or blocks numbers that send unwanted messages. Use templates for people who have agreed to hear from you." },
       { question: "Can it connect to my website or online store?", answer: "Yes, if the website or store can call an API. It uses an integration key to send messages such as order updates. We can do the setup and will quote for it in writing." },

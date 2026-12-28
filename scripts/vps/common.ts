@@ -62,7 +62,7 @@ export const NEOKLYN_FACTS = `
 - NeoKlyn is an AI-accelerated web and app development studio in Krishnagiri, Tamil Nadu, India.
 - Every line of code is architected, reviewed and tested by a senior engineer with 10+ years of experience.
 - Typical delivery is 2-5 weeks. Pricing is fixed. Clients own 100% of the code. 30 days of free post-launch fixes.
-- Websites start from ₹50,000 / $600. Web apps typically ₹1-4 lakh. Mobile apps typically ₹1-4 lakh. AI agents start from ₹1 lakh.
+- Starter websites are ₹19,999 in India (5 pages in one ready design). Custom websites start from ₹50,000 / $600. Web apps typically ₹1-4 lakh. Mobile apps typically ₹1-4 lakh. AI agents start from ₹1 lakh.
 - Services: web, mobile apps, ecommerce, AI agents, generative AI, 3D websites, marketing, branding.
 - Tools: Next.js, Flutter, React Native, Swift, Kotlin, Firebase, Supabase, LangChain, LangGraph.
 - Pages that exist: /services, /services/web, /services/mobile, /services/ecommerce, /services/marketing, /services/3d, /services/branding, /services/ai-agents, /services/gen-ai, /estimate, /audit, /contact, /how-we-work, /work.

@@ -44,9 +44,9 @@ export const products: Product[] = [
       "Team inbox on Meta's WhatsApp Cloud API",
       "Message templates: preview, submit and track approval",
       "Integration keys, so your store can send order updates",
-      "14-day free trial, no credit card",
+      "Free demo, then we set it up with your number",
     ],
-    cta: { label: "Start free trial", href: "https://crm.neoklynlabs.io/auth/signup" },
+    cta: { label: "Book a free demo", href: "/contact?service=demo" },
     detailsHref: "/products/whatsapp-crm",
     whatsappMessage: "Hi NeoKlyn, I'd like to know more about the WhatsApp CRM.",
   },
@@ -131,7 +131,7 @@ export const builtForYou: { name: string; text: string; href: string }[] = [
   },
   {
     name: "Business websites",
-    text: "Fast websites that bring enquiries. From ₹50,000, live in 2 to 5 weeks.",
+    text: "Fast websites that bring enquiries. Starter ₹19,999, custom from ₹50,000.",
     href: "/services/web",
   },
   {
@@ -150,7 +150,7 @@ export const productFaqs = [
   {
     question: "Can I try the products before I pay?",
     answer:
-      "Yes. You can set up a shop in Shop CRM without a card, start a 14-day free trial of the WhatsApp CRM, and click through the NeoKlyn Shop demo store.",
+      "Yes. You can set up a shop in Shop CRM without a card, book a free demo of the WhatsApp CRM, and click through the NeoKlyn Shop demo store.",
   },
   {
     question: "Does the billing software work for a supermarket, a wholesaler and a pharmacy?",

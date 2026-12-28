@@ -187,18 +187,18 @@ export default function TechStackGrid() {
       {/* Bottom metric strip */}
       <div className="tsg-metrics">
         <div className="tsg-metric">
-          <span className="tsg-metric-val">99<span style={{ fontSize: "0.7em", opacity: 0.6 }}>%</span></span>
-          <span className="tsg-metric-label">Uptime SLA</span>
+          <span className="tsg-metric-val">24<span style={{ fontSize: "0.7em", opacity: 0.6 }}>h</span></span>
+          <span className="tsg-metric-label">Written Quote</span>
         </div>
         <div className="tsg-metric-div" />
         <div className="tsg-metric">
-          <span className="tsg-metric-val">{"<"}50<span style={{ fontSize: "0.7em", opacity: 0.6 }}>ms</span></span>
-          <span className="tsg-metric-label">Avg Response</span>
+          <span className="tsg-metric-val">30<span style={{ fontSize: "0.7em", opacity: 0.6 }}>days</span></span>
+          <span className="tsg-metric-label">Free Fixes</span>
         </div>
         <div className="tsg-metric-div" />
         <div className="tsg-metric">
-          <span className="tsg-metric-val">100<span style={{ fontSize: "0.7em", opacity: 0.6 }}>+</span></span>
-          <span className="tsg-metric-label">Projects Shipped</span>
+          <span className="tsg-metric-val">100<span style={{ fontSize: "0.7em", opacity: 0.6 }}>%</span></span>
+          <span className="tsg-metric-label">Code Is Yours</span>
         </div>
       </div>
 
