@@ -14,7 +14,7 @@ NeoKlyn builds AI-accelerated digital products including web applications, AI ag
 NeoKlyn is based in Krishnagiri, Tamil Nadu, India, with clients across the US, UAE, UK, Singapore, and India.
 
 ### How much does NeoKlyn charge?
-Websites start from ₹50,000 / $600. Web apps, mobile apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. AI agents start from ₹1 lakh / $1,200. Every project gets a fixed written quote within 24 hours that stays fixed unless scope changes. A free AI-powered estimate is available at [neoklyn.com/estimate](https://neoklyn.com/estimate).
+Starter websites are ₹19,999 in India (5 pages in one ready design). Custom websites start from ₹50,000 / $600. AI automation of one workflow starts from ₹39,999. Website care is ₹4,999 a month. Web apps, mobile apps and ecommerce typically range ₹1-4 lakh / $1,200-5,000 depending on features. AI agents start from ₹1 lakh / $1,200. Every project gets a fixed written quote within 24 hours that stays fixed unless scope changes. A free AI-powered estimate is available at [neoklyn.com/estimate](https://neoklyn.com/estimate).
 
 ### How long does a typical NeoKlyn project take?
 Standard websites: 2-3 weeks. Web apps and ecommerce: 3-6 weeks. Complex platforms and AI products: 6-10 weeks. AI-accelerated development typically makes NeoKlyn 2-3x faster than traditional agency timelines.
@@ -85,7 +85,7 @@ SEO, performance marketing, and growth engineering for measurable organic and pa
   - Supermarkets and grocery: barcode billing, loose items by weight, offers, loyalty points, counter shifts
   - Wholesalers and distributors: price tiers, quantity slabs, quotations, credit limits, pick lists and delivery trips
   - Pharmacies: batch and expiry tracking, soonest expiry sold first
-- NeoKlyn WhatsApp CRM (NeoKlyn's own product): lead capture and customer replies over WhatsApp, with a team inbox, Meta message templates and a 14-day free trial with no credit card; at crm.neoklynlabs.io
+- NeoKlyn WhatsApp CRM (NeoKlyn's own product): lead capture and customer replies over WhatsApp, with a team inbox, Meta message templates and a free demo; at neoklyn.com/products/whatsapp-crm
 - NeoDrive (NeoKlyn's own product): one library for several Google Drive and S3 accounts, with private links; at neodrive.neoklyn.com
 
 ## Links

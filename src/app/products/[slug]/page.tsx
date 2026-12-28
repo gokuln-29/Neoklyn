@@ -68,7 +68,11 @@ export default async function ProductSalesPage({ params }: Props) {
         />
 
         <div className="sol-cta-btns sol-top" data-track-location={`product_${page.slug}_top`}>
-          <a href={page.trialHref} target="_blank" rel="noopener noreferrer" className="btn-main">Start free trial ↗</a>
+          {page.trialHref ? (
+            <a href={page.trialHref} target="_blank" rel="noopener noreferrer" className="btn-main">Start free trial ↗</a>
+          ) : (
+            <Link href="/contact?service=demo" className="btn-main">Book a free demo</Link>
+          )}
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-ghost">Demo on WhatsApp ↗</a>
           <a href={PHONE_HREF} className="btn-ghost">Call us</a>
         </div>

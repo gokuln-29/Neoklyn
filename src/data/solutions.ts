@@ -3,7 +3,7 @@
  *
  * Rules for editing this file:
  *  - Only state prices, timelines and terms that are already published on the
- *    site (home FAQ, service pages): websites from ₹50,000 / $600, web apps and
+ *    site (home FAQ, service pages): starter websites ₹19,999, custom from ₹50,000 / $600, web apps and
  *    mobile apps typically ₹1-4 lakh, AI agents from ₹1 lakh, delivery in 2-5
  *    weeks, a fixed written quote within 24 hours, 30 days of free post-launch
  *    fixes, full ownership of code, data and accounts.
@@ -98,7 +98,7 @@ export const solutions: Solution[] = [
       {
         question: "How much does a clinic website cost?",
         answer:
-          "Websites start from ₹50,000 with a fixed written quote within 24 hours. If you want online payments or a patient portal, that is a web app and typically ranges ₹1-4 lakh depending on the features.",
+          "A clinic website with an appointment request starts from ₹50,000, with a fixed written quote within 24 hours. If you want online payments or a patient portal, that is a web app and typically ranges ₹1-4 lakh depending on the features.",
       },
       {
         question: "Can patients book appointments on the website?",
@@ -652,14 +652,14 @@ export const solutions: Solution[] = [
     pricing: {
       from: "From ₹50,000",
       detail:
-        "Websites from ₹50,000 with a fixed written quote within 24 hours. Web apps and portals typically ₹1-4 lakh depending on features. You own the code, content and accounts.",
+        "Starter websites are ₹19,999 and custom websites start from ₹50,000, with a fixed written quote within 24 hours. Web apps and portals typically ₹1-4 lakh depending on features. You own the code, content and accounts.",
       timeline: "Typically 2-5 weeks",
     },
     caseSlugs: ["lpsm-pvt-ltd", "sharon-physio"],
     extra: {
       heading: "Why one quote says ₹10,000 and another says ₹50,000",
       paragraphs: [
-        "In this area you will find websites advertised at ₹10,000 or less, and we start at ₹50,000. A low-cost package can be the right choice if you only need a few pages of basic information online. If the website has to bring in enquiries, ask every developer, including us, for these points in writing before you compare prices.",
+        "In this area you will find websites advertised at ₹10,000 or less. Our own 5-page Starter website is ₹19,999, and our custom websites start at ₹50,000. A low-cost package can be the right choice if you only need a few pages of basic information online. If the website has to bring in enquiries, ask every developer, including us, for these points in writing before you compare prices.",
       ],
       bullets: [
         "What you pay every year after the first: hosting, domain and support",
@@ -679,7 +679,7 @@ export const solutions: Solution[] = [
       {
         question: "How much does a website cost in Krishnagiri or Hosur?",
         answer:
-          "Our websites start from ₹50,000, fixed price, with the written quote within 24 hours. The price depends on what the site has to do, not on your town.",
+          "Starter websites are ₹19,999 and custom websites start from ₹50,000, fixed price, with the written quote within 24 hours. The price depends on what the site has to do, not on your town.",
       },
       {
         question: "What should I have ready to start?",
@@ -749,7 +749,7 @@ export const solutions: Solution[] = [
     pricing: {
       from: "From ₹50,000",
       detail:
-        "Websites from ₹50,000 (about $600). Web apps typically ₹1-4 lakh depending on features. We price roughly 40-60% below typical agency quotes by running without the overhead of a large office and sales team.",
+        "Starter websites are ₹19,999 and custom websites start from ₹50,000 (about $600). Web apps typically ₹1-4 lakh depending on features. We price roughly 40-60% below typical agency quotes by running without the overhead of a large office and sales team.",
       timeline: "Typically 2-5 weeks",
     },
     caseSlugs: ["sharon-physio", "dwarka-trading"],
@@ -777,7 +777,7 @@ export const solutions: Solution[] = [
       {
         question: "How much does a website cost in Bengaluru?",
         answer:
-          "At NeoKlyn websites start from ₹50,000 and web apps typically range ₹1-4 lakh, fixed price. Our website cost guide explains what drives the price and what to watch for in a cheap quote.",
+          "At NeoKlyn, starter websites are ₹19,999, custom websites start from ₹50,000 and web apps typically range ₹1-4 lakh, fixed price. Our website cost guide explains what drives the price and what to watch for in a cheap quote.",
       },
       {
         question: "How long will it take?",
@@ -824,7 +824,7 @@ export const solutions: Solution[] = [
       },
       {
         title: "Realistic budgets",
-        body: "Websites from ₹50,000. If your needs are bigger, we'll say so and show you what drives the price, rather than selling you features you won't use.",
+        body: "Starter websites are ₹19,999 and custom websites start from ₹50,000. If your needs are bigger, we'll say so and show you what drives the price, rather than selling you features you won't use.",
       },
     ],
     builds: [
@@ -837,7 +837,7 @@ export const solutions: Solution[] = [
     pricing: {
       from: "From ₹50,000",
       detail:
-        "Websites from ₹50,000 with a fixed written quote within 24 hours. Larger web apps typically ₹1-4 lakh depending on features. You own the code, content and accounts.",
+        "Starter websites are ₹19,999 and custom websites start from ₹50,000, with a fixed written quote within 24 hours. Larger web apps typically ₹1-4 lakh depending on features. You own the code, content and accounts.",
       timeline: "Typically 2-5 weeks",
     },
     caseSlugs: ["sharon-physio"],

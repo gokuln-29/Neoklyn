@@ -3,7 +3,7 @@ import Link from "next/link";
 import TerminalCode from "@/components/TerminalCode";
 import CTASection from "@/components/CTASection";
 import FAQSection from "@/components/FAQSection";
-import EngageSection from "@/components/EngageSection";
+import OffersSection from "@/components/OffersSection";
 import type { Metadata } from "next";
 import { localBusinessSchema } from "@/lib/schema";
 import { products } from "@/data/products";
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     absolute: "Business Software & Custom Websites, Krishnagiri | NeoKlyn",
   },
   description:
-    "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹50,000. Written quote within 24 hours.",
+    "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹19,999. Written quote within 24 hours.",
   openGraph: {
     title: "Business Software & Custom Websites, Krishnagiri | NeoKlyn",
     description:
-      "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹50,000. Written quote within 24 hours.",
+      "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹19,999. Written quote within 24 hours.",
     url: "https://neoklyn.com",
     siteName: "NeoKlyn",
     type: "website",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Business Software & Custom Websites, Krishnagiri | NeoKlyn",
     description:
-      "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹50,000. Written quote within 24 hours.",
+      "GST billing software, a WhatsApp CRM, and custom websites, online stores, apps and AI agents. Websites from ₹19,999. Written quote within 24 hours.",
   },
 };
 
@@ -86,13 +86,13 @@ export default async function Home() {
           <div className="home-paths" data-track-location="home_hero">
             <div className="home-path">
               <h2>Software for your business</h2>
-              <p>Billing for shops, and a WhatsApp CRM. <strong>Free for 14 days</strong>, no card.</p>
+              <p>Billing for shops, and a WhatsApp CRM. <strong>We show you both</strong> in a free demo.</p>
               <Link href="/contact?service=demo" className="btn-main">Book a free demo ↗</Link>
               <a href="#software">See the software</a>
             </div>
             <div className="home-path">
               <h2>A website or app built for you</h2>
-              <p><strong>Websites from ₹50,000</strong>, typically 2–5 weeks. Written quote in 24 hours.</p>
+              <p><strong>Starter ₹19,999, custom from ₹50,000.</strong> Written quote in 24 hours.</p>
               <Link href="/contact" className="btn-main">Get a free quote ↗</Link>
               <Link href="/work">View client projects</Link>
             </div>
@@ -125,7 +125,7 @@ export default async function Home() {
         <div className="reveal">
           <div className="s-label">Our software</div>
           <h2 className="s-title">READY TO USE TODAY</h2>
-          <p className="s-sub">We built these ourselves. Try the billing software or the WhatsApp CRM free, or look around the demo store.</p>
+          <p className="s-sub">We built these ourselves. Try the billing software free, book a demo of the WhatsApp CRM, or look around the demo store.</p>
         </div>
         <div className="home-products reveal">
           {homeProducts.map((product) => (
@@ -530,7 +530,7 @@ export default async function Home() {
       </section>
 
       {/* ENGAGE */}
-      <EngageSection />
+      <OffersSection />
 
       {/* PROCESS */}
       <section className="section section-alt" id="process">

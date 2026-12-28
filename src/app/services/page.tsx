@@ -37,7 +37,7 @@ export default function ServicesPage() {
                     titleOutline="DIGITAL"
                     titleSolid="CAPABILITIES"
                     titleColorClass="title-cyan"
-                    description="Full-stack engineering, high-end design, and growth marketing methodologies applied to top-tier enterprise products."
+                    description="Websites, apps, online stores and AI automation, built and reviewed by one senior engineer."
                 />
 
                 <div className="services-layout reveal">

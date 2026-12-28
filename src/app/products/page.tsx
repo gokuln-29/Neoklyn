@@ -81,7 +81,7 @@ export default function ProductsPage() {
                     ))}
                   </ul>
                   <div className="prod-links" data-track-location={`products_${product.id}`}>
-                    <a href={product.cta.href} target="_blank" rel="noopener noreferrer" className="prod-open">
+                    <a href={product.cta.href} {...(product.cta.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="prod-open">
                       {product.cta.label} ↗
                     </a>
                     <a href={whatsappUrl(product.whatsappMessage)} target="_blank" rel="noopener noreferrer">

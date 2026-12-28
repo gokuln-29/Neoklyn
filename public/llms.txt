@@ -19,7 +19,7 @@
 - [Wholesale and distributor billing software](https://neoklyn.com/products/wholesale-billing-software): price tiers, credit limits, delivery trips
 - [WhatsApp CRM software](https://neoklyn.com/products/whatsapp-crm): team inbox and Meta-approved templates
 - [Shop CRM](https://pos.neoklyn.com): GST billing software for supermarkets, wholesalers, pharmacies and other shops, in English, Tamil and Kannada
-- [WhatsApp CRM](https://crm.neoklynlabs.io): team inbox and lead capture on the WhatsApp Cloud API, with a 14-day free trial
+- [WhatsApp CRM](https://neoklyn.com/products/whatsapp-crm): team inbox and lead capture on the WhatsApp Cloud API, with a free demo
 - [NeoKlyn Shop](https://shop.neoklyn.com/en): multilingual ecommerce storefront, live as a demo store
 - [NeoDrive](https://neodrive.neoklyn.com): one library for several Google Drive and S3 accounts
 

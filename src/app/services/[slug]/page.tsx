@@ -11,7 +11,7 @@ const serviceFaqs: Record<string, { question: string; answer: string }[]> = {
     web: [
         { question: "What technologies does NeoKlyn use for web development?", answer: "We build with React, Next.js, and TypeScript, using headless CMS platforms like Sanity for content management and deploying on modern edge infrastructure for maximum performance." },
         { question: "How long does a web development project take?", answer: "Standard websites: 2-3 weeks. Web apps and ecommerce: 3-6 weeks. Complex platforms: 6-10 weeks, depending on scope and integrations." },
-        { question: "How much does a website cost at NeoKlyn?", answer: "Websites start from ₹50,000 / $600. Web apps typically range ₹1-4 lakh / $1,200-5,000 depending on features. Get a free AI-powered estimate at neoklyn.com/estimate." },
+        { question: "How much does a website cost at NeoKlyn?", answer: "Starter websites are ₹19,999 in India: 5 pages in one ready design. Custom websites start from ₹50,000 / $600. Web apps typically range ₹1-4 lakh / $1,200-5,000 depending on features. Get a free AI-powered estimate at neoklyn.com/estimate." },
     ],
     mobile: [
         { question: "Does NeoKlyn build both iOS and Android apps?", answer: "Yes. We build for both platforms using modern cross-platform tooling, delivering native-quality performance from a single codebase." },
@@ -359,7 +359,7 @@ const servicesMetadata: Record<string, { title: string; description: string; nam
     web: {
         name: "Website and web app development",
         title: "Website Development in India, From ₹50,000 — NeoKlyn",
-        description: "Fast business websites and web apps, fixed price from ₹50,000, built in 2-5 weeks and reviewed line-by-line by a senior engineer. Get a free estimate.",
+        description: "Fast custom websites and web apps, fixed price from ₹50,000, built in 2-5 weeks and reviewed line-by-line by a senior engineer. Get a free estimate.",
     },
     mobile: {
         name: "Mobile app development",

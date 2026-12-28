@@ -182,6 +182,7 @@ const CURRENCY_OPTIONS: Record<CurrencyCode, { label: string; flag: string; rang
         flag: '🇮🇳',
         ranges: [
             { value: 'not-sure', label: "Not sure yet — let's talk" },
+            { value: '₹20K-₹50K', label: '₹20K - ₹50K' },
             { value: '₹50K-₹1L', label: '₹50K - ₹1L' },
             { value: '₹1L-₹3L', label: '₹1L - ₹3L' },
             { value: '₹3L-₹8L', label: '₹3L - ₹8L' },
@@ -614,7 +615,7 @@ export default function ContactPage() {
                     titleOutline="LET'S"
                     titleSolid="BUILD"
                     titleColorClass="title-cyan"
-                    description="Websites from ₹50,000, apps and AI agents from ₹1 lakh. Tell us what you need, big or small. We reply within 24 hours with next steps and a rough estimate."
+                    description="Starter websites ₹19,999, custom from ₹50,000, apps and AI agents from ₹1 lakh. Tell us what you need, big or small. We reply within 24 hours with next steps and a rough estimate."
                 />
 
                 <div className="reveal contact-root">

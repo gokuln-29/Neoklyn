@@ -411,12 +411,12 @@ export const projects: Project[] = [
     location: "India",
     color: "var(--blue)",
     image: "/assets/work/whatsapp-crm.webp",
-    liveUrl: "https://crm.neoklynlabs.io",
-    keyMetric: "Team inbox and WhatsApp templates, with a 14-day free trial",
+    liveUrl: "https://neoklyn.com/products/whatsapp-crm",
+    keyMetric: "Team inbox and WhatsApp templates, shown in a free demo",
     seoDescription:
-      "NeoKlyn WhatsApp CRM captures leads and keeps customer replies in one team inbox, with Meta-approved message templates. Try it free for 14 days.",
+      "NeoKlyn WhatsApp CRM captures leads and keeps customer replies in one team inbox, with Meta-approved message templates. Book a free demo.",
     description:
-      "NeoKlyn WhatsApp CRM is our own lead capture and automation app: customer replies land in one inbox for your team, with WhatsApp message templates and a 14-day free trial.",
+      "NeoKlyn WhatsApp CRM is our own lead capture and automation app: customer replies land in one inbox for your team, with WhatsApp message templates.",
     techStack: ["Next.js", "Supabase", "WhatsApp Cloud API"],
     caseStudy: {
       overview: [
@@ -427,12 +427,12 @@ export const projects: Project[] = [
       challenge:
         "Enquiries and replies on one person's phone are easy to miss, and the rest of the team cannot see them or follow up.",
       solution:
-        "A web CRM connected to the WhatsApp Cloud API, with a team inbox, message templates and integration keys for other apps. New accounts start with a 14-day free trial, with no credit card required.",
+        "A web CRM connected to the WhatsApp Cloud API, with a team inbox, message templates and integration keys for other apps.",
       resultsHeading: "What it does",
       results: [
         { metric: "Inbox", description: "Customer replies in one place for your team" },
         { metric: "Templates", description: "Preview, submit to Meta and track approval" },
-        { metric: "14 days", description: "Free trial, no credit card required" },
+        { metric: "API", description: "Integration keys for your store or other apps" },
       ],
       resultsNote:
         "This is NeoKlyn's own product, not a client project, so there are no client results to report.",
