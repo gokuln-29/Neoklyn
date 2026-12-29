@@ -12,7 +12,6 @@ import { siteStats } from "@/data/siteStats";
 import { whatsappUrl } from "@/lib/contact";
 import AudienceStrip from "@/components/AudienceStrip";
 import TestimonialsSection from "@/components/TestimonialsSection";
-import { FALLBACK_TESTIMONIALS } from "@/data/testimonials";
 import { getCmsTestimonials } from "@/lib/proof";
 import { getAllInsightSummaries } from "@/lib/insights";
 
@@ -46,8 +45,7 @@ export const revalidate = 300;
 export default async function Home() {
   const businessSchema = localBusinessSchema();
   const recentInsights = (await getAllInsightSummaries()).slice(0, 3);
-  const cmsTestimonials = await getCmsTestimonials();
-  const testimonials = cmsTestimonials.length > 0 ? cmsTestimonials : FALLBACK_TESTIMONIALS;
+  const testimonials = await getCmsTestimonials();
   const speakableSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -160,7 +158,7 @@ export default async function Home() {
             We build with AI-accelerated development — the same AI coding tools used by the world&apos;s leading tech companies — which handles the repetitive 70% of coding at machine speed. The critical 30% — architecture, security, code review, testing, and judgment — is done personally by a senior engineer with 10+ years of experience. Every line that ships has been read by human eyes.
           </p>
           <p className="s-sub" style={{ margin: '1rem auto 0' }}>
-            The result: agency-grade quality, delivered in 2-5 weeks instead of 2-4 months, at 40-60% less than typical agency pricing. Not because we cut corners — because we cut overhead.
+            The result: agency-grade quality, delivered in 2-5 weeks instead of 2-4 months. Not because we cut corners — because we cut overhead.
           </p>
         </div>
 
@@ -569,8 +567,8 @@ export default async function Home() {
       {/* WHO WE BUILD FOR */}
       <AudienceStrip />
 
-      {/* TESTIMONIALS: CMS entries when present, built-in set otherwise */}
-      <TestimonialsSection items={testimonials} fromCms={cmsTestimonials.length > 0} />
+      {/* TESTIMONIALS: only client-approved quotes added in /admin/testimonials; hidden while there are none */}
+      <TestimonialsSection items={testimonials} />
 
       {/* FEATURED WORK PREVIEW */}
       {/* <section className="section section-alt">

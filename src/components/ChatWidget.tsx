@@ -240,7 +240,7 @@ export default function ChatWidget() {
         id: crypto.randomUUID(),
         role: "assistant",
         content:
-          "We have reached the 20-message limit for this quick chat. For the fastest response, tap WhatsApp above — or continue on the contact form or book directly at https://cal.com/neoklyn.",
+          "We have reached the 20-message limit for this quick chat. For the fastest response, tap WhatsApp above, where you can also book a call — or continue on the contact form.",
       },
     ]);
   }, [hasReachedLimit, messages]);

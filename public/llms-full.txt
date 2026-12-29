@@ -3,7 +3,7 @@
 > NeoKlyn is an AI-accelerated development studio based in Krishnagiri, Tamil Nadu, India, delivering web apps, AI agents, mobile apps, ecommerce, and 3D digital experiences for clients worldwide.
 
 ## About
-NeoKlyn was founded in January 2026 by Gokulnath N, a full-stack developer with 10+ years of experience who personally architects, builds, and reviews every project end-to-end — no handoffs, no outsourcing. Monisha handles digital marketing for NeoKlyn and its clients. The studio's model: professional AI coding tools handle repetitive implementation work at high speed, while the senior engineer personally reviews, tests, and secures every line before delivery. This combination delivers agency-quality work at roughly 40-60% below typical agency pricing, in about 2-5 weeks instead of the 6-14 weeks a traditional agency takes.
+NeoKlyn was founded in January 2026 by Gokulnath N, a full-stack developer with 10+ years of experience who personally architects, builds, and reviews every project end-to-end — no handoffs, no outsourcing. Monisha handles digital marketing for NeoKlyn and its clients. The studio's model: professional AI coding tools handle repetitive implementation work at high speed, while the senior engineer personally reviews, tests, and secures every line before delivery. This combination delivers agency-quality work in about 2-5 weeks instead of the 6-14 weeks a traditional agency takes.
 
 ## Frequently Asked Questions
 
@@ -26,7 +26,7 @@ A 4-phase methodology: Discovery (goals and scope), Design (UX/UI), AI-Accelerat
 NeoKlyn has delivered projects in B2B trading, industrial and construction, travel, manufacturing, and healthcare.
 
 ### How do I contact NeoKlyn?
-Email hello@neoklyn.com, WhatsApp +91 6380202766, [book a call](https://cal.com/neoklyn), or use the [contact form](https://neoklyn.com/contact). Replies usually come within a few hours and always within 24 hours.
+Email hello@neoklyn.com, WhatsApp +91 6380202766, or use the [contact form](https://neoklyn.com/contact). Replies usually come within a few hours and always within 24 hours.
 
 ## Services in Detail
 
@@ -71,13 +71,13 @@ SEO, performance marketing, and growth engineering for measurable organic and pa
 - [Billing software in Krishnagiri and Hosur, in Tamil](https://neoklyn.com/solutions/billing-software-krishnagiri-hosur): GST billing, stock and khata for shops, 14-day free trial
 - [Website development in Bengaluru](https://neoklyn.com/solutions/website-development-bengaluru) and [in Madurai](https://neoklyn.com/solutions/website-development-madurai)
 
-## Selected Client Results
-- Dwarka General Trading (Middle East, B2B trading platform): +45% mobile engagement in Q1, 5x faster content deployment for the client's team
-- Zinad Concrete Works (Middle East, industrial/construction): Top 3 local keyword ranking, +80% international traffic growth, 100/100 Lighthouse performance score
-- Travex Ventures (India, travel): +110% increase in luxury booking inquiries, 99.9% platform uptime
-- Sharon Physio (India, physiotherapy clinic in Madurai): +30% increase in booking inquiries
-- Aathithyan (India, luxury brand website): 95+ Lighthouse scores, under 1 second average first load
-- LPSM Pvt. Ltd. (India, manufacturing): zero-downtime migration to a unified operations interface
+## Selected Client Projects
+- Dwarka General Trading (Middle East, B2B trading platform): mobile-first B2B portal with quote requests
+- Zinad Concrete Works (Middle East, industrial/construction): portfolio-led website with regional SEO
+- Travex Ventures (India, travel): immersive 3D travel website
+- Sharon Physio (India, physiotherapy clinic in Madurai): mobile-first clinic website with simple booking
+- Aathithyan (India, luxury brand website): custom premium brand website
+- LPSM Pvt. Ltd. (India, manufacturing): phased migration to a unified operations interface
 - Athira Flowers (Dubai, UAE, flower delivery): online store with a CRM, delivering across Dubai, Abu Dhabi and Sharjah; live at athiraflowers.ae
 - Athira Flowers for Business (Dubai, UAE): English and Arabic website for weekly office flowers, event decor and corporate gifting in Dubai, Abu Dhabi and Sharjah; live at athiraflowers.com
 - NeoKlyn Shop (NeoKlyn's own product): a multilingual ecommerce storefront in English, Tamil and Kannada, running as a live demo store at shop.neoklyn.com (demo orders and payments are not real)

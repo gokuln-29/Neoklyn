@@ -109,7 +109,7 @@ const servicesData = {
         ],
         stats: [
             { value: "10+", unit: "", label: "Years Engineering Experience" },
-            { value: "40-60%", unit: "", label: "Below Agency Pricing" },
+            { value: "30", unit: " days", label: "Free Post-Launch Fixes" },
             { value: "100%", unit: "", label: "Founder-Reviewed Code" },
         ]
     },
@@ -140,7 +140,7 @@ const servicesData = {
         ],
         stats: [
             { value: "10+", unit: "", label: "Years Engineering Experience" },
-            { value: "40-60%", unit: "", label: "Below Agency Pricing" },
+            { value: "30", unit: " days", label: "Free Post-Launch Fixes" },
             { value: "100%", unit: "", label: "Founder-Reviewed Code" },
         ]
     },
@@ -171,7 +171,7 @@ const servicesData = {
         ],
         stats: [
             { value: "10+", unit: "", label: "Years Engineering Experience" },
-            { value: "40-60%", unit: "", label: "Below Agency Pricing" },
+            { value: "30", unit: " days", label: "Free Post-Launch Fixes" },
             { value: "100%", unit: "", label: "Founder-Reviewed Code" },
         ]
     },
@@ -233,7 +233,7 @@ const servicesData = {
         ],
         stats: [
             { value: "10+", unit: "", label: "Years Engineering Experience" },
-            { value: "40-60%", unit: "", label: "Below Agency Pricing" },
+            { value: "30", unit: " days", label: "Free Post-Launch Fixes" },
             { value: "100%", unit: "", label: "Founder-Reviewed Code" },
         ]
     },
@@ -295,7 +295,7 @@ const servicesData = {
         ],
         stats: [
             { value: "10+", unit: "", label: "Years Engineering Experience" },
-            { value: "40-60%", unit: "", label: "Below Agency Pricing" },
+            { value: "30", unit: " days", label: "Free Post-Launch Fixes" },
             { value: "100%", unit: "", label: "Founder-Reviewed Code" },
         ]
     }

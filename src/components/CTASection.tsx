@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { CALL_URL } from '@/lib/contact';
 import { getAttribution, trackEvent } from '@/lib/track';
 
 export default function CTASection() {
@@ -140,12 +141,12 @@ export default function CTASection() {
                         WhatsApp Us
                     </a>
                     <a
-                        href="https://cal.com/neoklyn"
+                        href={CALL_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-ghost"
                         style={{ fontSize: '0.85rem', padding: '0.7rem 1.4rem' }}
-                        onClick={() => trackEvent('cta_calcom_click', { form_name: 'cta_calcom' })}
+                        onClick={() => trackEvent('cta_call_click', { form_name: 'cta_call' })}
                     >
                         Book a 20-min Call
                     </a>

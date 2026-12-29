@@ -61,7 +61,7 @@ export const projects: Project[] = [
     color: "var(--cyan)",
     image: "/assets/work/dwarka.webp",
     liveUrl: "http://dwarkageneraltrading.ae/",
-    keyMetric: "+45% mobile engagement",
+    keyMetric: "B2B portal with quote requests",
     description:
       "We rebuilt Dwarka's digital presence into a faster, conversion-led B2B platform with modern architecture and premium UX.",
     techStack: ["React", "Next.js", "TypeScript", "Sanity CMS", "Vercel"],
@@ -69,15 +69,16 @@ export const projects: Project[] = [
       overview: [
         "Dwarka General Trading had deep operational expertise but an outdated digital surface that did not reflect enterprise credibility. Their old website struggled on mobile and made product exploration difficult for procurement teams.",
         "NeoKlyn re-architected the platform as a modern, headless web system focused on performance and discoverability. We simplified information architecture, tightened interaction flows, and delivered a premium visual language aligned with global B2B expectations.",
-        "The result was a faster product discovery experience, stronger trust signals for enterprise buyers, and significantly improved lead quality from high-intent visitors.",
+        "The result was a faster product discovery experience and stronger trust signals for enterprise buyers.",
       ],
       challenge:
         "Legacy website with poor mobile performance and no content management.",
       solution:
         "Next.js headless CMS setup, mobile-first redesign, B2B portal with RFQ system.",
+      resultsHeading: "Highlights",
       results: [
-        { metric: "+45%", description: "Mobile engagement increase in Q1" },
-        { metric: "5x", description: "Faster content deployment for the team" },
+        { metric: "Mobile-first", description: "Redesigned for browsing on a phone" },
+        { metric: "CMS", description: "The team edits its own content" },
         { metric: "Modern", description: "B2B portal with RFQ system" },
       ],
     },
@@ -96,7 +97,7 @@ export const projects: Project[] = [
     image: "/assets/work/Aathithyan.webp",
     liveUrl: "https://aathithyan.com",
     keyMetric: "Pixel-perfect luxury positioning",
-    seoDescription: "How NeoKlyn designed a fast, premium brand website for Aathithyan, a luxury brand in India, with 95+ Lighthouse scores.",
+    seoDescription: "How NeoKlyn designed a fast, premium brand website for Aathithyan, a luxury brand in India.",
     description:
       "We translated Aathithyan's premium brand language into a cinematic, ultra-fast digital experience that converts attention into trust.",
     techStack: ["Next.js", "TypeScript", "GSAP", "Vercel Edge", "Figma"],
@@ -110,10 +111,11 @@ export const projects: Project[] = [
         "The brand required flawless visual execution and fast loading across devices, but the existing site could not support premium storytelling or modern performance benchmarks.",
       solution:
         "We built a custom Next.js website with edge deployment, precision-crafted UI components, and a typography-led layout system. Motion was subtle and purposeful, supporting narrative flow while maintaining near-instant interactions.",
+      resultsHeading: "Highlights",
       results: [
-        { metric: "95+", description: "Lighthouse scores maintained" },
-        { metric: "<1s", description: "Average first-load time" },
-        { metric: "Premium", description: "Brand perception established" },
+        { metric: "Custom", description: "Visual system made for the brand" },
+        { metric: "Edge", description: "Deployed close to visitors for fast loading" },
+        { metric: "Motion", description: "Subtle animation that supports the story" },
       ],
     },
   },
@@ -128,24 +130,25 @@ export const projects: Project[] = [
     color: "var(--blue)",
     image: "/assets/work/zinad.webp",
     liveUrl: "https://zinadconcreteworks.com",
-    keyMetric: "Top 3 local keyword ranking",
+    keyMetric: "Portfolio-led site with regional SEO",
     description:
-      "We created a robust, authority-focused platform that helped Zinad improve visibility and attract high-value contractors.",
+      "We created a robust, authority-focused platform that presents Zinad's work to contractors and buyers.",
     techStack: ["Next.js", "TypeScript", "Vercel", "Structured SEO", "CMS"],
     caseStudy: {
       overview: [
         "Zinad Concrete Works executes large-scale infrastructure projects, but its digital footprint did not reflect that level of capability. Decision-makers could not easily evaluate project depth or technical breadth.",
         "NeoKlyn designed a structured digital experience focused on portfolio proof, trust indicators, and regional SEO performance. The platform architecture made key project categories easier to discover for procurement and engineering audiences.",
-        "This gave Zinad a stronger market signal online and a measurable rise in relevant inbound traffic.",
+        "This gave Zinad a website that shows the scale of its work.",
       ],
       challenge:
         "A minimal online presence, inconsistent messaging, and low discoverability were limiting exposure to large-value industrial opportunities.",
       solution:
         "We rebuilt the site with a scalable case-led content framework, optimized technical SEO for priority geographies, and introduced a clearer visual hierarchy to position Zinad as an enterprise-ready industrial partner.",
+      resultsHeading: "Highlights",
       results: [
-        { metric: "Top 3", description: "Local keyword ranking" },
-        { metric: "+80%", description: "International traffic growth" },
-        { metric: "100", description: "Lighthouse performance score" },
+        { metric: "Portfolio", description: "Key project categories, easy to find" },
+        { metric: "SEO", description: "Technical SEO for priority regions" },
+        { metric: "CMS", description: "Content management for project pages" },
       ],
     },
   },
@@ -153,65 +156,67 @@ export const projects: Project[] = [
     slug: "travex-ventures",
     client: "Travex Ventures",
     title: "Scaling a Travel Brand with Immersive Storytelling",
-    tagline: "A high-conversion travel experience blending rich visuals with fast interactions.",
+    tagline: "A travel experience blending rich visuals with fast interactions.",
     category: "Travel · 3D Experience",
     filters: ["Travel", "3D"],
     location: "India",
     color: "var(--violet)",
     image: "/assets/work/travex.webp",
     liveUrl: "https://travexventures.com",
-    keyMetric: "+110% booking inquiries",
+    keyMetric: "Immersive 3D travel website",
     description:
-      "We transformed Travex into an immersive digital destination that improved engagement and boosted conversion intent.",
+      "We transformed Travex into an immersive digital destination with a simpler path to an enquiry.",
     techStack: ["Next.js", "GSAP", "WebGL", "Node.js", "PostgreSQL"],
     caseStudy: {
       overview: [
         "Travex Ventures needed to stand apart in a crowded market where most travel sites looked and behaved the same. Their previous funnel failed to maintain user attention long enough to drive meaningful inquiries.",
         "NeoKlyn introduced an immersive, motion-rich visual system and restructured the conversion journey for faster decision-making. We balanced expressive storytelling with a performance-first implementation to keep interaction smooth.",
-        "The new platform delivered stronger engagement signals and a sharp lift in inquiry intent across core offerings.",
+        "The new website presents the brand's trips with rich visuals and makes it simpler to send an enquiry.",
       ],
       challenge:
         "Needed a premium web presence that matched their luxury brand positioning.",
       solution:
         "GSAP 3D animations, custom WebGL effects, performance-optimized delivery.",
+      resultsHeading: "Highlights",
       results: [
-        { metric: "+110%", description: "Increase in luxury booking inquiries" },
         { metric: "Immersive", description: "GSAP 3D animations & WebGL" },
-        { metric: "99.9%", description: "Platform uptime" },
+        { metric: "Simpler", description: "Shorter path to a booking enquiry" },
+        { metric: "Optimized", description: "Built to keep motion smooth" },
       ],
     },
     seoTitle: "Travex Ventures Case Study — NeoKlyn",
-    seoDescription: "How NeoKlyn built an immersive 3D travel website for Travex Ventures that boosted luxury booking inquiries by 110%.",
+    seoDescription: "How NeoKlyn built an immersive 3D travel website for Travex Ventures, with a simpler path to a booking enquiry.",
   },
   {
     slug: "lpsm-pvt-ltd",
     client: "LPSM Pvt Ltd",
-    title: "Modernizing Manufacturing Operations with Zero Downtime",
-    tagline: "A serverless migration that upgraded operations without disrupting production.",
+    title: "Modernizing Manufacturing Operations",
+    tagline: "A phased move from legacy systems to a serverless platform.",
     category: "Manufacturing · Enterprise",
     filters: ["Manufacturing"],
     location: "India",
     color: "var(--cyan)",
     image: "/assets/work/lpsmpvtltd.webp",
-    liveUrl: "https://lpsm.in",
-    keyMetric: "Zero-downtime migration",
+    liveUrl: "https://lpsmpvtltd.com",
+    keyMetric: "Legacy to serverless migration",
     description:
-      "We migrated LPSM from legacy systems to a modern edge-ready platform, improving reliability and operational visibility.",
+      "We migrated LPSM from legacy systems to a modern edge-ready platform with one interface for daily operations.",
     techStack: ["Next.js", "TypeScript", "Serverless", "Node APIs", "Monitoring"],
     caseStudy: {
       overview: [
         "LPSM operated on monolithic legacy systems that were expensive to maintain and risky to change. Operational dashboards were fragmented, and updates frequently introduced downtime.",
-        "NeoKlyn planned and executed a phased migration strategy to a serverless architecture without interrupting core workflows. We introduced a new operational interface designed for day-to-day manufacturing visibility.",
-        "The transformation gave LPSM a more resilient platform, clearer operational control, and improved cost efficiency at scale.",
+        "NeoKlyn planned and executed a phased migration strategy to a serverless architecture. We introduced a new operational interface designed for day-to-day manufacturing visibility.",
+        "LPSM now runs on a modern platform with one place to see daily operations.",
       ],
       challenge:
         "Frequent service interruptions and rigid legacy tooling were slowing teams down and increasing operational risk during every release cycle.",
       solution:
-        "We delivered a zero-downtime cutover to a modern Next.js and serverless stack, built a streamlined operations dashboard, and introduced release-safe deployment workflows backed by monitoring.",
+        "We delivered a phased cutover to a modern Next.js and serverless stack, built a streamlined operations dashboard, and introduced release-safe deployment workflows backed by monitoring.",
+      resultsHeading: "Highlights",
       results: [
-        { metric: "0", description: "Downtime during migration" },
+        { metric: "Phased", description: "Step-by-step migration from legacy systems" },
         { metric: "Modern", description: "Unified ops interface" },
-        { metric: "-32%", description: "Infra cost optimization" },
+        { metric: "Monitored", description: "Release-safe deployment workflows" },
       ],
     },
   },
@@ -226,7 +231,7 @@ export const projects: Project[] = [
     color: "var(--blue)",
     image: "/assets/work/sharon-physio.webp",
     liveUrl: "https://sharonphysio.com/",
-    keyMetric: "+30% booking inquiries",
+    keyMetric: "Mobile-first clinic site with easy booking",
     description:
       "We rebuilt Sharon Physio's online presence into a fast, credible clinic website with a frictionless appointment booking flow.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
@@ -234,20 +239,21 @@ export const projects: Project[] = [
       overview: [
         "Sharon Physio had strong local trust and clinical expertise, but their old website made it difficult for new patients to understand services or book an appointment, especially on mobile.",
         "NeoKlyn redesigned the site around one goal: getting a visitor from 'searching for a physiotherapist' to 'booked appointment' in as few steps as possible. We simplified the service pages, added clear calls to action, and built a clean, mobile-first layout that reflects the clinic's professionalism.",
-        "The result was a website that felt as trustworthy as the clinic itself, with a noticeable lift in patients reaching out to book care.",
+        "The result was a website that felt as trustworthy as the clinic itself, with a clear way to book care.",
       ],
       challenge:
         "An outdated, hard-to-navigate website that made it difficult for prospective patients to find services or book appointments, especially on mobile.",
       solution:
         "A fast, mobile-first Next.js rebuild with clear service pages, streamlined appointment CTAs, and a trust-focused design suited to a healthcare practice.",
+      resultsHeading: "Highlights",
       results: [
-        { metric: "+30%", description: "Increase in booking inquiries" },
         { metric: "Mobile-first", description: "Fully responsive patient experience" },
-        { metric: "Faster", description: "Page loads and appointment flow" },
+        { metric: "Clear", description: "Service pages written for patients" },
+        { metric: "Simple", description: "Clear appointment buttons" },
       ],
     },
     seoTitle: "Sharon Physio Case Study — NeoKlyn",
-    seoDescription: "How NeoKlyn rebuilt Sharon Physio's clinic website in Madurai, mobile-first with a simpler booking path, and booking inquiries rose 30%.",
+    seoDescription: "How NeoKlyn rebuilt Sharon Physio's clinic website in Madurai, mobile-first with a simpler booking path.",
   },
   {
     slug: "athira-flowers",

@@ -317,7 +317,7 @@ try {
   }
   const sequence=mail.filter(m=>m.to==="track@example.org");
   assert.equal(sequence.length,4);
-  assert.ok(sequence[2].html.includes("https://cal.com/neoklyn"));
+  assert.ok(sequence[2].html.includes("https://wa.me/"));
   assert.ok(sequence[3].html.includes("last email"));
   await enroll("fail");
   assert.equal((await run(1)).uncertain,1);

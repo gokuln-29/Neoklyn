@@ -170,7 +170,7 @@ export async function POST(req: NextRequest) {
         {
           error: "Message limit reached for this conversation.",
           message:
-            "We have reached the 20-message limit for this chat. Please continue via the contact form or book a call at https://cal.com/neoklyn.",
+            "We have reached the 20-message limit for this chat. Please continue via the contact form or message us on WhatsApp at +91 63802 02766 to book a call.",
         },
         { status: 429 }
       );

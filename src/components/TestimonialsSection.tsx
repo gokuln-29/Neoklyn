@@ -7,10 +7,9 @@ const AVATAR: Record<Accent, { background: string; color: string }> = {
 };
 
 /**
- * Client quotes. `fromCms` switches the heading from the "live projects"
- * framing used for the built-in set to a plain "what clients say".
+ * Client quotes from /admin/testimonials. Shows nothing while there are none.
  */
-export default function TestimonialsSection({ items, fromCms }: { items: TestimonialItem[]; fromCms: boolean }) {
+export default function TestimonialsSection({ items }: { items: TestimonialItem[] }) {
   if (!items.length) return null;
 
   return (
@@ -19,12 +18,10 @@ export default function TestimonialsSection({ items, fromCms }: { items: Testimo
         <div>
           <div className="s-label">Client Trust</div>
           <h2 className="s-title" style={{ marginBottom: 0 }}>
-            {fromCms ? "WHAT CLIENTS SAY" : "REAL PROJECTS, LIVE RIGHT NOW"}
+            WHAT CLIENTS SAY
           </h2>
           <p className="s-sub" style={{ margin: "0.5rem 0 0" }}>
-            {fromCms
-              ? "In their own words. See the projects behind them in our work."
-              : "Every site below is live. Visit them — the work speaks for itself."}
+            In their own words. See the projects behind them in our work.
           </p>
         </div>
       </div>

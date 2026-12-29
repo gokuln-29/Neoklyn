@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     template: "%s | NeoKlyn",
   },
   description:
-    "AI-accelerated web apps, mobile apps, ecommerce & AI agents, reviewed line-by-line by a senior engineer. 40-60% below agency pricing. Krishnagiri, worldwide.",
+    "AI-accelerated web apps, mobile apps, ecommerce & AI agents, reviewed line-by-line by a senior engineer. Fixed written quotes. Krishnagiri, worldwide.",
   alternates: {
     canonical: "https://neoklyn.com",
   },
   openGraph: {
     title: "AI-Accelerated Web & App Development Studio — NeoKlyn",
     description:
-      "AI-accelerated web apps, mobile apps, ecommerce and AI agents, built fast and reviewed line-by-line by a senior engineer. 40-60% below agency pricing.",
+      "AI-accelerated web apps, mobile apps, ecommerce and AI agents, built fast and reviewed line-by-line by a senior engineer. Fixed written quotes.",
     url: "https://neoklyn.com",
     siteName: "NeoKlyn",
     locale: "en_US",

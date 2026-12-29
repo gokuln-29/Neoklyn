@@ -50,7 +50,7 @@ const sections = [
     heading: "What you get out of it",
     list: [
       "2-3x faster delivery than traditional agency timelines",
-      "40-60% lower cost — from eliminated overhead, not cut corners",
+      "Lower cost — from eliminated overhead, not cut corners",
       "One accountable senior engineer instead of a rotating team",
       "Full code ownership and 30 days of free post-launch fixes",
     ],
