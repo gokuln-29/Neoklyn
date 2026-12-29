@@ -749,7 +749,7 @@ export const solutions: Solution[] = [
     pricing: {
       from: "From ₹50,000",
       detail:
-        "Starter websites are ₹19,999 and custom websites start from ₹50,000 (about $600). Web apps typically ₹1-4 lakh depending on features. We price roughly 40-60% below typical agency quotes by running without the overhead of a large office and sales team.",
+        "Starter websites are ₹19,999 and custom websites start from ₹50,000 (about $600). Web apps typically ₹1-4 lakh depending on features. We keep costs down by running without the overhead of a large office and sales team.",
       timeline: "Typically 2-5 weeks",
     },
     caseSlugs: ["sharon-physio", "dwarka-trading"],

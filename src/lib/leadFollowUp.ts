@@ -1,6 +1,6 @@
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
 import { rateLimit } from "@/lib/rateLimit";
-import { CAL_URL, CONTACT_EMAIL, whatsappUrl } from "@/lib/contact";
+import { CALL_URL, CONTACT_EMAIL, whatsappUrl } from "@/lib/contact";
 
 export type Segment = "hot" | "warm" | "cold";
 
@@ -100,8 +100,8 @@ export async function sendLeadAutoReply(input: { email: string; name?: string | 
         "Thanks for reaching out",
         `<p>${greeting}</p>
          <p>Your message reached us. A senior engineer reads every enquiry personally and will reply with honest feasibility, a rough timeline and a price range. That is usually within a few hours, and always within 24 hours.</p>
-         <p><strong>Want a faster answer?</strong> Message us on WhatsApp or pick a time for a 20-minute call.</p>
-         <p>${linkBtn(whatsappUrl("Hi NeoKlyn, I just sent an enquiry from the website"), "WhatsApp us")}${linkBtn(CAL_URL, "Book a 20-min call")}</p>
+         <p><strong>Want a faster answer?</strong> Message us on WhatsApp or ask there for a 20-minute call.</p>
+         <p>${linkBtn(whatsappUrl("Hi NeoKlyn, I just sent an enquiry from the website"), "WhatsApp us")}${linkBtn(CALL_URL, "Book a 20-min call")}</p>
          <p>While you wait, these may help: <a href="https://neoklyn.com/estimate" style="color:#06B6D4;">instant price estimate</a> · <a href="https://neoklyn.com/website-audit" style="color:#06B6D4;">free website audit</a> · <a href="https://neoklyn.com/work" style="color:#06B6D4;">our work</a>.</p>
          <p>— Team NeoKlyn</p>`
       ),

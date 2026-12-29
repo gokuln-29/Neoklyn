@@ -95,7 +95,7 @@ export default function ClinicsPage() {
               <h3>
                 {proof.client}, {proof.location.split(",")[0]}
               </h3>
-              <p className="clinic-metric">+30% booking enquiries</p>
+              <p className="clinic-metric">Mobile-first, with easy booking</p>
               <p>{proof.caseStudy.solution}</p>
               <Link href={`/work/${proof.slug}`} className="clinic-link">
                 Read the case study →

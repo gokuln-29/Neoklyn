@@ -2,6 +2,7 @@ import { nurtureConsent } from "@/lib/nurtureConsent";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
+import { CALL_URL } from "@/lib/contact";
 import { cleanAttribution, escapeHtml, notifyOwnerOfLead } from "@/lib/leadFollowUp";
 import { rateLimit, getRateLimitKey } from "@/lib/rateLimit";
 import { AUDIT_QUESTIONS, type AuditAnswers } from "@/data/auditQuestions";
@@ -91,7 +92,7 @@ export async function POST(req: NextRequest) {
             </div>
             <div style="padding:24px 28px;">
               <p style="margin:0 0 22px;line-height:1.7;color:#e4e4e7;">${takeaway}</p>
-              <a href="https://cal.com/neoklyn" style="display:inline-block;padding:12px 18px;border-radius:9px;background:#06b6d4;color:#032028;text-decoration:none;font-weight:700;">
+              <a href="${CALL_URL}" style="display:inline-block;padding:12px 18px;border-radius:9px;background:#06b6d4;color:#032028;text-decoration:none;font-weight:700;">
                 Book a Free 15-Min Consult
               </a>
             </div>

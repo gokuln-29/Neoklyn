@@ -1,4 +1,4 @@
-import { CAL_URL } from "@/lib/contact";
+import { CALL_URL } from "@/lib/contact";
 import { escapeHtml, linkBtn, shell } from "@/lib/leadFollowUp";
 
 export const NURTURE_DAYS = [1, 3, 7, 14] as const;
@@ -34,7 +34,7 @@ export function buildNurtureEmail(track: Track, step: number, unsubscribeUrl: st
   ][step - 1];
   if (!pair) throw Error("Invalid follow-up step");
   const [subject, text] = pair;
-  const button = step === 3 ? linkBtn(CAL_URL, "Book a consultation") : "";
+  const button = step === 3 ? linkBtn(CALL_URL, "Book a consultation") : "";
   const html = shell(subject, `<p>Hi,</p><p>${text}</p>${button}<p>Gokulnath<br>NeoKlyn</p>
     <p style="font-size:13px;color:#a1a1aa">You opted in when requesting your ${a.topic} at neoklyn.com.
     Email ${step} of 4 · Krishnagiri, Tamil Nadu, India · <a style="color:#67e8f9" href="${escapeHtml(unsubscribeUrl)}">Unsubscribe</a></p>`);

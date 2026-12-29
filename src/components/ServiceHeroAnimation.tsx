@@ -250,17 +250,17 @@ function MarketingAnimation() {
         {/* KPI cards */}
         <g className="mkt-counter">
           <rect x="35" y="35" width="100" height="50" rx="8" fill="rgba(6,182,212,0.08)" stroke="rgba(6,182,212,0.2)" strokeWidth="1" />
-          <text x="50" y="55" fill="rgba(6,182,212,0.8)" fontSize="14" fontFamily="monospace" fontWeight="bold">12,459</text>
+          <text x="50" y="55" fill="rgba(6,182,212,0.8)" fontSize="14" fontFamily="monospace" fontWeight="bold">— — —</text>
           <text x="50" y="70" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">VISITORS</text>
         </g>
         <g className="mkt-counter">
           <rect x="145" y="35" width="100" height="50" rx="8" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.2)" strokeWidth="1" />
-          <text x="160" y="55" fill="rgba(59,130,246,0.8)" fontSize="14" fontFamily="monospace" fontWeight="bold">4.8%</text>
+          <text x="160" y="55" fill="rgba(59,130,246,0.8)" fontSize="14" fontFamily="monospace" fontWeight="bold">— — —</text>
           <text x="160" y="70" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">CONV. RATE</text>
         </g>
         <g className="mkt-counter">
           <rect x="255" y="35" width="110" height="50" rx="8" fill="rgba(124,58,237,0.08)" stroke="rgba(124,58,237,0.2)" strokeWidth="1" />
-          <text x="270" y="55" fill="rgba(124,58,237,0.8)" fontSize="14" fontFamily="monospace" fontWeight="bold">$87.2K</text>
+          <text x="270" y="55" fill="rgba(124,58,237,0.8)" fontSize="14" fontFamily="monospace" fontWeight="bold">— — —</text>
           <text x="270" y="70" fill="rgba(255,255,255,0.3)" fontSize="7" fontFamily="monospace">REVENUE</text>
         </g>
 
@@ -286,7 +286,7 @@ function MarketingAnimation() {
         <circle className="mkt-dot" cx="229" cy="118" r="4" fill="var(--cyan)" style={{ animationDelay: '0.6s' }} />
         <circle className="mkt-dot" cx="309" cy="100" r="4" fill="var(--cyan)" style={{ animationDelay: '0.9s' }} />
         {/* Growth arrow */}
-        <text x="320" y="100" fill="rgba(40,202,65,0.8)" fontSize="12" fontFamily="monospace">↑ 32%</text>
+        <text x="320" y="100" fill="rgba(40,202,65,0.8)" fontSize="12" fontFamily="monospace">↑</text>
       </svg>
     </div>
   );

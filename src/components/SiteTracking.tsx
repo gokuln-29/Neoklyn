@@ -8,7 +8,7 @@ import { captureAttribution, trackEvent } from "@/lib/track";
 /**
  * Site-wide tracking, mounted once in the root layout:
  *  - remembers where the visitor came from (UTM / referrer) for lead records
- *  - tracks clicks on WhatsApp, phone, email, Cal.com and the estimate/audit
+ *  - tracks clicks on WhatsApp, phone, email and the estimate/audit
  *    links wherever they appear, so no per-link handlers are needed.
  */
 export default function SiteTracking() {
@@ -56,7 +56,6 @@ export default function SiteTracking() {
       else if ((location === "home_hero" || location.startsWith("service_")) && href === "/work") trackEvent("portfolio_click", { location });
       else if (href.startsWith("tel:")) trackEvent("phone_click", { location });
       else if (href.startsWith("mailto:")) trackEvent("email_click", { location });
-      else if (href.includes("cal.com/")) trackEvent("calcom_click", { location });
       else if (href === "/estimate" || href.startsWith("/estimate?")) trackEvent("estimate_cta_click", { location });
       else if (href === "/website-audit" || href === "/audit") trackEvent("audit_cta_click", { location, target: href });
     }

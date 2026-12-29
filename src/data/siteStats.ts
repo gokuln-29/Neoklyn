@@ -1,5 +1,5 @@
 export type SiteStat = {
-  key: "experience" | "delivery" | "pricing" | "founderBuilt";
+  key: "experience" | "delivery" | "support" | "founderBuilt";
   value: string;
   suffix: string;
   aboutLabel: string;
@@ -28,12 +28,12 @@ export const siteStats: SiteStat[] = [
     homeColor: "var(--violet)",
   },
   {
-    key: "pricing",
-    value: "40-60",
-    suffix: "%",
-    aboutLabel: "Below Agency Pricing",
-    homeLabel: "Below Agency Pricing",
-    homeSubLabel: "AI speed, passed to you",
+    key: "support",
+    value: "30",
+    suffix: " days",
+    aboutLabel: "Free Post-Launch Fixes",
+    homeLabel: "Free Post-Launch Fixes",
+    homeSubLabel: "Included with every project",
     homeColor: "var(--blue)",
   },
   {
