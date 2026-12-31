@@ -529,3 +529,22 @@ model BillingEntry {
   @@index([customerId, entryDate])
   @@map("billing_entries")
 }
+
+// ─── Outbox ─────────────────────────────────────────────
+
+// Things that must reach the CRM even after an outage: enquiry alerts (the CRM reads that mailbox)
+// and enquiries from neoklynlabs.io kept while the CRM was down. Personal data: deleted after 30 days.
+model Outbox {
+  id        String    @id // the same thing again has the same id, so it is kept and handled once
+  kind      String // 'mail' or 'enquiry'
+  payload   Json
+  attempts  Int       @default(0)
+  nextAt    DateTime  @default(now())
+  doneAt    DateTime?
+  warnedAt  DateTime?
+  lastError String?
+  createdAt DateTime  @default(now())
+
+  @@index([doneAt, nextAt])
+  @@map("outbox")
+}

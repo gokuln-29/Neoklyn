@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     });
 
     void notifyOwnerOfLead({
-      email, name, source: "Readiness quiz", segment,
+      id: lead.id, email, name, source: "Readiness quiz", segment, attribution: cleanAttribution(body.attribution),
       message: "Readiness score: " + score,
     });
     if (isMailerConfigured()) {

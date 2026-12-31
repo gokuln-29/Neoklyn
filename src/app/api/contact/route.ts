@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
   }
 
   const alert = notifyOwnerOfLead({
-    name, email, company, phone, source, segment, budget, attribution, attachment,
+    id: lead.id, name, email, company, phone, source, segment, budget, attribution, attachment,
     message: [country, currency, services?.join(", "), details].filter(Boolean).join("\n"),
   });
   void sendLeadAutoReply({ name, email, ip });

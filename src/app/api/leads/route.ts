@@ -45,6 +45,7 @@ export async function POST(req: NextRequest) {
     // routes send their own emails, so they are not repeated here.
     if (data.type === "CONTACT" || data.type === "AI_DEMO") {
       void notifyOwnerOfLead({
+        id: lead.id,
         name: data.name,
         email: data.email,
         company: data.company,

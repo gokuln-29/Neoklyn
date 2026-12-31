@@ -2,6 +2,8 @@ import { nurtureConsent } from "@/lib/nurtureConsent";
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
+import { randomUUID } from "node:crypto";
+import { mailOwner } from "@/lib/outbox";
 import { getRateLimitKey, rateLimit } from "@/lib/rateLimit";
 import { AuditError, runWebsiteAudit, type AuditReport } from "@/lib/websiteAudit";
 import { CONTACT_EMAIL, whatsappUrl } from "@/lib/contact";
@@ -153,13 +155,12 @@ export async function POST(req: NextRequest) {
       subject: `Your website audit: ${report.score}/100 for ${host(report.finalUrl)}`,
       html: resultsEmail(report, name),
     }).catch(() => { console.error("Audit results email failed"); return false; });
-    void sendMail({
+    void mailOwner(`audit-${randomUUID()}`, {
       from: `"NeoKlyn Website" <${CONTACT_EMAIL}>`,
-      to: CONTACT_EMAIL,
       replyTo: email,
       subject: `${segment === "hot" ? "[HOT] " : ""}Website audit: ${host(report.finalUrl)} scored ${report.score}`,
       html: ownerEmail(report, { email, name }, segment),
-    }).catch((error) => console.error("Audit owner alert failed:", error));
+    });
   }
 
   return NextResponse.json({ report, emailed, leadSaved });
