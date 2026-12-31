@@ -6,6 +6,7 @@ import { useState } from "react";
 
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: "📊" },
+  { label: "Billing", href: "/admin/billing", icon: "💰" },
   { label: "Posts", href: "/admin/posts", icon: "📝" },
   { label: "Categories", href: "/admin/categories", icon: "📂" },
   { label: "Tags", href: "/admin/tags", icon: "🏷️" },
