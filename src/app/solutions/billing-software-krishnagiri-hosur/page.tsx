@@ -13,7 +13,7 @@ import { SOLUTION_CSS } from "../styles";
 const URL = "https://neoklyn.com/solutions/billing-software-krishnagiri-hosur";
 const TITLE = "Billing Software in Krishnagiri & Hosur, in Tamil | NeoKlyn";
 const DESCRIPTION =
-  "GST billing software for shops in Krishnagiri and Hosur: barcode billing, stock and khata in Tamil, English and Kannada. Free 14-day trial, no card.";
+  "GST billing software for shops in Krishnagiri and Hosur: barcode billing, stock and khata in Tamil, English and Kannada. Free 7-day trial, no card.";
 const SIGNUP = "https://pos.neoklyn.com/signup";
 const WHATSAPP = whatsappUrl("Hi NeoKlyn, I have a shop in the Krishnagiri / Hosur area and I'd like a demo and the price of your billing software.");
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const facts = [
-  { label: "Trial", value: "14 days, no card" },
+  { label: "Trial", value: "7 days, no card" },
   { label: "Languages", value: "Tamil, English, Kannada" },
   { label: "GST", value: "CGST, SGST and IGST bills" },
   { label: "Runs on", value: "Your computer's browser" },
@@ -55,7 +55,7 @@ const faqs = [
   {
     question: "How much does it cost?",
     answer:
-      "The first 14 days are free and you don't need a card. After that it is a monthly plan. Message us on WhatsApp with your kind of shop and the number of counters, and we will send you the price in writing.",
+      "The first 7 days are free and you don't need a card. After that it is a monthly plan. Message us on WhatsApp with your kind of shop and the number of counters, and we will send you the price in writing.",
   },
   {
     question: "Do I need internet to make a bill?",
