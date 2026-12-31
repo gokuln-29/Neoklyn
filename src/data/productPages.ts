@@ -28,7 +28,7 @@ export type ProductPage = {
 };
 
 const shopFacts = [
-  { label: "Trial", value: "14 days, no card" },
+  { label: "Trial", value: "7 days, no card" },
   { label: "Languages", value: "Tamil, English, Kannada" },
   { label: "GST", value: "CGST, SGST and IGST bills" },
   { label: "Runs on", value: "A computer with internet" },
@@ -61,7 +61,7 @@ export const productPages: ProductPage[] = [
     name: "Supermarket billing software",
     metaTitle: "Supermarket Billing Software in Tamil Nadu | NeoKlyn",
     metaDescription:
-      "Supermarket and grocery billing software in Tamil and English: barcode checkout, loose items by weight, offers, stock and shift closing. Free 14-day trial.",
+      "Supermarket and grocery billing software in Tamil and English: barcode checkout, loose items by weight, offers, stock and shift closing. Free 7-day trial.",
     label: "Shop CRM for supermarkets and grocery shops",
     titleOutline: "SUPERMARKET",
     titleSolid: "BILLING SOFTWARE",
@@ -115,7 +115,7 @@ export const productPages: ProductPage[] = [
     name: "Pharmacy billing software",
     metaTitle: "Pharmacy Billing Software in Tamil: Batch & Expiry | NeoKlyn",
     metaDescription:
-      "Pharmacy billing software in Tamil and English with batch and expiry tracking. The batch that expires first is sold first. GST bills. Free 14-day trial.",
+      "Pharmacy billing software in Tamil and English with batch and expiry tracking. The batch that expires first is sold first. GST bills. Free 7-day trial.",
     label: "Shop CRM for pharmacies and medical shops",
     titleOutline: "PHARMACY",
     titleSolid: "BILLING SOFTWARE",
@@ -170,7 +170,7 @@ export const productPages: ProductPage[] = [
     name: "Wholesale billing software",
     metaTitle: "Wholesale & Distributor Billing Software | NeoKlyn",
     metaDescription:
-      "GST billing software for wholesalers and distributors: price tiers, quantity rates, case and piece, credit limits and delivery trips. Free 14-day trial.",
+      "GST billing software for wholesalers and distributors: price tiers, quantity rates, case and piece, credit limits and delivery trips. Free 7-day trial.",
     label: "Shop CRM for wholesalers and distributors",
     titleOutline: "WHOLESALE",
     titleSolid: "BILLING SOFTWARE",

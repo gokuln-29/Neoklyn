@@ -1465,3 +1465,33 @@
   .sales-alerts { gap:3px; font-size:11px; }
   .sales-alerts a { padding:8px 5px; }
 }
+
+/* ─── Billing ────────────────────────────────────────── */
+.admin-main { min-width: 0; }
+.admin-modal { margin: auto; color-scheme: dark; }
+.admin-modal .modal-content { max-width: calc(100vw - 16px); }
+.admin-modal .modal-title { color: var(--admin-text); }
+.bl-muted { color: var(--admin-text-muted); }
+.bl-good { color: var(--admin-green); }
+.bl-bad { color: #f87171; }
+.bl-warn { color: var(--admin-yellow); }
+.bl-scroll { overflow-x: auto; }
+.bl-scroll .admin-table { min-width: 720px; }
+.bl-link { background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 600; color: var(--admin-accent); text-align: left; cursor: pointer; }
+.bl-link:hover { text-decoration: underline; }
+.bl-link:focus-visible, .bl-actions .btn:focus-visible, .bl-entries .btn:focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+.bl-wallet { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; margin-bottom: 20px; }
+.bl-balance { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.bl-facts { font-size: 14px; line-height: 1.6; color: var(--admin-text); }
+.bl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.bl-entries { list-style: none; margin: 0; padding: 0; }
+.bl-entries li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--admin-border); }
+.bl-entries li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.bl-entries .is-void strong, .bl-entries .is-void .bl-amount { text-decoration: line-through; color: var(--admin-text-muted); }
+.bl-amount { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bl-form .form-group { display: block; }
+.bl-form .form-hint { display: block; color: var(--admin-text-muted); }
+.bl-form .form-label { display: block; }
+.bl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+.admin-modal .bl-form input, .admin-modal .bl-form select, .admin-modal .bl-form textarea { width: 100%; }
+@media (max-width: 640px) { .bl-form .form-input, .bl-form .form-select, .bl-form .form-textarea { font-size: 16px; } }

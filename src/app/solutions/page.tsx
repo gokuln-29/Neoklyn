@@ -63,7 +63,7 @@ export default function SolutionsIndexPage() {
             </span>
             <strong style={{ fontSize: "1.05rem", fontWeight: 600 }}>Billing Software in Krishnagiri & Hosur, in Tamil</strong>
             <span style={{ color: "var(--muted)", fontSize: "0.88rem", lineHeight: 1.6, flex: 1 }}>GST billing, stock and khata for shops, in Tamil, English and Kannada.</span>
-            <span style={{ color: "var(--cyan)", fontSize: "0.8rem", fontFamily: "'JetBrains Mono', monospace" }}>Free 14-day trial →</span>
+            <span style={{ color: "var(--cyan)", fontSize: "0.8rem", fontFamily: "'JetBrains Mono', monospace" }}>Free 7-day trial →</span>
           </Link>
         </div>
         <style>{`.sol-index-card::before { content: none; }`}</style>

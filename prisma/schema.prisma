@@ -451,3 +451,81 @@ model NurtureRecipient {
 
   @@map("nurture_recipients")
 }
+
+// ─── Customer billing (private money book) ───────────────
+// The wallet balance is never stored: it is payments minus charges and refunds.
+// Entries are never edited or deleted. A mistake is voided with a reason.
+
+enum BillingProduct {
+  WHATSAPP_CRM
+  SHOP_CRM
+  OTHER
+}
+
+enum BillingStatus {
+  TRIAL
+  ACTIVE
+  PAUSED
+  CLOSED
+}
+
+enum BillingEntryKind {
+  CHARGE   // what the customer owes for a period or a one-off job
+  PAYMENT  // money received
+  REFUND   // money given back
+}
+
+enum BillingMethod {
+  UPI
+  BANK
+  CASH
+  RAZORPAY
+  OTHER
+}
+
+model BillingCustomer {
+  id           String         @id @default(cuid())
+  businessName String
+  contactName  String?
+  phone        String?
+  email        String?
+  gstin        String?
+  product      BillingProduct
+  plan         String
+  feePaise     Int            // per month, before GST
+  gstPercent   Int            @default(0)
+  status       BillingStatus  @default(TRIAL)
+  trialEndsOn  DateTime?      @db.Date
+  billingDay   Int            @default(1) // keeps the 31st from drifting to the 28th
+  nextChargeOn DateTime?      @db.Date
+  notes        String?        @db.Text
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  entries BillingEntry[]
+
+  @@index([status])
+  @@map("billing_customers")
+}
+
+model BillingEntry {
+  id          String           @id @default(cuid())
+  customerId  String
+  customer    BillingCustomer  @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  requestId   String           @unique // one per form: a double tap is saved once
+  kind        BillingEntryKind
+  amountPaise Int              // always positive; GST included
+  gstPaise    Int              @default(0)
+  entryDate   DateTime         @db.Date
+  periodStart DateTime?        @db.Date
+  method      BillingMethod?
+  reference   String?
+  note        String?
+  createdBy   String
+  createdAt   DateTime         @default(now())
+  voidedAt    DateTime?
+  voidReason  String?
+
+  @@index([customerId, entryDate])
+  @@map("billing_entries")
+}
