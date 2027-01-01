@@ -1,6 +1,7 @@
 import { sendMail, isMailerConfigured } from "@/lib/mailer";
 import { rateLimit } from "@/lib/rateLimit";
 import { CALL_URL, CONTACT_EMAIL, whatsappUrl } from "@/lib/contact";
+import { mailOwner } from "@/lib/outbox";
 
 export type Segment = "hot" | "warm" | "cold";
 
@@ -111,8 +112,13 @@ export async function sendLeadAutoReply(input: { email: string; name?: string | 
   }
 }
 
-/** Immediate alert to the owner with the lead's details and a one-click reply. Never throws. */
+/**
+ * Immediate alert to the owner with the lead's details and a one-click reply. The CRM makes its lead from
+ * this email, so a failed one is tried again. Never throws.
+ */
 export async function notifyOwnerOfLead(input: {
+  /** The saved lead's id. */
+  id: string;
   name?: string | null;
   email: string;
   company?: string | null;
@@ -143,10 +149,9 @@ export async function notifyOwnerOfLead(input: {
       .filter(([, v]) => v)
       .map(([k, v]) => `<tr><td style="color:#a1a1aa;padding:4px 14px 4px 0;vertical-align:top;">${k}</td><td>${escapeHtml(v)}</td></tr>`)
       .join("");
-    return await sendMail({
+    return await mailOwner(`lead-${input.id}`, {
       attachments: input.attachment ? [input.attachment] : undefined,
       from: `"NeoKlyn Website" <${CONTACT_EMAIL}>`,
-      to: CONTACT_EMAIL,
       replyTo: input.email,
       subject: `${tag}New lead: ${who} (${input.source || "website"})`,
       html: shell(

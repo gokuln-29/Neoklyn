@@ -39,6 +39,8 @@ type SendMailInput = {
   html: string;
   replyTo?: string;
   attachments?: { filename: string; content: Buffer }[];
+  /** Fixed when the same email may be sent again. */
+  messageId?: string;
   /** Extra headers, e.g. List-Unsubscribe for marketing mail. */
   headers?: Record<string, string>;
 };

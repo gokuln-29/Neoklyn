@@ -269,7 +269,7 @@ export async function POST(req: NextRequest) {
       // Anyone who finishes the estimator with an Enterprise-scale or ASAP
       // project has already shown strong buying intent — treat as hot.
       const segment = scale === "Enterprise" || timeline === "ASAP <4 weeks" ? "hot" : "warm";
-      await db.lead.create({
+      const lead = await db.lead.create({
         data: {
           type: "CONSULTATION",
           email,
@@ -281,7 +281,7 @@ export async function POST(req: NextRequest) {
         },
       });
       void notifyOwnerOfLead({
-        email, name, source: "Project estimate", segment,
+        id: lead.id, email, name, source: "Project estimate", segment, attribution: cleanAttribution(body.attribution),
         budget: fallback.estimated_budget_range,
       });
     } catch {

@@ -1,5 +1,6 @@
 import OpenAI from "openai";
-import { sendMail } from "@/lib/mailer";
+import { randomUUID } from "node:crypto";
+import { mailOwner } from "@/lib/outbox";
 import { db } from "@/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 import { chatSystemPrompt } from "@/lib/chatSystemPrompt";
@@ -116,9 +117,8 @@ async function sendLeadNotification(signals: ReturnType<typeof extractLeadSignal
     </div>
   `;
 
-  await sendMail({
+  await mailOwner(`chat-${randomUUID()}`, {
     from: `"NeoKlyn AI" <${NOTIFY_EMAIL}>`,
-    to: NOTIFY_EMAIL,
     replyTo: email || undefined,
     subject,
     html,
